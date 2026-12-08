@@ -1,0 +1,17 @@
+device NVIDIA CMP 50HX (7, 5) torch 2.11.0+cu130
+GEMM fp32  16384x5120x5120  80.188 ms  10.7 TFLOPS  relerr 0.00e+00
+GEMM fp16  16384x5120x5120  13.959 ms  61.5 TFLOPS  relerr 3.60e-04
+GEMM bf16  16384x5120x5120  141.916 ms  6.1 TFLOPS  relerr 2.88e-03
+GEMM int8  16384x5120x5120  35.174 ms  24.4 TOPS  relerr 1.85e-02 (per-tensor quant)
+comfy_kitchen int8 attention available: True
+ATTN sdpa-fp16 B1 H40 L8192 D128  50.7 ms  27.1 TFLOPS  relerr 4.69e-04
+ATTN sdpa-fp32 B1 H40 L8192 D128  213.1 ms  6.4 TFLOPS  relerr 1.69e-06
+ATTN ck-int8    B1 H40 L8192 D128  16.1 ms  85.4 TFLOPS-eq  relerr 1.62e-02
+ATTN sdpa-fp16 B1 H40 L16384 D128  206.8 ms  26.6 TFLOPS  relerr nan
+ATTN sdpa-fp32 B1 H40 L16384 D128  872.9 ms  6.3 TFLOPS  relerr nan
+ATTN ck-int8    B1 H40 L16384 D128  62.4 ms  88.1 TFLOPS-eq  relerr nan
+ATTN sdpa-fp16 B1 H24 L16384 D128  123.7 ms  26.7 TFLOPS  relerr nan
+ATTN sdpa-fp32 B1 H24 L16384 D128  523.9 ms  6.3 TFLOPS  relerr nan
+ATTN ck-int8    B1 H24 L16384 D128  37.4 ms  88.3 TFLOPS-eq  relerr nan
+peak MiB 7178
+BENCH_DONE

@@ -1,0 +1,1280 @@
+{
+ "meta": {
+  "start": "2026-12-08T19:09:11Z",
+  "name": "NVIDIA CMP 50HX",
+  "cc": "7.5",
+  "sms": 56,
+  "uuid": "GPU-5b03d096-b16f-e842-eaf2-4322ef9a2f7a",
+  "torch": "2.11.0+cu130",
+  "cuda_visible": "0",
+  "card": "0",
+  "phase_peak_s": 9.4,
+  "phase_pcie_s": 3.1,
+  "phase_gemm_s": 21.9,
+  "phase_epi_s": 0.4,
+  "phase_block_s": 6.3,
+  "block_gemm": {
+   "flop_top": 19.569,
+   "ck_gemm_path_s": 0.17,
+   "act_quant_s": 0.0337,
+   "ck_full_s": 0.2035,
+   "gemm_path_tops_weighted": 115.11,
+   "full_tops_weighted": 96.17,
+   "gemm_path_frac_imma_raw": 0.588
+  },
+  "telem_rows": 169,
+  "telem_err": null,
+  "end": "2026-12-08T19:09:55Z"
+ },
+ "peak": {
+  "imma_hashed": {
+   "tops_steady_median": 195.87,
+   "tops_first": 201.69,
+   "tops_max": 201.69,
+   "launches": 27,
+   "iters": 767970,
+   "telem": {
+    "n": 6,
+    "sm_mhz": 1755,
+    "mem_mhz": 7000,
+    "power_w": 223.2,
+    "power_max_w": 225.6,
+    "pwrcap_frac": 1.0,
+    "hwslow_frac": 0.0,
+    "temp_c": 59,
+    "util": 95
+   },
+   "ops_per_clk_per_sm": 1993.0
+  },
+  "imma_ones": {
+   "tops_steady_median": 225.2,
+   "tops_first": 213.76,
+   "tops_max": 225.24,
+   "launches": 18,
+   "iters": 661784,
+   "telem": {
+    "n": 3,
+    "sm_mhz": 1965,
+    "mem_mhz": 7000,
+    "power_w": 187.6,
+    "power_max_w": 187.7,
+    "pwrcap_frac": 0.0,
+    "hwslow_frac": 0.0,
+    "temp_c": 59,
+    "util": 100
+   },
+   "ops_per_clk_per_sm": 2046.5
+  },
+  "hmma_hashed": {
+   "tops_steady_median": 98.89,
+   "tops_first": 99.11,
+   "tops_max": 99.15,
+   "launches": 25,
+   "iters": 416991,
+   "telem": {
+    "n": 6,
+    "sm_mhz": 1750,
+    "mem_mhz": 7000,
+    "power_w": 221.7,
+    "power_max_w": 225.2,
+    "pwrcap_frac": 1.0,
+    "hwslow_frac": 0.0,
+    "temp_c": 60,
+    "util": 100
+   },
+   "ops_per_clk_per_sm": 1009.1
+  },
+  "hmma_ones": {
+   "tops_steady_median": 112.21,
+   "tops_first": 106.88,
+   "tops_max": 112.23,
+   "launches": 16,
+   "iters": 370846,
+   "telem": {
+    "n": 3,
+    "sm_mhz": 1965,
+    "mem_mhz": 7000,
+    "power_w": 195.5,
+    "power_max_w": 196.1,
+    "pwrcap_frac": 0.0,
+    "hwslow_frac": 0.0,
+    "temp_c": 60,
+    "util": 100
+   },
+   "ops_per_clk_per_sm": 1019.7
+  }
+ },
+ "pcie": {
+  "h2d_pinned": {
+   "GB_s": 6.78,
+   "iters": 10,
+   "telem": {
+    "n": 3,
+    "sm_mhz": 1965,
+    "mem_mhz": 7000,
+    "power_w": 88.7,
+    "power_max_w": 89.4,
+    "pwrcap_frac": 0.0,
+    "hwslow_frac": 0.0,
+    "temp_c": 56,
+    "util": 70
+   }
+  },
+  "d2h_pinned": {
+   "GB_s": 6.77,
+   "iters": 10,
+   "telem": {
+    "n": 3,
+    "sm_mhz": 1965,
+    "mem_mhz": 7000,
+    "power_w": 88.7,
+    "power_max_w": 88.9,
+    "pwrcap_frac": 0.0,
+    "hwslow_frac": 0.0,
+    "temp_c": 56,
+    "util": 100
+   }
+  },
+  "h2d_pageable": {
+   "GB_s": 6.65,
+   "iters": 9,
+   "telem": {
+    "n": 2,
+    "sm_mhz": 1965,
+    "mem_mhz": 7000,
+    "power_w": 87.8,
+    "power_max_w": 87.8,
+    "pwrcap_frac": 0.0,
+    "hwslow_frac": 0.0,
+    "temp_c": 55,
+    "util": 100
+   }
+  }
+ },
+ "gemm": {
+  "qkv": {
+   "M": 86400,
+   "K": 3072,
+   "N": 9216,
+   "per_block": 1,
+   "bias": false,
+   "path": "cutlass_turing_int8_dequant",
+   "quantizer": "convrot64(fused)",
+   "fp16": {
+    "ms": 70.2671,
+    "tops": 69.62,
+    "iters": 14,
+    "telem": {
+     "n": 3,
+     "sm_mhz": 1500,
+     "mem_mhz": 7000,
+     "power_w": 220.8,
+     "power_max_w": 221.5,
+     "pwrcap_frac": 1.0,
+     "hwslow_frac": 0.0,
+     "temp_c": 59,
+     "util": 7
+    },
+    "frac_imma_raw": 0.355,
+    "frac_imma_clock_norm": 0.416
+   },
+   "act_quant": {
+    "ms": 3.9924,
+    "tops": 1225.39,
+    "iters": 132,
+    "telem": {
+     "n": 2,
+     "sm_mhz": 1965,
+     "mem_mhz": 7000,
+     "power_w": 224.7,
+     "power_max_w": 224.8,
+     "pwrcap_frac": 1.0,
+     "hwslow_frac": 0.0,
+     "temp_c": 60,
+     "util": 100
+    }
+   },
+   "int_mm": {
+    "ms": 41.6806,
+    "tops": 117.37,
+    "iters": 23,
+    "telem": {
+     "n": 4,
+     "sm_mhz": 1522,
+     "mem_mhz": 7000,
+     "power_w": 218.1,
+     "power_max_w": 219.9,
+     "pwrcap_frac": 1.0,
+     "hwslow_frac": 0.0,
+     "temp_c": 60,
+     "util": 97
+    },
+    "frac_imma_raw": 0.599,
+    "frac_imma_clock_norm": 0.691
+   },
+   "fused_used": true,
+   "ck_gemm": {
+    "ms": 40.846,
+    "tops": 119.77,
+    "iters": 24,
+    "telem": {
+     "n": 4,
+     "sm_mhz": 1522,
+     "mem_mhz": 7000,
+     "power_w": 222.0,
+     "power_max_w": 222.4,
+     "pwrcap_frac": 1.0,
+     "hwslow_frac": 0.0,
+     "temp_c": 60,
+     "util": 99
+    },
+    "frac_imma_raw": 0.611,
+    "frac_imma_clock_norm": 0.705
+   },
+   "ck_full": {
+    "ms": 45.1549,
+    "tops": 108.34,
+    "iters": 21,
+    "telem": {
+     "n": 4,
+     "sm_mhz": 1552,
+     "mem_mhz": 7000,
+     "power_w": 218.4,
+     "power_max_w": 220.4,
+     "pwrcap_frac": 1.0,
+     "hwslow_frac": 0.0,
+     "temp_c": 60,
+     "util": 100
+    },
+    "frac_imma_raw": 0.553,
+    "frac_imma_clock_norm": 0.625
+   },
+   "ck_gemm_path": {
+    "ms": 40.846,
+    "tops": 119.77,
+    "telem": {
+     "n": 4,
+     "sm_mhz": 1522,
+     "mem_mhz": 7000,
+     "power_w": 222.0,
+     "power_max_w": 222.4,
+     "pwrcap_frac": 1.0,
+     "hwslow_frac": 0.0,
+     "temp_c": 60,
+     "util": 99
+    },
+    "frac_imma_raw": 0.611,
+    "frac_imma_clock_norm": 0.705
+   }
+  },
+  "attn_out": {
+   "M": 86400,
+   "K": 3072,
+   "N": 3072,
+   "per_block": 1,
+   "bias": true,
+   "path": "cublas_gemm_int8+dequantize_int8_linear",
+   "quantizer": "convrot64(fused)",
+   "fp16": {
+    "ms": 23.1923,
+    "tops": 70.31,
+    "iters": 41,
+    "telem": {
+     "n": 4,
+     "sm_mhz": 1496,
+     "mem_mhz": 7000,
+     "power_w": 221.9,
+     "power_max_w": 225.1,
+     "pwrcap_frac": 1.0,
+     "hwslow_frac": 0.0,
+     "temp_c": 60,
+     "util": 100
+    },
+    "frac_imma_raw": 0.359,
+    "frac_imma_clock_norm": 0.421
+   },
+   "act_quant": {
+    "ms": 4.0392,
+    "tops": 403.72,
+    "iters": 115,
+    "telem": {
+     "n": 2,
+     "sm_mhz": 1905,
+     "mem_mhz": 7000,
+     "power_w": 207.9,
+     "power_max_w": 227.8,
+     "pwrcap_frac": 1.0,
+     "hwslow_frac": 0.0,
+     "temp_c": 61,
+     "util": 100
+    }
+   },
+   "int_mm": {
+    "ms": 14.0175,
+    "tops": 116.34,
+    "iters": 79,
+    "telem": {
+     "n": 5,
+     "sm_mhz": 1509,
+     "mem_mhz": 7000,
+     "power_w": 226.5,
+     "power_max_w": 261.9,
+     "pwrcap_frac": 1.0,
+     "hwslow_frac": 0.0,
+     "temp_c": 61,
+     "util": 99
+    },
+    "frac_imma_raw": 0.594,
+    "frac_imma_clock_norm": 0.691
+   },
+   "ck_gemm": {
+    "ms": 13.9108,
+    "tops": 117.23,
+    "iters": 75,
+    "telem": {
+     "n": 4,
+     "sm_mhz": 1530,
+     "mem_mhz": 7000,
+     "power_w": 220.9,
+     "power_max_w": 224.8,
+     "pwrcap_frac": 1.0,
+     "hwslow_frac": 0.0,
+     "temp_c": 61,
+     "util": 100
+    },
+    "frac_imma_raw": 0.599,
+    "frac_imma_clock_norm": 0.687
+   },
+   "ck_dequant": {
+    "ms": 3.4766,
+    "tops": 469.06,
+    "iters": 150,
+    "telem": {
+     "n": 2,
+     "sm_mhz": 1852,
+     "mem_mhz": 7000,
+     "power_w": 209.2,
+     "power_max_w": 222.5,
+     "pwrcap_frac": 1.0,
+     "hwslow_frac": 0.0,
+     "temp_c": 62,
+     "util": 100
+    }
+   },
+   "ck_full": {
+    "ms": 21.6642,
+    "tops": 75.27,
+    "iters": 45,
+    "telem": {
+     "n": 3,
+     "sm_mhz": 1650,
+     "mem_mhz": 7000,
+     "power_w": 216.8,
+     "power_max_w": 222.5,
+     "pwrcap_frac": 1.0,
+     "hwslow_frac": 0.0,
+     "temp_c": 62,
+     "util": 100
+    },
+    "frac_imma_raw": 0.384,
+    "frac_imma_clock_norm": 0.409
+   },
+   "ck_gemm_path": {
+    "ms": 17.3874,
+    "tops": 93.79,
+    "telem": {
+     "n": 4,
+     "sm_mhz": 1530,
+     "mem_mhz": 7000,
+     "power_w": 220.9,
+     "power_max_w": 224.8,
+     "pwrcap_frac": 1.0,
+     "hwslow_frac": 0.0,
+     "temp_c": 61,
+     "util": 100
+    },
+    "frac_imma_raw": 0.479,
+    "frac_imma_clock_norm": 0.549
+   }
+  },
+  "mlp_in": {
+   "M": 8192,
+   "K": 3072,
+   "N": 12288,
+   "per_block": 10.546875,
+   "bias": true,
+   "path": "cutlass_turing_int8_dequant",
+   "quantizer": "convrot64(fused)",
+   "fp16": {
+    "ms": 8.7758,
+    "tops": 70.48,
+    "iters": 138,
+    "telem": {
+     "n": 4,
+     "sm_mhz": 1526,
+     "mem_mhz": 7000,
+     "power_w": 217.2,
+     "power_max_w": 222.2,
+     "pwrcap_frac": 1.0,
+     "hwslow_frac": 0.0,
+     "temp_c": 61,
+     "util": 100
+    },
+    "frac_imma_raw": 0.36,
+    "frac_imma_clock_norm": 0.414
+   },
+   "act_quant": {
+    "ms": 0.4062,
+    "tops": 1522.77,
+    "iters": 400,
+    "telem": {
+     "n": 0
+    }
+   },
+   "int_mm": {
+    "ms": 5.1775,
+    "tops": 119.45,
+    "iters": 222,
+    "telem": {
+     "n": 5,
+     "sm_mhz": 1596,
+     "mem_mhz": 7000,
+     "power_w": 229.6,
+     "power_max_w": 254.8,
+     "pwrcap_frac": 1.0,
+     "hwslow_frac": 0.0,
+     "temp_c": 62,
+     "util": 100
+    },
+    "frac_imma_raw": 0.61,
+    "frac_imma_clock_norm": 0.671
+   },
+   "fused_used": true,
+   "ck_gemm": {
+    "ms": 5.2364,
+    "tops": 118.11,
+    "iters": 191,
+    "telem": {
+     "n": 4,
+     "sm_mhz": 1526,
+     "mem_mhz": 7000,
+     "power_w": 223.4,
+     "power_max_w": 226.5,
+     "pwrcap_frac": 1.0,
+     "hwslow_frac": 0.0,
+     "temp_c": 62,
+     "util": 100
+    },
+    "frac_imma_raw": 0.603,
+    "frac_imma_clock_norm": 0.693
+   },
+   "ck_full": {
+    "ms": 5.6143,
+    "tops": 110.16,
+    "iters": 171,
+    "telem": {
+     "n": 4,
+     "sm_mhz": 1556,
+     "mem_mhz": 7000,
+     "power_w": 220.2,
+     "power_max_w": 222.8,
+     "pwrcap_frac": 1.0,
+     "hwslow_frac": 0.0,
+     "temp_c": 62,
+     "util": 100
+    },
+    "frac_imma_raw": 0.562,
+    "frac_imma_clock_norm": 0.634
+   },
+   "ck_gemm_path": {
+    "ms": 5.2364,
+    "tops": 118.11,
+    "telem": {
+     "n": 4,
+     "sm_mhz": 1526,
+     "mem_mhz": 7000,
+     "power_w": 223.4,
+     "power_max_w": 226.5,
+     "pwrcap_frac": 1.0,
+     "hwslow_frac": 0.0,
+     "temp_c": 62,
+     "util": 100
+    },
+    "frac_imma_raw": 0.603,
+    "frac_imma_clock_norm": 0.693
+   }
+  },
+  "mlp_out": {
+   "M": 8192,
+   "K": 12288,
+   "N": 3072,
+   "per_block": 10.546875,
+   "bias": true,
+   "path": "cublas_gemm_int8+dequantize_int8_linear",
+   "quantizer": "rotate_matmul+rowwise",
+   "fp16": {
+    "ms": 8.5646,
+    "tops": 72.21,
+    "iters": 145,
+    "telem": {
+     "n": 5,
+     "sm_mhz": 1494,
+     "mem_mhz": 7000,
+     "power_w": 228.3,
+     "power_max_w": 249.7,
+     "pwrcap_frac": 1.0,
+     "hwslow_frac": 0.0,
+     "temp_c": 62,
+     "util": 99
+    },
+    "frac_imma_raw": 0.369,
+    "frac_imma_clock_norm": 0.433
+   },
+   "act_quant": {
+    "ms": 2.0317,
+    "tops": 304.41,
+    "iters": 277,
+    "telem": {
+     "n": 2,
+     "sm_mhz": 1800,
+     "mem_mhz": 7000,
+     "power_w": 210.9,
+     "power_max_w": 226.2,
+     "pwrcap_frac": 1.0,
+     "hwslow_frac": 0.0,
+     "temp_c": 63,
+     "util": 100
+    }
+   },
+   "int_mm": {
+    "ms": 5.0248,
+    "tops": 123.08,
+    "iters": 231,
+    "telem": {
+     "n": 5,
+     "sm_mhz": 1509,
+     "mem_mhz": 7000,
+     "power_w": 222.7,
+     "power_max_w": 225.2,
+     "pwrcap_frac": 1.0,
+     "hwslow_frac": 0.0,
+     "temp_c": 62,
+     "util": 98
+    },
+    "frac_imma_raw": 0.628,
+    "frac_imma_clock_norm": 0.731
+   },
+   "ck_gemm": {
+    "ms": 5.0164,
+    "tops": 123.29,
+    "iters": 194,
+    "telem": {
+     "n": 4,
+     "sm_mhz": 1504,
+     "mem_mhz": 7000,
+     "power_w": 224.1,
+     "power_max_w": 225.6,
+     "pwrcap_frac": 1.0,
+     "hwslow_frac": 0.0,
+     "temp_c": 62,
+     "util": 100
+    },
+    "frac_imma_raw": 0.629,
+    "frac_imma_clock_norm": 0.734
+   },
+   "ck_dequant": {
+    "ms": 0.3439,
+    "tops": 1798.25,
+    "iters": 400,
+    "telem": {
+     "n": 1,
+     "sm_mhz": 1860,
+     "mem_mhz": 7000,
+     "power_w": 194.8,
+     "power_max_w": 194.8,
+     "pwrcap_frac": 1.0,
+     "hwslow_frac": 0.0,
+     "temp_c": 63,
+     "util": 100
+    }
+   },
+   "ck_full": {
+    "ms": 7.3425,
+    "tops": 84.23,
+    "iters": 151,
+    "telem": {
+     "n": 4,
+     "sm_mhz": 1594,
+     "mem_mhz": 7000,
+     "power_w": 220.5,
+     "power_max_w": 223.8,
+     "pwrcap_frac": 1.0,
+     "hwslow_frac": 0.0,
+     "temp_c": 63,
+     "util": 100
+    },
+    "frac_imma_raw": 0.43,
+    "frac_imma_clock_norm": 0.473
+   },
+   "ck_gemm_path": {
+    "ms": 5.3603,
+    "tops": 115.38,
+    "telem": {
+     "n": 4,
+     "sm_mhz": 1504,
+     "mem_mhz": 7000,
+     "power_w": 224.1,
+     "power_max_w": 225.6,
+     "pwrcap_frac": 1.0,
+     "hwslow_frac": 0.0,
+     "temp_c": 62,
+     "util": 100
+    },
+    "frac_imma_raw": 0.589,
+    "frac_imma_clock_norm": 0.687
+   }
+  },
+  "txt_qkv": {
+   "M": 58,
+   "K": 3072,
+   "N": 9216,
+   "per_block": 1,
+   "bias": false,
+   "path": "cutlass_turing_int8_dequant",
+   "quantizer": "convrot64(fused)",
+   "fp16": {
+    "ms": 0.1858,
+    "tops": 17.68,
+    "iters": 400,
+    "telem": {
+     "n": 0
+    }
+   },
+   "act_quant": {
+    "ms": 0.0563,
+    "tops": 58.3,
+    "iters": 400,
+    "telem": {
+     "n": 0
+    }
+   },
+   "int_mm": {
+    "ms": 0.0937,
+    "tops": 35.05,
+    "iters": 400,
+    "telem": {
+     "n": 0
+    }
+   },
+   "fused_used": true,
+   "ck_gemm": {
+    "ms": 0.0914,
+    "tops": 35.93,
+    "iters": 400,
+    "telem": {
+     "n": 0
+    }
+   },
+   "ck_full": {
+    "ms": 0.2403,
+    "tops": 13.67,
+    "iters": 400,
+    "telem": {
+     "n": 0
+    }
+   }
+  }
+ },
+ "epi": {
+  "quant_deterministic": true,
+  "fused": {
+   "n": 9216,
+   "deterministic": true,
+   "int32_equal_int_mm": true,
+   "int32_equal_f64_rows0_255": true,
+   "cand (acc*xs)*ws": {
+    "bit_equal_frac": 1.0,
+    "max_ulp": 0
+   },
+   "cand (acc*ws)*xs": {
+    "bit_equal_frac": 0.999957,
+    "max_ulp": 1
+   },
+   "cand acc*(xs*ws)": {
+    "bit_equal_frac": 0.999958,
+    "max_ulp": 1
+   },
+   "best": [
+    "(acc*xs)*ws",
+    1.0,
+    0
+   ],
+   "neg_corrupt_byte": {
+    "changed_cols": [
+     7
+    ],
+    "changed_rows_col7": 4040,
+    "ok": true
+   }
+  },
+  "fused_bias": {
+   "n": 12288,
+   "deterministic": true,
+   "int32_equal_int_mm": true,
+   "int32_equal_f64_rows0_255": true,
+   "cand (acc*xs)*ws+b": {
+    "bit_equal_frac": 0.999992,
+    "max_ulp": 1
+   },
+   "cand (acc*ws)*xs+b": {
+    "bit_equal_frac": 0.999953,
+    "max_ulp": 1
+   },
+   "cand acc*(xs*ws)+b": {
+    "bit_equal_frac": 0.999952,
+    "max_ulp": 1
+   },
+   "cand addcmul(b,acc*xs,ws)": {
+    "bit_equal_frac": 1.0,
+    "max_ulp": 0
+   },
+   "cand addcmul(b,acc,xs*ws)": {
+    "bit_equal_frac": 0.999954,
+    "max_ulp": 1
+   },
+   "cand (acc*xs)*ws+b f64": {
+    "bit_equal_frac": 0.999966,
+    "max_ulp": 1
+   },
+   "best": [
+    "addcmul(b,acc*xs,ws)",
+    1.0,
+    0
+   ],
+   "neg_corrupt_byte": {
+    "changed_cols": [
+     7
+    ],
+    "changed_rows_col7": 4052,
+    "ok": true
+   }
+  },
+  "cublas": {
+   "n": 3072,
+   "deterministic": true,
+   "int32_equal_int_mm": true,
+   "int32_equal_f64_rows0_255": true,
+   "cand (acc*xs)*ws+b": {
+    "bit_equal_frac": 1.0,
+    "max_ulp": 0
+   },
+   "cand (acc*ws)*xs+b": {
+    "bit_equal_frac": 0.999957,
+    "max_ulp": 1
+   },
+   "cand acc*(xs*ws)+b": {
+    "bit_equal_frac": 0.999954,
+    "max_ulp": 1
+   },
+   "cand addcmul(b,acc*xs,ws)": {
+    "bit_equal_frac": 0.999994,
+    "max_ulp": 1
+   },
+   "cand addcmul(b,acc,xs*ws)": {
+    "bit_equal_frac": 0.999952,
+    "max_ulp": 1
+   },
+   "cand (acc*xs)*ws+b f64": {
+    "bit_equal_frac": 0.999964,
+    "max_ulp": 1
+   },
+   "best": [
+    "(acc*xs)*ws+b",
+    1.0,
+    0
+   ],
+   "neg_corrupt_byte": {
+    "changed_cols": [
+     7
+    ],
+    "changed_rows_col7": 4044,
+    "ok": true
+   }
+  }
+ },
+ "block": {
+  "attn_windows": {
+   "720pwin_by_size_bysize_copy_equal_real": true,
+   "720pwin_by_size_bysize": {
+    "windows": 108,
+    "L_min": 808,
+    "L_max": 868,
+    "L_mean": 858.0,
+    "runs": 2,
+    "attn_tflop": 0.9776
+   },
+   "720pswin_by_size_bysize_copy_equal_real": true,
+   "720pswin_by_size_bysize": {
+    "windows": 196,
+    "L_min": 142,
+    "L_max": 868,
+    "L_mean": 498.8,
+    "runs": 18,
+    "attn_tflop": 0.7334
+   }
+  },
+  "load_0": {
+   "linears": 8,
+   "quantized": 8,
+   "fpmm": [],
+   "not_cuda": [
+    "attn.rope.rope.freqs"
+   ],
+   "missing": [],
+   "unexpected": []
+  },
+  "load_1": {
+   "linears": 8,
+   "quantized": 8,
+   "fpmm": [],
+   "not_cuda": [
+    "attn.rope.rope.freqs"
+   ],
+   "missing": [],
+   "unexpected": []
+  },
+  "block0": {
+   "ms": 319.26,
+   "iters": 3,
+   "finite": true,
+   "telem": {
+    "n": 4,
+    "sm_mhz": 1710,
+    "mem_mhz": 7000,
+    "power_w": 217.5,
+    "power_max_w": 233.5,
+    "pwrcap_frac": 1.0,
+    "hwslow_frac": 0.0,
+    "temp_c": 62,
+    "util": 80
+   },
+   "hooks_total_ms": 319.59,
+   "hooks_linear_ms": 199.06,
+   "hooks_linear_share": 0.6229,
+   "hooks_per_linear_ms": {
+    "mlp.vid.proj_out": 76.31,
+    "mlp.vid.proj_in": 57.68,
+    "attn.proj_qkv.vid": 43.92,
+    "attn.proj_out.vid": 20.66,
+    "mlp.txt.proj_out": 0.19,
+    "mlp.txt.proj_in": 0.13,
+    "attn.proj_qkv.txt": 0.11,
+    "attn.proj_out.txt": 0.05
+   },
+   "prof_htod_ms": 6.212,
+   "prof_kernel_ms": 318.69,
+   "prof_cats_ms": {
+    "int8_gemm": 153.31,
+    "data_move": 43.58,
+    "attention": 35.82,
+    "act_quant": 26.43,
+    "elementwise": 23.99,
+    "norm_ada": 17.26,
+    "fp16_gemm": 10.19,
+    "dequant": 8.12
+   },
+   "prof_top": [
+    [
+     "void cutlass::Kernel2<cutlass_75_tensorop_i8816gemm_s8_128x128_tn_align16>(cutlass_75_tensorop_i8816gemm_s8_128x128_tn_align16::Params)",
+     62.38,
+     12,
+     "int8_gemm"
+    ],
+    [
+     "void cutlass::Kernel2<cutlass::gemm::kernel::DefaultGemmWithVisitor<signed char, cutlass::layout::RowMajor, (cutlass::ComplexTransform)0, 16, signed char, cutlass::layout::ColumnMajor, (cutlass::Compl",
+     53.213,
+     11,
+     "int8_gemm"
+    ],
+    [
+     "void cutlass::Kernel2<cutlass::gemm::kernel::DefaultGemmWithVisitor<signed char, cutlass::layout::RowMajor, (cutlass::ComplexTransform)0, 16, signed char, cutlass::layout::ColumnMajor, (cutlass::Compl",
+     37.301,
+     1,
+     "int8_gemm"
+    ],
+    [
+     "fmha_cutlassF_f16_aligned_32x128_rf_sm75(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm75, true, 32, 128, 128, true, true>::Params)",
+     35.82,
+     2,
+     "attention"
+    ],
+    [
+     "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)",
+     18.014,
+     6,
+     "data_move"
+    ],
+    [
+     "void comfy::(anonymous namespace)::quantize_int8_rowwise_convrot64_kernel<__half, 128, false, 0>(__half const*, signed char*, float*, int, unsigned long, __half const*, float)",
+     13.374,
+     16,
+     "act_quant"
+    ],
+    [
+     "void comfy::(anonymous namespace)::quantize_int8_rowwise_kernel<__half, 512, false>(__half const*, signed char*, float*, int, unsigned long)",
+     13.053,
+     12,
+     "act_quant"
+    ],
+    [
+     "void at::native::(anonymous namespace)::vectorized_layer_norm_kernel<c10::Half, float, true>(int, float, c10::Half const*, c10::Half const*, c10::Half const*, float*, float*, c10::Half*)",
+     13.009,
+     4,
+     "norm_ada"
+    ],
+    [
+     "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_nn",
+     10.191,
+     12,
+     "fp16_gemm"
+    ],
+    [
+     "void at::native::vectorized_elementwise_kernel<4, at::native::GeluCUDAKernelImpl(at::TensorIteratorBase&, at::native::GeluType)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{la",
+     8.397,
+     12,
+     "elementwise"
+    ],
+    [
+     "void comfy::(anonymous namespace)::dequantize_int8_linear_kernel<__half, __half>(int const*, float const*, float const*, __half const*, __half*, long, int, int, bool)",
+     8.118,
+     12,
+     "dequant"
+    ],
+    [
+     "Memcpy HtoD (Pageable -> Device)",
+     6.212,
+     1,
+     "data_move"
+    ],
+    [
+     "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)",
+     6.166,
+     4,
+     "elementwise"
+    ],
+    [
+     "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::Half, c10::Half, c10::Half, at::native::binary_internal::MulFunctor<float> > >(at::TensorI",
+     5.757,
+     4,
+     "elementwise"
+    ],
+    [
+     "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#10}::operator()",
+     5.738,
+     4,
+     "data_move"
+    ],
+    [
+     "void at::native::(anonymous namespace)::CatArrayBatchedCopy<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 3, 64, 64>(at::native::(anonymous namespace)::OpaqueType<2u>*, at::native::",
+     4.787,
+     1,
+     "data_move"
+    ],
+    [
+     "void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectorized<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 1, 128, 1, 16, 8>(char*, at::native::(anonymous namespace)::CatA",
+     4.446,
+     2,
+     "data_move"
+    ],
+    [
+     "Memcpy DtoD (Device -> Device)",
+     4.38,
+     26,
+     "data_move"
+    ],
+    [
+     "void comfy::(anonymous namespace)::adaln_kernel<__half, false>(__half const*, __half const*, __half const*, __half*, int, int, int, float)",
+     4.229,
+     2,
+     "norm_ada"
+    ],
+    [
+     "void comfy::(anonymous namespace)::rope_kernel<__half, float, float, false, false, false, true, true>(__half const*, __half const*, float const*, float const*, float const*, __half*, __half*, long, lo",
+     3.543,
+     44,
+     "elementwise"
+    ],
+    [
+     "void cutlass::Kernel2<cutlass::gemm::kernel::DefaultGemmWithVisitor<signed char, cutlass::layout::RowMajor, (cutlass::ComplexTransform)0, 16, signed char, cutlass::layout::ColumnMajor, (cutlass::Compl",
+     0.197,
+     2,
+     "int8_gemm"
+    ],
+    [
+     "void cutlass::Kernel2<cutlass::gemm::kernel::DefaultGemmWithVisitor<signed char, cutlass::layout::RowMajor, (cutlass::ComplexTransform)0, 16, signed char, cutlass::layout::ColumnMajor, (cutlass::Compl",
+     0.12,
+     1,
+     "int8_gemm"
+    ],
+    [
+     "void cutlass::Kernel2<cutlass::gemm::kernel::DefaultGemmWithVisitor<signed char, cutlass::layout::RowMajor, (cutlass::ComplexTransform)0, 16, signed char, cutlass::layout::ColumnMajor, (cutlass::Compl",
+     0.098,
+     1,
+     "int8_gemm"
+    ],
+    [
+     "void at::native::reduce_kernel<128, 4, at::native::ReduceOp<c10::Half, at::native::MeanOps<c10::Half, float, float, c10::Half>, unsigned int, c10::Half, 4, 8> >(at::native::ReduceOp<c10::Half, at::nat",
+     0.088,
+     1,
+     "elementwise"
+    ],
+    [
+     "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::Half> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<c10::Half> const&)::{lambda",
+     0.033,
+     12,
+     "elementwise"
+    ],
+    [
+     "void comfy::(anonymous namespace)::adaln_warp_kernel<__half, false>(__half const*, __half const*, __half const*, __half*, int, int, int, int, float)",
+     0.022,
+     2,
+     "norm_ada"
+    ],
+    [
+     "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctorOnSelf_add<c10::Half>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<c10::Half>, std::array<char*, 2ul>)",
+     0.005,
+     4,
+     "elementwise"
+    ]
+   ]
+  },
+  "block1": {
+   "ms": 311.86,
+   "iters": 3,
+   "finite": true,
+   "telem": {
+    "n": 3,
+    "sm_mhz": 1755,
+    "mem_mhz": 7000,
+    "power_w": 209.6,
+    "power_max_w": 245.1,
+    "pwrcap_frac": 1.0,
+    "hwslow_frac": 0.0,
+    "temp_c": 63,
+    "util": 88
+   },
+   "hooks_total_ms": 311.79,
+   "hooks_linear_ms": 198.93,
+   "hooks_linear_share": 0.638,
+   "hooks_per_linear_ms": {
+    "mlp.vid.proj_out": 76.55,
+    "mlp.vid.proj_in": 57.78,
+    "attn.proj_qkv.vid": 43.97,
+    "attn.proj_out.vid": 20.15,
+    "mlp.txt.proj_out": 0.19,
+    "mlp.txt.proj_in": 0.13,
+    "attn.proj_qkv.txt": 0.11,
+    "attn.proj_out.txt": 0.05
+   },
+   "prof_htod_ms": 6.251,
+   "prof_kernel_ms": 311.49,
+   "prof_cats_ms": {
+    "int8_gemm": 154.05,
+    "data_move": 43.9,
+    "attention": 27.57,
+    "act_quant": 26.91,
+    "elementwise": 24.0,
+    "norm_ada": 16.81,
+    "fp16_gemm": 10.14,
+    "dequant": 8.11
+   },
+   "prof_top": [
+    [
+     "void cutlass::Kernel2<cutlass_75_tensorop_i8816gemm_s8_128x128_tn_align16>(cutlass_75_tensorop_i8816gemm_s8_128x128_tn_align16::Params)",
+     61.886,
+     12,
+     "int8_gemm"
+    ],
+    [
+     "void cutlass::Kernel2<cutlass::gemm::kernel::DefaultGemmWithVisitor<signed char, cutlass::layout::RowMajor, (cutlass::ComplexTransform)0, 16, signed char, cutlass::layout::ColumnMajor, (cutlass::Compl",
+     52.752,
+     11,
+     "int8_gemm"
+    ],
+    [
+     "void cutlass::Kernel2<cutlass::gemm::kernel::DefaultGemmWithVisitor<signed char, cutlass::layout::RowMajor, (cutlass::ComplexTransform)0, 16, signed char, cutlass::layout::ColumnMajor, (cutlass::Compl",
+     38.999,
+     1,
+     "int8_gemm"
+    ],
+    [
+     "fmha_cutlassF_f16_aligned_32x128_rf_sm75(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm75, true, 32, 128, 128, true, true>::Params)",
+     27.57,
+     18,
+     "attention"
+    ],
+    [
+     "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)",
+     18.317,
+     6,
+     "data_move"
+    ],
+    [
+     "void comfy::(anonymous namespace)::quantize_int8_rowwise_convrot64_kernel<__half, 128, false, 0>(__half const*, signed char*, float*, int, unsigned long, __half const*, float)",
+     13.903,
+     16,
+     "act_quant"
+    ],
+    [
+     "void comfy::(anonymous namespace)::quantize_int8_rowwise_kernel<__half, 512, false>(__half const*, signed char*, float*, int, unsigned long)",
+     13.01,
+     12,
+     "act_quant"
+    ],
+    [
+     "void at::native::(anonymous namespace)::vectorized_layer_norm_kernel<c10::Half, float, true>(int, float, c10::Half const*, c10::Half const*, c10::Half const*, float*, float*, c10::Half*)",
+     12.567,
+     4,
+     "norm_ada"
+    ],
+    [
+     "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_nn",
+     10.138,
+     12,
+     "fp16_gemm"
+    ],
+    [
+     "void at::native::vectorized_elementwise_kernel<4, at::native::GeluCUDAKernelImpl(at::TensorIteratorBase&, at::native::GeluType)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{la",
+     8.401,
+     12,
+     "elementwise"
+    ],
+    [
+     "void comfy::(anonymous namespace)::dequantize_int8_linear_kernel<__half, __half>(int const*, float const*, float const*, __half const*, __half*, long, int, int, bool)",
+     8.107,
+     12,
+     "dequant"
+    ],
+    [
+     "Memcpy HtoD (Pageable -> Device)",
+     6.251,
+     1,
+     "data_move"
+    ],
+    [
+     "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)",
+     6.165,
+     4,
+     "elementwise"
+    ],
+    [
+     "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::Half, c10::Half, c10::Half, at::native::binary_internal::MulFunctor<float> > >(at::TensorI",
+     5.77,
+     4,
+     "elementwise"
+    ],
+    [
+     "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#10}::operator()",
+     5.614,
+     4,
+     "data_move"
+    ],
+    [
+     "void at::native::(anonymous namespace)::CatArrayBatchedCopy<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 3, 64, 64>(at::native::(anonymous namespace)::OpaqueType<2u>*, at::native::",
+     4.796,
+     1,
+     "data_move"
+    ],
+    [
+     "Memcpy DtoD (Device -> Device)",
+     4.472,
+     42,
+     "data_move"
+    ],
+    [
+     "void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectorized<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 1, 128, 1, 16, 8>(char*, at::native::(anonymous namespace)::CatA",
+     4.449,
+     2,
+     "data_move"
+    ],
+    [
+     "void comfy::(anonymous namespace)::adaln_kernel<__half, false>(__half const*, __half const*, __half const*, __half*, int, int, int, float)",
+     4.223,
+     2,
+     "norm_ada"
+    ],
+    [
+     "void comfy::(anonymous namespace)::rope_kernel<__half, float, float, false, false, false, true, true>(__half const*, __half const*, float const*, float const*, float const*, __half*, __half*, long, lo",
+     3.48,
+     44,
+     "elementwise"
+    ],
+    [
+     "void cutlass::Kernel2<cutlass::gemm::kernel::DefaultGemmWithVisitor<signed char, cutlass::layout::RowMajor, (cutlass::ComplexTransform)0, 16, signed char, cutlass::layout::ColumnMajor, (cutlass::Compl",
+     0.197,
+     2,
+     "int8_gemm"
+    ],
+    [
+     "void at::native::reduce_kernel<128, 4, at::native::ReduceOp<c10::Half, at::native::MeanOps<c10::Half, float, float, c10::Half>, unsigned int, c10::Half, 4, 8> >(at::native::ReduceOp<c10::Half, at::nat",
+     0.146,
+     1,
+     "elementwise"
+    ],
+    [
+     "void cutlass::Kernel2<cutlass::gemm::kernel::DefaultGemmWithVisitor<signed char, cutlass::layout::RowMajor, (cutlass::ComplexTransform)0, 16, signed char, cutlass::layout::ColumnMajor, (cutlass::Compl",
+     0.12,
+     1,
+     "int8_gemm"
+    ],
+    [
+     "void cutlass::Kernel2<cutlass::gemm::kernel::DefaultGemmWithVisitor<signed char, cutlass::layout::RowMajor, (cutlass::ComplexTransform)0, 16, signed char, cutlass::layout::ColumnMajor, (cutlass::Compl",
+     0.099,
+     1,
+     "int8_gemm"
+    ],
+    [
+     "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::Half> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<c10::Half> const&)::{lambda",
+     0.034,
+     12,
+     "elementwise"
+    ],
+    [
+     "void comfy::(anonymous namespace)::adaln_warp_kernel<__half, false>(__half const*, __half const*, __half const*, __half*, int, int, int, int, float)",
+     0.022,
+     2,
+     "norm_ada"
+    ],
+    [
+     "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctorOnSelf_add<c10::Half>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<c10::Half>, std::array<char*, 2ul>)",
+     0.005,
+     4,
+     "elementwise"
+    ]
+   ]
+  },
+  "peak_mem_mib": 5716,
+  "dit_chunk_compute_est_s": 11.36
+ },
+ "gates": {
+  "TELEM_rows": "PASS",
+  "R0_selfcheck_imma": "PASS",
+  "R0_selfcheck_neg_imma": "PASS",
+  "R0_selfcheck_hmma": "PASS",
+  "R0_selfcheck_neg_hmma": "PASS",
+  "PCIE_copy_content": "PASS",
+  "INT_exact_fused": "PASS",
+  "NEG_corrupt_weight_fused": "PASS",
+  "INT_exact_fused_bias": "PASS",
+  "NEG_corrupt_weight_fused_bias": "PASS",
+  "INT_exact_cublas": "PASS",
+  "NEG_corrupt_weight_cublas": "PASS",
+  "LOAD_block0": "FAIL lin 8 q 8 fpmm [] off ['attn.rope.rope.freqs'] unexp []",
+  "LOAD_block1": "FAIL lin 8 q 8 fpmm [] off ['attn.rope.rope.freqs'] unexp []",
+  "NO_HTOD_block0": "FAIL HtoD 6.21 ms",
+  "PATH_int8_block0": "FAIL int8 153.3 ms fp16 10.2 ms",
+  "NO_HTOD_block1": "FAIL HtoD 6.25 ms",
+  "PATH_int8_block1": "FAIL int8 154.1 ms fp16 10.1 ms",
+  "DECISION_rule60": "INFO gemm path 58.8 % of IMMA peak (raw): BELOW 60 % -> own kernel allowed by rule"
+ }
+}

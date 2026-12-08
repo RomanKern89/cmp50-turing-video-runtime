@@ -1,0 +1,9 @@
+drwxr-xr-x 3 lmserver lmserver 4096 Dec  8 18:22 /data/ep01/ops4k/RT3
+drwxr-xr-x 2 lmserver lmserver 4096 Dec  8 18:22 /data/ep01/ops4k/RT3/ref
+
+PIL 13.0.0 numpy 2.5.4 torch 2.11.0+cu130 cuda 13.0
+pillow simd? False ['webp', 'jpg', 'zlib']
+/data/ai-venv-cu130/lib/python3.12/site-packages/PIL
+MKDIR_DONE
+
+[lm.py] RC=0

@@ -1,0 +1,82 @@
+collectors ended (inactive/failed) at 18:45:31
+now 2026-12-08T18:45:31Z
+p0-prof: inactive
+p0-prof2: inactive
+p0-dmon: inactive
+p0-dmon2: failed
+17:40:53 ws connected 8188
+17:40:53 ws connected 8189
+18:26:34 P0 listen end; torch imported: False
+17:52:08 ws connected 8188
+17:52:08 ws connected 8189
+18:42:49 P0 listen end; torch imported: False
+history files: v1 18, v2 16
+dmon2 lines: 6096, last:  20261208    18:45:28       1     39     27      0      0      0      0      0      0 
+Python 3.14.4
+pass C start 17:28:08 = @1796750888
+== /data/ep01/ops4k/P0/raw_174053: journal g0 315, g1 333 entries since @1796750753
+main rc=0
+neg_swap rc=0
+neg_drop rc=0
+[main] GATES {"G1_sum_vs_win": true, "G2_vae_enc": true, "G2_vae_dec": true, "G0_5_shots_per_card": true} 0 tracebacks
+[neg_swap] GATES {"G1_sum_vs_win": true, "G2_vae_enc": false, "G2_vae_dec": false, "G0_5_shots_per_card": true} 0 tracebacks
+[neg_drop] GATES {"G1_sum_vs_win": false, "G2_vae_enc": true, "G2_vae_dec": true, "G0_5_shots_per_card": true} 0 tracebacks
+/data/ep01/ops4k/P0/an_raw_174053/out_neg_swap.txt:- G1 sum of nodes vs win.json seconds, every shot within +-5 %: **PASS**; deviations 006/g0 -0.95%, 009/g0 -0.81%, 010/g0 -0.38%, 012/g0 -0.76%, 014/g0 -0.48%, 016/g0 -0.52%, 020/g0 -0.70%, 021/g0 -0.41%, 008/
+/data/ep01/ops4k/P0/an_raw_174053/out_neg_swap.txt:- G2 VAEEncodeTiled per window frame 2.069 s vs 0.80 +-15 %: **FAIL** (per shot 2.017..2.133)
+/data/ep01/ops4k/P0/an_raw_174053/out_neg_swap.txt:- G2 VAEDecodeTiled per window frame 0.813 s vs 1.95 +-15 %: **FAIL** (per shot 0.794..0.837)
+/data/ep01/ops4k/P0/an_raw_174053/out_neg_swap.txt:- complete shots per card: {0: 8, 1: 8} (need >= 5 each): **PASS**
+/data/ep01/ops4k/P0/an_raw_174053/out_neg_drop.txt:- G1 sum of nodes vs win.json seconds, every shot within +-5 %: **FAIL**; deviations 006/g0 -45.51%, 009/g0 -45.21%, 010/g0 -43.21%, 012/g0 -45.18%, 014/g0 -45.08%, 016/g0 -44.97%, 020/g0 -45.44%, 021/g0 -44.6
+/data/ep01/ops4k/P0/an_raw_174053/out_neg_drop.txt:- G2 VAEEncodeTiled per window frame 0.813 s vs 0.80 +-15 %: **PASS** (per shot 0.794..0.837)
+/data/ep01/ops4k/P0/an_raw_174053/out_neg_drop.txt:- G2 VAEDecodeTiled per window frame 2.069 s vs 1.95 +-15 %: **PASS** (per shot 2.017..2.133)
+/data/ep01/ops4k/P0/an_raw_174053/out_neg_drop.txt:- complete shots per card: {0: 8, 1: 8} (need >= 5 each): **PASS**
+== /data/ep01/ops4k/P0/raw2_175208: journal g0 316, g1 333 entries since @1796750828
+main rc=0
+neg_swap rc=0
+neg_drop rc=0
+[main] GATES {"G1_sum_vs_win": true, "G2_vae_enc": true, "G2_vae_dec": true, "G0_5_shots_per_card": true} 0 tracebacks
+[neg_swap] GATES {"G1_sum_vs_win": true, "G2_vae_enc": false, "G2_vae_dec": false, "G0_5_shots_per_card": true} 0 tracebacks
+[neg_drop] GATES {"G1_sum_vs_win": false, "G2_vae_enc": true, "G2_vae_dec": true, "G0_5_shots_per_card": true} 0 tracebacks
+/data/ep01/ops4k/P0/an_raw2_175208/out_neg_swap.txt:- G1 sum of nodes vs win.json seconds, every shot within +-5 %: **PASS**; deviations 012/g0 -0.76%, 014/g0 -0.48%, 016/g0 -0.52%, 020/g0 -0.70%, 021/g0 -0.41%, 023/g0 -0.43%, 025/g0 -0.62%, 027/g0 -0.59%, 015
+/data/ep01/ops4k/P0/an_raw2_175208/out_neg_swap.txt:- G2 VAEEncodeTiled per window frame 2.075 s vs 0.80 +-15 %: **FAIL** (per shot 2.035..2.128)
+/data/ep01/ops4k/P0/an_raw2_175208/out_neg_swap.txt:- G2 VAEDecodeTiled per window frame 0.815 s vs 1.95 +-15 %: **FAIL** (per shot 0.800..0.835)
+/data/ep01/ops4k/P0/an_raw2_175208/out_neg_swap.txt:- complete shots per card: {0: 8, 1: 6} (need >= 5 each): **PASS**
+/data/ep01/ops4k/P0/an_raw2_175208/out_neg_drop.txt:- G1 sum of nodes vs win.json seconds, every shot within +-5 %: **FAIL**; deviations 012/g0 -45.18%, 014/g0 -45.08%, 016/g0 -44.97%, 020/g0 -45.45%, 021/g0 -44.65%, 023/g0 -45.07%, 025/g0 -45.32%, 027/g0 -45.
+/data/ep01/ops4k/P0/an_raw2_175208/out_neg_drop.txt:- G2 VAEEncodeTiled per window frame 0.815 s vs 0.80 +-15 %: **PASS** (per shot 0.800..0.835)
+/data/ep01/ops4k/P0/an_raw2_175208/out_neg_drop.txt:- G2 VAEDecodeTiled per window frame 2.075 s vs 1.95 +-15 %: **PASS** (per shot 2.035..2.128)
+/data/ep01/ops4k/P0/an_raw2_175208/out_neg_drop.txt:- complete shots per card: {0: 8, 1: 6} (need >= 5 each): **PASS**
+--- free-port listener control
+NEG dir /data/ep01/ops4k/P0/neg_174053
+17:41:13 ws error 8197 ClientConnectorError(ConnectionKey(host='127.0.0.1', port=8197, is_ssl=False, ssl=True, proxy=None, proxy_auth=None, proxy_headers_hash=None, server_hostname=None), ConnectionRefusedError(111, "Connec
+17:41:14 P0 listen end; torch imported: False
+{'_start': 1, '_connect_error': 11}
+=== XCHECK
+xcheck rc=0
+# P0 cross-check of the two listeners
+
+complete shots: v1 16, v2 14, seen by both 10
+
+## 1) Same prompt, two listeners: node durations
+=== budget.tsv and windows
+wid	pkg	card	idle_start	end	minutes	status
+W0_g1_20261208T175535Z	W0	g1	-	-	5	open
+W0_g1_20261208T175535Z	W0	g1	2026-12-08T17:57:14Z	2026-12-08T17:58:19Z	1.08	ok
+VF_g1_20261208T182228Z	VF	g1	-	-	14	open
+VF_g1_20261208T182228Z	VF	g1	2026-12-08T18:22:50Z	2026-12-08T18:27:17Z	4.45	cmd_rc=1
+VF2_g1_20261208T182948Z	VF2	g1	-	-	14	open
+VF2_g1_20261208T182948Z	VF2	g1	2026-12-08T18:32:09Z	2026-12-08T18:41:32Z	9.38	ok
+2026-12-08T18:27:17Z [gpuwin VF_g1_20261208T182228Z] GPUWIN CLOSE wid=VF_g1_20261208T182228Z reason=cmd_rc=1 rc=8 card_min=4.45
+2026-12-08T18:41:32Z [gpuwin VF2_g1_20261208T182948Z] GPUWIN CLOSE wid=VF2_g1_20261208T182948Z reason=ok rc=0 card_min=9.38
+2026-12-08T17:58:19Z [gpuwin W0_g1_20261208T175535Z] GPUWIN CLOSE wid=W0_g1_20261208T175535Z reason=ok rc=0 card_min=1.08
+17:57:12 g1 paused before 015
+17:58:22 g1 resumed
+18:22:49 g1 paused before 024
+18:27:19 g1 resumed
+18:32:07 g1 paused before 026
+18:41:38 g1 resumed
+35e9614943075084d3aa4150aee5ffdc  /data/ep01/ops4k/P0/p0_analyze.py
+7e0bc2c96da6db9b04eae1ba6e4489b3  /data/ep01/ops4k/P0/p0_xcheck.py
+7c389c74dfb1a15f01cab65bf551c0eb  /data/ep01/ops4k/P0/passive_prof.py
+84a6b933ea5add40f4be89f3d0639240  /data/ep01/ops4k/P0/passive_prof_v1.py
+P0-FINAL-END
+
+[lm.py] RC=0

@@ -1,0 +1,26 @@
+== comfyui@0
+[32m[INFO][0m Total VRAM 19941 MB, total RAM 124356 MB
+[32m[INFO][0m Set vram state to: NORMAL_VRAM
+[32m[INFO][0m Device: cuda:0 NVIDIA CMP 50HX : cudaMallocAsync
+[32m[INFO][0m Using async weight offloading with 2 streams
+[32m[INFO][0m Enabled pinned memory 111920.0
+[32m[INFO][0m aimdo: /project/src/control.c:283:INFO:comfy-aimdo inited for GPU: NVIDIA CMP 50HX (VRAM: 19941 MB)
+[32m[INFO][0m DynamicVRAM support detected and enabled
+[32m[INFO][0m comfy-aimdo version: 0.6.0
+[32m[INFO][0m comfy-aimdo version: 0.6.0
+[32m[INFO][0m VAE load device: cuda:0, offload device: cpu, dtype: torch.float16
+== comfyui@1
+
+[32m[INFO][0m Total VRAM 19941 MB, total RAM 124356 MB
+[32m[INFO][0m Set vram state to: NORMAL_VRAM
+[32m[INFO][0m Device: cuda:0 NVIDIA CMP 50HX : cudaMallocAsync
+[32m[INFO][0m Using async weight offloading with 2 streams
+[32m[INFO][0m Enabled pinned memory 111920.0
+[32m[INFO][0m aimdo: /project/src/control.c:283:INFO:comfy-aimdo inited for GPU: NVIDIA CMP 50HX (VRAM: 19941 MB)
+[32m[INFO][0m DynamicVRAM support detected and enabled
+[32m[INFO][0m comfy-aimdo version: 0.6.0
+[32m[INFO][0m comfy-aimdo version: 0.6.0
+[32m[INFO][0m VAE load device: cuda:0, offload device: cpu, dtype: torch.float16
+R8_DONE
+
+[lm.py] RC=0

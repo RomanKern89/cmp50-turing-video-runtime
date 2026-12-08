@@ -1,0 +1,283 @@
+=== W0 controls 20261208T174951Z, mock dir /data/ep01/gpuwin/mock_20261208T174951Z
+=== live flags BEFORE
+  (no live pause/idle/lock files)
+=== R0 read-only live preflight: gpuwin.sh --check
+
+gpuwin --check g0: flagdir /data/ep01 (mock=0) url http://127.0.0.1:8188
+card g0 = GPU-5b03d096-b16f-e842-eaf2-4322ef9a2f7a; prod comfyui@0 pid 1017943 has its context on itGPU-5b03d096-b16f-e842-eaf2-4322ef9a2f7a
+card used 15151 MiB; processes other than prod: 
+prod unit ep01-prod4k: active
+lock: free
+pause: no
+idle: no
+budget: used 0 of 60 card-min (/data/ep01/gpuwin/budget.tsv)
+prod log g0: 17:41:32 g0 005 ok SR4K 005 7b tile=1024 src[14,65) 51 frames in 241s|17:46:48 g0 006 ok SR4K 006 7b tile=1024 src[15,81) 66 frames in 316s|
+check g0 rc=0
+gpuwin --check g1: flagdir /data/ep01 (mock=0) url http://127.0.0.1:8189
+card g1 = GPU-ef311e27-7284-cf20-ef94-44991a9c83d3; prod comfyui@1 pid 1017946 has its context on itGPU-ef311e27-7284-cf20-ef94-44991a9c83d3
+card used 16977 MiB; processes other than prod: 
+prod unit ep01-prod4k: active
+lock: free
+pause: no
+idle: no
+budget: used 0 of 60 card-min (/data/ep01/gpuwin/budget.tsv)
+prod log g1: 17:43:03 g1 007 ok SR4K 007 7b tile=1024 src[0,76) 76 frames in 343s|17:47:00 g1 008 ok SR4K 008 7b tile=1024 src[14,65) 51 frames in 238s|
+check g1 rc=0
+=== R1 read-only: per-UUID nvidia-smi queries used by gpuwin
+g0 GPU-5b03d096-b16f-e842-eaf2-4322ef9a2f7a: compute apps [1017943, 15134;] mem 15151 MiB; prod comfyui@0 pid 1017943
+g1 GPU-ef311e27-7284-cf20-ef94-44991a9c83d3: compute apps [1017946, 16958;] mem 16977 MiB; prod comfyui@1 pid 1017946
+bogus UUID query rc=6 (expected non-zero: gpuwin then reports 'ERR nvidia-smi' = not free / close blocked)
+mock worker pid 1041733 on :18290
+
+=== P (positive): short command on g0 -> rc 0, pause and lock gone, budget row, /free body, CUDA_VISIBLE_DEVICES empty
+2026-12-08T17:49:52Z [gpuwin CTLP_g0_20261208T174952Z] START pkg=CTLP card=g0 maxmin=1 flagdir=/data/ep01/gpuwin/mock_20261208T174951Z url=http://127.0.0.1:18290 mock=1 cvd='' cmd: /bin/sh -c echo "hello from the window: CUDA_VISIBLE_DEVICES=[$CUDA_VISIBLE_DEVICES] GPUWIN_CARD=$GPUWIN_CARD"; sleep 2
+2026-12-08T17:49:52Z [gpuwin CTLP_g0_20261208T174952Z] lock taken /data/ep01/gpuwin/mock_20261208T174951Z/gpuwin.lock.g0
+2026-12-08T17:49:52Z [gpuwin CTLP_g0_20261208T174952Z] budget: used 0.00 + reserved 1 of 60 card-min
+2026-12-08T17:49:52Z [gpuwin CTLP_g0_20261208T174952Z] pause set /data/ep01/gpuwin/mock_20261208T174951Z/prod4k.pause.g0; waiting up to 20s for a fresh /data/ep01/gpuwin/mock_20261208T174951Z/prod4k.idle.g0
+2026-12-08T17:49:54Z [gpuwin CTLP_g0_20261208T174952Z] IDLE after 2s, window clock starts 2026-12-08T17:49:54Z; prod log: 17:49:53 g0 paused before MOCK
+2026-12-08T17:49:54Z [gpuwin CTLP_g0_20261208T174952Z] POST http://127.0.0.1:18290/free -> HTTP 200
+2026-12-08T17:49:54Z [gpuwin CTLP_g0_20261208T174952Z] MOCK: card memory and process checks skipped
+2026-12-08T17:49:54Z [gpuwin CTLP_g0_20261208T174952Z] RUN unit=gpuwin-test-g0-20261208T174952Z RuntimeMaxSec=60 CUDA_VISIBLE_DEVICES=''
+2026-12-08T17:49:56Z [gpuwin CTLP_g0_20261208T174952Z] unit gpuwin-test-g0-20261208T174952Z ended, systemd-run rc=0;           Finished with result: success
+2026-12-08T17:49:56Z [gpuwin CTLP_g0_20261208T174952Z] unit gpuwin-test-g0-20261208T174952Z after stop: inactive
+2026-12-08T17:49:56Z [gpuwin CTLP_g0_20261208T174952Z] pause removed /data/ep01/gpuwin/mock_20261208T174951Z/prod4k.pause.g0
+2026-12-08T17:49:57Z [gpuwin CTLP_g0_20261208T174952Z] budget: this window 0.03 card-min (ok); used now 0.03 of 60
+2026-12-08T17:49:57Z [gpuwin CTLP_g0_20261208T174952Z] lock released /data/ep01/gpuwin/mock_20261208T174951Z/gpuwin.lock.g0
+2026-12-08T17:49:57Z [gpuwin CTLP_g0_20261208T174952Z] GPUWIN CLOSE wid=CTLP_g0_20261208T174952Z reason=ok rc=0 card_min=0.03
+P rc=0 (expected 0)
+  state g0: lock=free pause=no idle=yes
+  state g0: lock=free pause=no idle=no
+--- P log:
+2026-12-08T17:49:52Z [gpuwin CTLP_g0_20261208T174952Z] START pkg=CTLP card=g0 maxmin=1 flagdir=/data/ep01/gpuwin/mock_20261208T174951Z url=http://127.0.0.1:18290 mock=1 cvd='' cmd: /bin/sh -c echo "hello from the window: CUDA_VISIBLE_DEVICES=[$CUDA_VISIBLE_DEVICES] GPUWIN_CARD=$GPUWIN_CARD"; sleep 2
+2026-12-08T17:49:52Z [gpuwin CTLP_g0_20261208T174952Z] lock taken /data/ep01/gpuwin/mock_20261208T174951Z/gpuwin.lock.g0
+2026-12-08T17:49:52Z [gpuwin CTLP_g0_20261208T174952Z] budget: used 0.00 + reserved 1 of 60 card-min
+2026-12-08T17:49:52Z [gpuwin CTLP_g0_20261208T174952Z] pause set /data/ep01/gpuwin/mock_20261208T174951Z/prod4k.pause.g0; waiting up to 20s for a fresh /data/ep01/gpuwin/mock_20261208T174951Z/prod4k.idle.g0
+2026-12-08T17:49:54Z [gpuwin CTLP_g0_20261208T174952Z] IDLE after 2s, window clock starts 2026-12-08T17:49:54Z; prod log: 17:49:53 g0 paused before MOCK
+2026-12-08T17:49:54Z [gpuwin CTLP_g0_20261208T174952Z] POST http://127.0.0.1:18290/free -> HTTP 200
+2026-12-08T17:49:54Z [gpuwin CTLP_g0_20261208T174952Z] MOCK: card memory and process checks skipped
+2026-12-08T17:49:54Z [gpuwin CTLP_g0_20261208T174952Z] RUN unit=gpuwin-test-g0-20261208T174952Z RuntimeMaxSec=60 CUDA_VISIBLE_DEVICES=''
+Running as unit: gpuwin-test-g0-20261208T174952Z.service; invocation ID: c2ba95dc8d1b4d14bc62cfa40c8180c4
+hello from the window: CUDA_VISIBLE_DEVICES=[] GPUWIN_CARD=0
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 2.021s
+             CPU time consumed: 11ms
+                   Memory peak: 1.9M (swap: 0B)
+2026-12-08T17:49:56Z [gpuwin CTLP_g0_20261208T174952Z] unit gpuwin-test-g0-20261208T174952Z ended, systemd-run rc=0;           Finished with result: success
+2026-12-08T17:49:56Z [gpuwin CTLP_g0_20261208T174952Z] unit gpuwin-test-g0-20261208T174952Z after stop: inactive
+2026-12-08T17:49:56Z [gpuwin CTLP_g0_20261208T174952Z] pause removed /data/ep01/gpuwin/mock_20261208T174951Z/prod4k.pause.g0
+2026-12-08T17:49:57Z [gpuwin CTLP_g0_20261208T174952Z] budget: this window 0.03 card-min (ok); used now 0.03 of 60
+2026-12-08T17:49:57Z [gpuwin CTLP_g0_20261208T174952Z] lock released /data/ep01/gpuwin/mock_20261208T174951Z/gpuwin.lock.g0
+2026-12-08T17:49:57Z [gpuwin CTLP_g0_20261208T174952Z] GPUWIN CLOSE wid=CTLP_g0_20261208T174952Z reason=ok rc=0 card_min=0.03
+--- mock worker requests:
+17:49:54 POST /free {"unload_models":true,"free_memory":true}
+--- mock prod log:
+17:49:53 g0 paused before MOCK
+17:49:57 g0 resumed
+
+=== B (limit 1 min, sleep 600) + A (second window on the same card while B holds the lock)
+B runs as gpuwin-test-g0-20261208T175000Z.service, MainPID 1042259: /usr/bin/sleep 600 ; CUDA_VISIBLE_DEVICES in the unit: [] (set: 1)
+  state g0: lock=HELD pause=SET idle=yes
+--- A:
+2026-12-08T17:50:03Z [gpuwin CTLA_g0_20261208T175003Z] START pkg=CTLA card=g0 maxmin=1 flagdir=/data/ep01/gpuwin/mock_20261208T174951Z url=http://127.0.0.1:18290 mock=1 cvd='' cmd: /bin/sh -c echo SHOULD-NOT-RUN-A
+2026-12-08T17:50:03Z [gpuwin CTLA_g0_20261208T175003Z] REFUSE lock busy: /data/ep01/gpuwin/mock_20261208T174951Z/gpuwin.lock.g0 (wid=CTLB_g0_20261208T175000Z pid=1042194 start=2026-12-08T17:50:00Z cmd=sleep 600; owner alive)
+2026-12-08T17:50:03Z [gpuwin CTLA_g0_20261208T175003Z] GPUWIN CLOSE wid=CTLA_g0_20261208T175003Z reason=lock_busy rc=2 card_min=0.00
+A rc=2 (expected 2) after 69 ms
+  state g0: lock=HELD pause=SET idle=yes
+lock owner after A: wid=CTLB_g0_20261208T175000Z pid=1042194 start=2026-12-08T17:50:00Z cmd=sleep 600
+--- waiting for B to hit RuntimeMaxSec=60
+B rc=8 (expected 8)
+  state g0: lock=free pause=no idle=yes
+sleep pid 1042259 is gone
+unit gpuwin-test-g0-20261208T175000Z.service now: ActiveState=inactive LoadState=not-found
+--- B log:
+2026-12-08T17:50:00Z [gpuwin CTLB_g0_20261208T175000Z] START pkg=CTLB card=g0 maxmin=1 flagdir=/data/ep01/gpuwin/mock_20261208T174951Z url=http://127.0.0.1:18290 mock=1 cvd='' cmd: sleep 600
+2026-12-08T17:50:00Z [gpuwin CTLB_g0_20261208T175000Z] lock taken /data/ep01/gpuwin/mock_20261208T174951Z/gpuwin.lock.g0
+2026-12-08T17:50:00Z [gpuwin CTLB_g0_20261208T175000Z] budget: used 0.03 + reserved 1 of 60 card-min
+2026-12-08T17:50:00Z [gpuwin CTLB_g0_20261208T175000Z] pause set /data/ep01/gpuwin/mock_20261208T174951Z/prod4k.pause.g0; waiting up to 20s for a fresh /data/ep01/gpuwin/mock_20261208T174951Z/prod4k.idle.g0
+2026-12-08T17:50:02Z [gpuwin CTLB_g0_20261208T175000Z] IDLE after 2s, window clock starts 2026-12-08T17:50:02Z; prod log: 17:50:00 g0 paused before MOCK
+2026-12-08T17:50:02Z [gpuwin CTLB_g0_20261208T175000Z] POST http://127.0.0.1:18290/free -> HTTP 200
+2026-12-08T17:50:02Z [gpuwin CTLB_g0_20261208T175000Z] MOCK: card memory and process checks skipped
+2026-12-08T17:50:02Z [gpuwin CTLB_g0_20261208T175000Z] RUN unit=gpuwin-test-g0-20261208T175000Z RuntimeMaxSec=60 CUDA_VISIBLE_DEVICES=''
+Running as unit: gpuwin-test-g0-20261208T175000Z.service; invocation ID: b106740e829a41d9a7fa3edea7a0b068
+          Finished with result: timeout
+Main processes terminated with: code=killed, status=15/TERM
+               Service runtime: 1min 198ms
+             CPU time consumed: 10ms
+                   Memory peak: 1.7M (swap: 0B)
+2026-12-08T17:51:02Z [gpuwin CTLB_g0_20261208T175000Z] unit gpuwin-test-g0-20261208T175000Z ended, systemd-run rc=1;           Finished with result: timeout
+2026-12-08T17:51:02Z [gpuwin CTLB_g0_20261208T175000Z] unit gpuwin-test-g0-20261208T175000Z after stop: inactive
+2026-12-08T17:51:02Z [gpuwin CTLB_g0_20261208T175000Z] pause removed /data/ep01/gpuwin/mock_20261208T174951Z/prod4k.pause.g0
+2026-12-08T17:51:02Z [gpuwin CTLB_g0_20261208T175000Z] budget: this window 1.00 card-min (timeout); used now 1.03 of 60
+2026-12-08T17:51:02Z [gpuwin CTLB_g0_20261208T175000Z] lock released /data/ep01/gpuwin/mock_20261208T174951Z/gpuwin.lock.g0
+2026-12-08T17:51:02Z [gpuwin CTLB_g0_20261208T175000Z] GPUWIN CLOSE wid=CTLB_g0_20261208T175000Z reason=timeout rc=8 card_min=1.00
+--- A log:
+2026-12-08T17:50:03Z [gpuwin CTLA_g0_20261208T175003Z] START pkg=CTLA card=g0 maxmin=1 flagdir=/data/ep01/gpuwin/mock_20261208T174951Z url=http://127.0.0.1:18290 mock=1 cvd='' cmd: /bin/sh -c echo SHOULD-NOT-RUN-A
+2026-12-08T17:50:03Z [gpuwin CTLA_g0_20261208T175003Z] REFUSE lock busy: /data/ep01/gpuwin/mock_20261208T174951Z/gpuwin.lock.g0 (wid=CTLB_g0_20261208T175000Z pid=1042194 start=2026-12-08T17:50:00Z cmd=sleep 600; owner alive)
+2026-12-08T17:50:03Z [gpuwin CTLA_g0_20261208T175003Z] GPUWIN CLOSE wid=CTLA_g0_20261208T175003Z reason=lock_busy rc=2 card_min=0.00
+SHOULD-NOT-RUN-A occurrences in all logs: 1
+
+=== S (signal): SIGTERM to a controller while its command runs -> rc 11, unit stopped, pause and lock gone
+S runs as gpuwin-test-g0-20261208T175102Z.service, MainPID 1044768; sending SIGTERM to controller pid 1044545
+S rc=11 (expected 11)
+  state g0: lock=free pause=no idle=yes
+sleep pid 1044768 is gone
+--- S log:
+2026-12-08T17:51:02Z [gpuwin CTLS_g0_20261208T175102Z] START pkg=CTLS card=g0 maxmin=2 flagdir=/data/ep01/gpuwin/mock_20261208T174951Z url=http://127.0.0.1:18290 mock=1 cvd='' cmd: sleep 600
+2026-12-08T17:51:02Z [gpuwin CTLS_g0_20261208T175102Z] lock taken /data/ep01/gpuwin/mock_20261208T174951Z/gpuwin.lock.g0
+2026-12-08T17:51:02Z [gpuwin CTLS_g0_20261208T175102Z] budget: used 1.03 + reserved 2 of 60 card-min
+2026-12-08T17:51:02Z [gpuwin CTLS_g0_20261208T175102Z] pause set /data/ep01/gpuwin/mock_20261208T174951Z/prod4k.pause.g0; waiting up to 20s for a fresh /data/ep01/gpuwin/mock_20261208T174951Z/prod4k.idle.g0
+2026-12-08T17:51:04Z [gpuwin CTLS_g0_20261208T175102Z] IDLE after 2s, window clock starts 2026-12-08T17:51:04Z; prod log: 17:50:00 g0 paused before MOCK
+2026-12-08T17:51:04Z [gpuwin CTLS_g0_20261208T175102Z] POST http://127.0.0.1:18290/free -> HTTP 200
+2026-12-08T17:51:04Z [gpuwin CTLS_g0_20261208T175102Z] MOCK: card memory and process checks skipped
+2026-12-08T17:51:04Z [gpuwin CTLS_g0_20261208T175102Z] RUN unit=gpuwin-test-g0-20261208T175102Z RuntimeMaxSec=120 CUDA_VISIBLE_DEVICES=''
+Running as unit: gpuwin-test-g0-20261208T175102Z.service; invocation ID: 34c9c535a0aa4445bdeafc5a8b2c4062
+2026-12-08T17:51:05Z [gpuwin CTLS_g0_20261208T175102Z] signal TERM received
+2026-12-08T17:51:05Z [gpuwin CTLS_g0_20261208T175102Z] stopping unit gpuwin-test-g0-20261208T175102Z (state active)
+          Finished with result: success
+Main processes terminated with: code=killed, status=15/TERM
+               Service runtime: 960ms
+             CPU time consumed: 14ms
+                   Memory peak: 1.7M (swap: 0B)
+2026-12-08T17:51:05Z [gpuwin CTLS_g0_20261208T175102Z] unit gpuwin-test-g0-20261208T175102Z after stop: inactive
+2026-12-08T17:51:05Z [gpuwin CTLS_g0_20261208T175102Z] pause removed /data/ep01/gpuwin/mock_20261208T174951Z/prod4k.pause.g0
+2026-12-08T17:51:05Z [gpuwin CTLS_g0_20261208T175102Z] budget: this window 0.02 card-min (signal_TERM); used now 1.05 of 60
+2026-12-08T17:51:05Z [gpuwin CTLS_g0_20261208T175102Z] lock released /data/ep01/gpuwin/mock_20261208T174951Z/gpuwin.lock.g0
+2026-12-08T17:51:05Z [gpuwin CTLS_g0_20261208T175102Z] GPUWIN CLOSE wid=CTLS_g0_20261208T175102Z reason=signal_TERM rc=11 card_min=0.02
+
+=== H (command error): exit 3 -> rc 8, cleaned
+2026-12-08T17:51:05Z [gpuwin CTLH_g0_20261208T175105Z] START pkg=CTLH card=g0 maxmin=1 flagdir=/data/ep01/gpuwin/mock_20261208T174951Z url=http://127.0.0.1:18290 mock=1 cvd='' cmd: /bin/sh -c echo failing on purpose; exit 3
+2026-12-08T17:51:05Z [gpuwin CTLH_g0_20261208T175105Z] lock taken /data/ep01/gpuwin/mock_20261208T174951Z/gpuwin.lock.g0
+2026-12-08T17:51:05Z [gpuwin CTLH_g0_20261208T175105Z] budget: used 1.05 + reserved 1 of 60 card-min
+2026-12-08T17:51:05Z [gpuwin CTLH_g0_20261208T175105Z] pause set /data/ep01/gpuwin/mock_20261208T174951Z/prod4k.pause.g0; waiting up to 20s for a fresh /data/ep01/gpuwin/mock_20261208T174951Z/prod4k.idle.g0
+2026-12-08T17:51:05Z [gpuwin CTLH_g0_20261208T175105Z] IDLE after 0s, window clock starts 2026-12-08T17:51:05Z; prod log: 17:50:00 g0 paused before MOCK
+2026-12-08T17:51:05Z [gpuwin CTLH_g0_20261208T175105Z] POST http://127.0.0.1:18290/free -> HTTP 200
+2026-12-08T17:51:05Z [gpuwin CTLH_g0_20261208T175105Z] MOCK: card memory and process checks skipped
+2026-12-08T17:51:05Z [gpuwin CTLH_g0_20261208T175105Z] RUN unit=gpuwin-test-g0-20261208T175105Z RuntimeMaxSec=60 CUDA_VISIBLE_DEVICES=''
+2026-12-08T17:51:06Z [gpuwin CTLH_g0_20261208T175105Z] unit gpuwin-test-g0-20261208T175105Z ended, systemd-run rc=3;           Finished with result: exit-code
+2026-12-08T17:51:06Z [gpuwin CTLH_g0_20261208T175105Z] unit gpuwin-test-g0-20261208T175105Z after stop: inactive
+2026-12-08T17:51:06Z [gpuwin CTLH_g0_20261208T175105Z] pause removed /data/ep01/gpuwin/mock_20261208T174951Z/prod4k.pause.g0
+2026-12-08T17:51:06Z [gpuwin CTLH_g0_20261208T175105Z] budget: this window 0.02 card-min (cmd_rc=3); used now 1.07 of 60
+2026-12-08T17:51:06Z [gpuwin CTLH_g0_20261208T175105Z] lock released /data/ep01/gpuwin/mock_20261208T174951Z/gpuwin.lock.g0
+2026-12-08T17:51:06Z [gpuwin CTLH_g0_20261208T175105Z] GPUWIN CLOSE wid=CTLH_g0_20261208T175105Z reason=cmd_rc=3 rc=8 card_min=0.02
+H rc=8 (expected 8)
+  state g0: lock=free pause=no idle=yes
+          Finished with result: exit-code
+2026-12-08T17:51:06Z [gpuwin CTLH_g0_20261208T175105Z] unit gpuwin-test-g0-20261208T175105Z ended, systemd-run rc=3;           Finished with result: exit-code
+2026-12-08T17:51:06Z [gpuwin CTLH_g0_20261208T175105Z] GPUWIN CLOSE wid=CTLH_g0_20261208T175105Z reason=cmd_rc=3 rc=8 card_min=0.02
+
+=== C (no idle): g1 has no mock prod worker, IDLE_TIMEOUT 20 s -> rc 5, pause removed, lock free, command never ran
+2026-12-08T17:51:06Z [gpuwin CTLC_g1_20261208T175106Z] START pkg=CTLC card=g1 maxmin=1 flagdir=/data/ep01/gpuwin/mock_20261208T174951Z url=http://127.0.0.1:18290 mock=1 cvd='' cmd: /bin/sh -c echo SHOULD-NOT-RUN-C
+2026-12-08T17:51:06Z [gpuwin CTLC_g1_20261208T175106Z] lock taken /data/ep01/gpuwin/mock_20261208T174951Z/gpuwin.lock.g1
+2026-12-08T17:51:06Z [gpuwin CTLC_g1_20261208T175106Z] budget: used 1.07 + reserved 1 of 60 card-min
+2026-12-08T17:51:06Z [gpuwin CTLC_g1_20261208T175106Z] pause set /data/ep01/gpuwin/mock_20261208T174951Z/prod4k.pause.g1; waiting up to 20s for a fresh /data/ep01/gpuwin/mock_20261208T174951Z/prod4k.idle.g1
+2026-12-08T17:51:26Z [gpuwin CTLC_g1_20261208T175106Z] REFUSE /data/ep01/gpuwin/mock_20261208T174951Z/prod4k.idle.g1 did not appear within 20s
+2026-12-08T17:51:26Z [gpuwin CTLC_g1_20261208T175106Z] pause removed /data/ep01/gpuwin/mock_20261208T174951Z/prod4k.pause.g1
+2026-12-08T17:51:26Z [gpuwin CTLC_g1_20261208T175106Z] budget: this window 0.00 card-min (noidle); used now 1.07 of 60
+2026-12-08T17:51:26Z [gpuwin CTLC_g1_20261208T175106Z] lock released /data/ep01/gpuwin/mock_20261208T174951Z/gpuwin.lock.g1
+2026-12-08T17:51:26Z [gpuwin CTLC_g1_20261208T175106Z] GPUWIN CLOSE wid=CTLC_g1_20261208T175106Z reason=noidle rc=5 card_min=0.00
+C rc=5 (expected 5) after 20 s
+  state g1: lock=free pause=no idle=no
+--- C log:
+2026-12-08T17:51:06Z [gpuwin CTLC_g1_20261208T175106Z] START pkg=CTLC card=g1 maxmin=1 flagdir=/data/ep01/gpuwin/mock_20261208T174951Z url=http://127.0.0.1:18290 mock=1 cvd='' cmd: /bin/sh -c echo SHOULD-NOT-RUN-C
+2026-12-08T17:51:06Z [gpuwin CTLC_g1_20261208T175106Z] lock taken /data/ep01/gpuwin/mock_20261208T174951Z/gpuwin.lock.g1
+2026-12-08T17:51:06Z [gpuwin CTLC_g1_20261208T175106Z] budget: used 1.07 + reserved 1 of 60 card-min
+2026-12-08T17:51:06Z [gpuwin CTLC_g1_20261208T175106Z] pause set /data/ep01/gpuwin/mock_20261208T174951Z/prod4k.pause.g1; waiting up to 20s for a fresh /data/ep01/gpuwin/mock_20261208T174951Z/prod4k.idle.g1
+2026-12-08T17:51:26Z [gpuwin CTLC_g1_20261208T175106Z] REFUSE /data/ep01/gpuwin/mock_20261208T174951Z/prod4k.idle.g1 did not appear within 20s
+2026-12-08T17:51:26Z [gpuwin CTLC_g1_20261208T175106Z] pause removed /data/ep01/gpuwin/mock_20261208T174951Z/prod4k.pause.g1
+2026-12-08T17:51:26Z [gpuwin CTLC_g1_20261208T175106Z] budget: this window 0.00 card-min (noidle); used now 1.07 of 60
+2026-12-08T17:51:26Z [gpuwin CTLC_g1_20261208T175106Z] lock released /data/ep01/gpuwin/mock_20261208T174951Z/gpuwin.lock.g1
+2026-12-08T17:51:26Z [gpuwin CTLC_g1_20261208T175106Z] GPUWIN CLOSE wid=CTLC_g1_20261208T175106Z reason=noidle rc=5 card_min=0.00
+'SHOULD-NOT-RUN-C' or 'Running as unit' lines in the C log: 1
+
+=== D (budget exhausted): add a fake closed 58.00 card-min row, request 5 -> rc 3 BEFORE the pause
+--- budget before:
+wid	pkg	card	idle_start	end	minutes	status
+CTLP_g0_20261208T174952Z	CTLP	g0	-	-	1	open
+CTLP_g0_20261208T174952Z	CTLP	g0	2026-12-08T17:49:54Z	2026-12-08T17:49:56Z	0.03	ok
+CTLB_g0_20261208T175000Z	CTLB	g0	-	-	1	open
+CTLB_g0_20261208T175000Z	CTLB	g0	2026-12-08T17:50:02Z	2026-12-08T17:51:02Z	1.00	timeout
+CTLS_g0_20261208T175102Z	CTLS	g0	-	-	2	open
+CTLS_g0_20261208T175102Z	CTLS	g0	2026-12-08T17:51:04Z	2026-12-08T17:51:05Z	0.02	signal_TERM
+CTLH_g0_20261208T175105Z	CTLH	g0	-	-	1	open
+CTLH_g0_20261208T175105Z	CTLH	g0	2026-12-08T17:51:05Z	2026-12-08T17:51:06Z	0.02	cmd_rc=3
+CTLC_g1_20261208T175106Z	CTLC	g1	-	-	1	open
+CTLC_g1_20261208T175106Z	CTLC	g1	-	-	0.00	noidle
+2026-12-08T17:51:26Z [gpuwin CTLD_g0_20261208T175126Z] START pkg=CTLD card=g0 maxmin=5 flagdir=/data/ep01/gpuwin/mock_20261208T174951Z url=http://127.0.0.1:18290 mock=1 cvd='' cmd: /bin/sh -c echo SHOULD-NOT-RUN-D
+2026-12-08T17:51:26Z [gpuwin CTLD_g0_20261208T175126Z] lock taken /data/ep01/gpuwin/mock_20261208T174951Z/gpuwin.lock.g0
+2026-12-08T17:51:26Z [gpuwin CTLD_g0_20261208T175126Z] REFUSE budget: used 59.07 + requested 5 > 60 card-min
+2026-12-08T17:51:26Z [gpuwin CTLD_g0_20261208T175126Z] lock released /data/ep01/gpuwin/mock_20261208T174951Z/gpuwin.lock.g0
+2026-12-08T17:51:26Z [gpuwin CTLD_g0_20261208T175126Z] GPUWIN CLOSE wid=CTLD_g0_20261208T175126Z reason=budget rc=3 card_min=0.00
+D rc=3 (expected 3)
+  state g0: lock=free pause=no idle=no
+mock prod log lines 4 -> 4 (expected equal: the worker never saw a pause)
+--- D log:
+2026-12-08T17:51:26Z [gpuwin CTLD_g0_20261208T175126Z] START pkg=CTLD card=g0 maxmin=5 flagdir=/data/ep01/gpuwin/mock_20261208T174951Z url=http://127.0.0.1:18290 mock=1 cvd='' cmd: /bin/sh -c echo SHOULD-NOT-RUN-D
+2026-12-08T17:51:26Z [gpuwin CTLD_g0_20261208T175126Z] lock taken /data/ep01/gpuwin/mock_20261208T174951Z/gpuwin.lock.g0
+2026-12-08T17:51:26Z [gpuwin CTLD_g0_20261208T175126Z] REFUSE budget: used 59.07 + requested 5 > 60 card-min
+2026-12-08T17:51:26Z [gpuwin CTLD_g0_20261208T175126Z] lock released /data/ep01/gpuwin/mock_20261208T174951Z/gpuwin.lock.g0
+2026-12-08T17:51:26Z [gpuwin CTLD_g0_20261208T175126Z] GPUWIN CLOSE wid=CTLD_g0_20261208T175126Z reason=budget rc=3 card_min=0.00
+'pause set' lines in the D log: 0 (expected 0)
+--- budget after:
+wid	pkg	card	idle_start	end	minutes	status
+CTLP_g0_20261208T174952Z	CTLP	g0	-	-	1	open
+CTLP_g0_20261208T174952Z	CTLP	g0	2026-12-08T17:49:54Z	2026-12-08T17:49:56Z	0.03	ok
+CTLB_g0_20261208T175000Z	CTLB	g0	-	-	1	open
+CTLB_g0_20261208T175000Z	CTLB	g0	2026-12-08T17:50:02Z	2026-12-08T17:51:02Z	1.00	timeout
+CTLS_g0_20261208T175102Z	CTLS	g0	-	-	2	open
+CTLS_g0_20261208T175102Z	CTLS	g0	2026-12-08T17:51:04Z	2026-12-08T17:51:05Z	0.02	signal_TERM
+CTLH_g0_20261208T175105Z	CTLH	g0	-	-	1	open
+CTLH_g0_20261208T175105Z	CTLH	g0	2026-12-08T17:51:05Z	2026-12-08T17:51:06Z	0.02	cmd_rc=3
+CTLC_g1_20261208T175106Z	CTLC	g1	-	-	1	open
+CTLC_g1_20261208T175106Z	CTLC	g1	-	-	0.00	noidle
+FAKE58	FAKE	g0	-	-	58.00	closed
+
+=== E (mock mode pointed at the 'live' dir): GPUWIN_LIVE_FLAGDIR=mock dir -> rc 10, nothing created
+E rc=10 (expected 10)
+  state g0: lock=free pause=no idle=no
+CTLE log files: 0 (expected 0)
+=== E2 (real mode on a non-live dir) -> rc 10
+E2 rc=10 (expected 10)
+
+=== F (usage)
+card 2 rc=10 (expected 10)
+gpuwin: GPUWIN_MOCK_GPU=1 on the live flag dir (/data/ep01/gpuwin/mock_20261208T174951Z) is refused
+gpuwin: flag dir /data/ep01/gpuwin/mock_20261208T174951Z is not the live one (/data/ep01): controls must set GPUWIN_MOCK_GPU=1
+usage: gpuwin.sh [--bg] N(0|1) MAXMIN(1-30) PKG -- command [args...]   |   gpuwin.sh --check N
+MAXMIN 31 rc=10 (expected 10)
+missing -- rc=10 (expected 10)
+bad PKG rc=10 (expected 10)
+
+=== DV devcomfy guards (DEVCOMFY_DIR points to a missing dir as a safety net: no instance can start)
+2026-12-08T17:51:29Z [devcomfy] REFUSE/FAIL: not inside a gpuwin.sh window for card 1 (GPUWIN_CARD='', lock /data/ep01/gpuwin.lock.g1 absent)
+DV1 outside a window, prod active: rc=3 (expected 3)
+2026-12-08T17:51:29Z [devcomfy] REFUSE/FAIL: not inside a gpuwin.sh window for card 1 (GPUWIN_CARD='1', lock /data/ep01/gpuwin/mock_20261208T174951Z/gpuwin.lock.g1 absent)
+DV2 GPUWIN_CARD=1 but no lock dir in the flag dir: rc=3 (expected 3)
+usage: gpuwin.sh [--bg] N(0|1) MAXMIN(1-30) PKG -- command [args...]   |   gpuwin.sh --check N
+usage: gpuwin.sh [--bg] N(0|1) MAXMIN(1-30) PKG -- command [args...]   |   gpuwin.sh --check N
+usage: gpuwin.sh [--bg] N(0|1) MAXMIN(1-30) PKG -- command [args...]   |   gpuwin.sh --check N
+2026-12-08T17:51:29Z [devcomfy] REFUSE/FAIL: ep01-prod4k is active: dev ComfyUI only inside a gpuwin.sh window
+DV3 ALLOW_NO_WINDOW=1 while ep01-prod4k is active: rc=3 (expected 3)
+2026-12-08T17:51:29Z [devcomfy] inside gpuwin window ? for card 1
+2026-12-08T17:51:29Z [devcomfy] REFUSE/FAIL: dev tree /nonexistent-devcomfy missing or incomplete: run devcomfy.sh sync
+DV4 guard passes (GPUWIN_CARD=1 + lock dir), stops at the missing tree: rc=1 (expected 1)
+2026-12-08T17:51:31Z [devcomfy] DEVCOMFY DOWN (nothing was running)
+DV5 stop with nothing running: rc=0 (expected 0)
+2026-12-08T17:51:33Z [devcomfy] card 1: dev pids '', port 8190 closed, pidfile: none
+
+=== leftovers
+  no gpuwin-test units left
+total 28
+drwxr-xr-x 3 root root 4096 Dec  8 17:51 .
+drwxr-xr-x 3 root root 4096 Dec  8 17:49 ..
+-rw-r--r-- 1 root root 1880 Dec  8 17:51 ctlb.out
+-rw-r--r-- 1 root root 1925 Dec  8 17:51 ctls.out
+drwxr-xr-x 2 root root 4096 Dec  8 17:51 gw
+-rw-r--r-- 1 root root    0 Dec  8 17:49 mockworker.err
+-rw-r--r-- 1 root root  248 Dec  8 17:51 mockworker.log
+-rw-r--r-- 1 root root  102 Dec  8 17:51 prod4k.log
+=== live flags AFTER
+  (no live pause/idle/lock files)
+CONTROLS_END
+
+[lm.py] RC=0

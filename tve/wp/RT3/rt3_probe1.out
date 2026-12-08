@@ -1,0 +1,64 @@
+== node class locations
+/opt/ai/ComfyUI/nodes.py:348:class VAEDecodeTiled:
+/opt/ai/ComfyUI/nodes.py:399:class VAEEncodeTiled:
+/opt/ai/ComfyUI/nodes.py:1924:class ImageScaleBy:
+/opt/ai/ComfyUI/comfy_extras/nodes_frame_interpolation.py:17:class FrameInterpolationModelLoader(io.ComfyNode):
+/opt/ai/ComfyUI/comfy_extras/nodes_frame_interpolation.py:77:class FrameInterpolate(io.ComfyNode):
+/opt/ai/ComfyUI/comfy_extras/nodes_seedvr.py:136:class SeedVR2Preprocess(io.ComfyNode):
+/opt/ai/ComfyUI/comfy_extras/nodes_seedvr.py:161:class SeedVR2PostProcessing(io.ComfyNode):
+/opt/ai/ComfyUI/comfy_extras/nodes_seedvr.py:423:class SeedVR2TemporalChunk(io.ComfyNode):
+/opt/ai/ComfyUI/comfy_extras/nodes_seedvr.py:517:class SeedVR2TemporalMerge(io.ComfyNode):
+/opt/ai/ComfyUI/comfy_extras/nodes_video.py:137:class SaveVideo(io.ComfyNode):
+/opt/ai/ComfyUI/comfy_extras/nodes_video.py:209:class CreateVideo(io.ComfyNode):
+/opt/ai/ComfyUI/comfy_extras/nodes_video.py:319:class GetVideoComponents(io.ComfyNode):
+/opt/ai/ComfyUI/comfy_extras/nodes_video.py:352:class LoadVideo(io.ComfyNode):
+/opt/ai/ComfyUI/comfy_extras/nodes_images.py:290:class ImageFromBatch(IO.ComfyNode):
+== def lanczos / common_upscale / intermediate_device
+mkdir: Permission denied
+1054:def bislerp(samples, width, height):
+1130:def lanczos(samples, width, height):
+1140:def common_upscale(samples, width, height, upscale_method, crop):
+1267:def intermediate_device():
+1273:def intermediate_dtype():
+1279:def vae_device():
+1284:def vae_offload_device():
+1290:def vae_dtype(device=None, allowed_dtypes=[]):
+== sd.py VAE encode/decode tiled
+435:    def encode(self, text):
+490:    def decode(self, token_ids, skip_special_tokens=True):
+1151:        self.output_device = model_management.intermediate_device()
+1247:    def decode_tiled_(self, samples, tile_x=64, tile_y=64, overlap = 16):
+1261:    def decode_tiled_1d(self, samples, tile_x=256, overlap=32):
+1271:    def decode_tiled_3d(self, samples, tile_t=999, tile_x=32, tile_y=32, overlap=(1, 8, 8)):
+1279:    def encode_tiled_(self, pixel_samples, tile_x=512, tile_y=512, overlap = 64):
+1292:    def encode_tiled_1d(self, samples, tile_x=256 * 2048, overlap=64 * 2048):
+1311:    def encode_tiled_3d(self, samples, tile_t=9999, tile_x=512, tile_y=512, overlap=(1, 64, 64)):
+1334:    def decode(self, samples_in, vae_options={}):
+1360:                if getattr(self.first_stage_model, 'comfy_has_chunked_io', False):
+1455:    def decode_tiled(self, samples, tile_x=None, tile_y=None, overlap=None, tile_t=None, overlap_t=None):
+1487:    def encode(self, pixel_samples):
+1508:                    if getattr(self.first_stage_model, 'comfy_has_chunked_io', False):
+1545:    def encode_tiled(self, pixel_samples, tile_x=None, tile_y=None, overlap=None, tile_t=None, overlap_t=None):
+== versions
+/tmp/.lm_10120_54117362.sh: line 14: /data/ai-venv-cu130/bin/python: Permission denied
+== md5 of live files
+ae29cd8a795eea5c153e55a05933a1da  /opt/ai/ComfyUI/nodes.py
+0974d2b4a399541193ef8f5be010741e  /opt/ai/ComfyUI/comfy/utils.py
+bc49646f86802b00bc181cf073800cc0  /opt/ai/ComfyUI/comfy/sd.py
+36e8d69a806ddce0fa08300864efe55f  /opt/ai/ComfyUI/comfy/model_management.py
+22b1da260ebdfb472168c807a8c14116  /opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py
+c4e7a460397fa385e6e95eb5a51e0923  /opt/ai/ComfyUI/comfy_extras/nodes_seedvr.py
+7fe4debd8bb6c0a260475413e5c44ec2  /data/studio-video/bin/cmp50_video.py
+dd72095fe3e1ca3132dfcb7574023a8f  /home/lmserver/mf1207/sr4k.py
+9bb7035d83246930b69617ed8c761364  /home/lmserver/mf1207/prod4k.sh
+== copies
+cp: cannot create regular file '/data/ep01/ops4k/RT3/ref/nodes.py': No such file or directory
+cp: cannot create regular file '/data/ep01/ops4k/RT3/ref/comfy_utils.py': No such file or directory
+cp: cannot create regular file '/data/ep01/ops4k/RT3/ref/comfy_sd.py': No such file or directory
+cp: cannot create regular file '/data/ep01/ops4k/RT3/ref/comfy_model_management.py': No such file or directory
+PROBE1_DONE
+cp: cannot create regular file '/data/ep01/ops4k/RT3/ref/comfy_extras_nodes_seedvr.py': No such file or directory
+cp: cannot create regular file '/data/ep01/ops4k/RT3/ref/comfy_ldm_seedvr_vae.py': No such file or directory
+ls: cannot access '/data/ep01/ops4k/RT3/ref': No such file or directory
+
+[lm.py] RC=0

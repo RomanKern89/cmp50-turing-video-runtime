@@ -1,0 +1,36 @@
+17:27:55 start, SR4K_CHUNK=21/1
+deadman: release in 40 min
+V/F video: GPU0 0/0->200/0, GPU1 0/0->200/0, cap 1970 MHz
+take: vram used MiB = 289 289 | pl=225.00 W 225.00 W 
+pid 1017943: CMP50_TVE=1 SEEDVR2_RESIDENT=1 SEEDVR2_CACHE_QUANT_BYTES=4611686018427387904 CUDA_VISIBLE_DEVICES=0  
+pid 1017946: CMP50_TVE=1 SEEDVR2_RESIDENT=1 SEEDVR2_CACHE_QUANT_BYTES=4611686018427387904 CUDA_VISIBLE_DEVICES=1  
+GPU0 offsets core/mem (200, 0) sm 1965 mem 7000
+GPU1 offsets core/mem (200, 0) sm 1965 mem 7000
+17:28:08 pass C start: g0 91 shots, g1 91 shots
+17:33:03 g1 002 ok SR4K 002 7b tile=1024 src[18,81) 63 frames in 295s
+17:33:27 g0 001 ok SR4K 001 7b tile=1024 src[11,77) 66 frames in 319s
+17:37:19 g1 004 ok SR4K 004 7b tile=1024 src[9,63) 54 frames in 256s
+17:37:31 g0 003 ok SR4K 003 7b tile=1024 src[13,65) 52 frames in 244s
+17:41:32 g0 005 ok SR4K 005 7b tile=1024 src[14,65) 51 frames in 241s
+17:43:03 g1 007 ok SR4K 007 7b tile=1024 src[0,76) 76 frames in 343s
+17:46:48 g0 006 ok SR4K 006 7b tile=1024 src[15,81) 66 frames in 316s
+17:47:00 g1 008 ok SR4K 008 7b tile=1024 src[14,65) 51 frames in 238s
+17:50:52 g0 009 ok SR4K 009 7b tile=1024 src[14,65) 51 frames in 244s
+17:51:58 g1 011 ok SR4K 011 7b tile=1024 src[18,81) 63 frames in 298s
+17:57:12 g1 013 ok SR4K 013 7b tile=1024 src[11,77) 66 frames in 314s
+17:57:12 g1 paused before 015
+17:57:14 g0 010 ok SR4K 010 7b tile=1024 src[0,81) 81 frames in 382s
+17:58:22 g1 resumed
+18:02:12 g0 012 ok SR4K 012 7b tile=1024 src[18,81) 63 frames in 298s
+18:03:29 g1 015 ok SR4K 015 7b tile=1024 src[11,77) 66 frames in 306s
+18:07:09 g0 014 ok SR4K 014 7b tile=1024 src[18,81) 63 frames in 297s
+18:08:17 g1 017 ok SR4K 017 7b tile=1024 src[18,81) 63 frames in 289s
+18:12:07 g0 016 ok SR4K 016 7b tile=1024 src[16,81) 65 frames in 298s
+18:13:05 g1 018 ok SR4K 018 7b tile=1024 src[3,65) 62 frames in 288s
+18:17:04 g0 020 ok SR4K 020 7b tile=1024 src[18,81) 63 frames in 296s
+18:18:48 g1 019 ok SR4K 019 7b tile=1024 src[23,97) 74 frames in 342s
+18:22:41 g0 021 ok SR4K 021 7b tile=1024 src[11,81) 70 frames in 337s
+18:22:49 g1 022 ok SR4K 022 7b tile=1024 src[14,65) 51 frames in 240s
+18:22:49 g1 paused before 024
+18:27:19 g1 resumed
+18:29:47 g0 023 ok SR4K 023 7b tile=1024 src[0,91) 91 frames in 426s

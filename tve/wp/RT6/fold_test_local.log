@@ -1,0 +1,107 @@
+torch 2.15.0+cpu threads 4 weights ../wp/RT6/data/up_weights.safetensors
+EXACT rnd tr=1 5x7 F=6                   disabled     out (32, 6, 10, 14) rel_max 1.27e-15 (PASS) sigs 3  0.0s
+EXACT rnd tr=1 5x7 F=6                   init_whole   out (32, 6, 10, 14) rel_max 1.27e-15 (PASS) sigs 3  0.0s
+EXACT rnd tr=1 5x7 F=6                   run1         out (32, 6, 10, 14) rel_max 1.27e-15 (PASS) sigs 3  0.0s
+EXACT rnd tr=1 5x7 F=6                   run:2,1,1,1,1 out (32, 6, 10, 14) rel_max 1.27e-15 (PASS) sigs 3  0.0s
+EXACT rnd tr=1 5x7 F=6                   run:1,1,1,1,1,1 out (32, 6, 10, 14) rel_max 1.27e-15 (PASS) sigs 3  0.1s
+EXACT rnd tr=1 5x7 F=6                   run:3,2,1    out (32, 6, 10, 14) rel_max 1.27e-15 (PASS) sigs 3  0.0s
+EXACT rnd tr=1 1x4 F=5                   disabled     out (32, 5, 2, 8) rel_max 7.06e-16 (PASS) sigs 3  0.1s
+EXACT rnd tr=1 1x4 F=5                   init_whole   out (32, 5, 2, 8) rel_max 7.06e-16 (PASS) sigs 3  0.0s
+EXACT rnd tr=1 1x4 F=5                   run1         out (32, 5, 2, 8) rel_max 7.06e-16 (PASS) sigs 3  0.0s
+EXACT rnd tr=1 1x4 F=5                   run:2,1,1,1  out (32, 5, 2, 8) rel_max 7.06e-16 (PASS) sigs 3  0.0s
+EXACT rnd tr=1 1x4 F=5                   run:1,1,1,1,1 out (32, 5, 2, 8) rel_max 7.06e-16 (PASS) sigs 3  0.0s
+EXACT rnd tr=1 1x4 F=5                   run:3,2      out (32, 5, 2, 8) rel_max 7.06e-16 (PASS) sigs 3  0.1s
+EXACT rnd tr=1 4x1 F=5                   disabled     out (32, 5, 8, 2) rel_max 5.70e-16 (PASS) sigs 3  0.0s
+EXACT rnd tr=1 4x1 F=5                   init_whole   out (32, 5, 8, 2) rel_max 5.70e-16 (PASS) sigs 3  0.0s
+EXACT rnd tr=1 4x1 F=5                   run1         out (32, 5, 8, 2) rel_max 5.70e-16 (PASS) sigs 3  0.0s
+EXACT rnd tr=1 4x1 F=5                   run:2,1,1,1  out (32, 5, 8, 2) rel_max 5.70e-16 (PASS) sigs 3  0.0s
+EXACT rnd tr=1 4x1 F=5                   run:1,1,1,1,1 out (32, 5, 8, 2) rel_max 5.70e-16 (PASS) sigs 3  0.0s
+EXACT rnd tr=1 4x1 F=5                   run:3,2      out (32, 5, 8, 2) rel_max 5.70e-16 (PASS) sigs 3  0.0s
+EXACT rnd tr=1 1x1 F=4                   disabled     out (32, 4, 2, 2) rel_max 5.48e-16 (PASS) sigs 3  0.0s
+EXACT rnd tr=1 1x1 F=4                   init_whole   out (32, 4, 2, 2) rel_max 5.48e-16 (PASS) sigs 3  0.0s
+EXACT rnd tr=1 1x1 F=4                   run1         out (32, 4, 2, 2) rel_max 5.48e-16 (PASS) sigs 3  0.0s
+EXACT rnd tr=1 1x1 F=4                   run:2,1,1    out (32, 4, 2, 2) rel_max 5.48e-16 (PASS) sigs 3  0.1s
+EXACT rnd tr=1 1x1 F=4                   run:1,1,1,1  out (32, 4, 2, 2) rel_max 5.48e-16 (PASS) sigs 3  0.0s
+EXACT rnd tr=1 1x1 F=4                   run:3,1      out (32, 4, 2, 2) rel_max 5.48e-16 (PASS) sigs 3  0.0s
+EXACT rnd tr=1 6x9 F=7                   disabled     out (32, 7, 12, 18) rel_max 1.03e-15 (PASS) sigs 3  0.1s
+EXACT rnd tr=1 6x9 F=7                   init_whole   out (32, 7, 12, 18) rel_max 1.03e-15 (PASS) sigs 3  0.1s
+EXACT rnd tr=1 6x9 F=7                   run1         out (32, 7, 12, 18) rel_max 1.03e-15 (PASS) sigs 3  0.0s
+EXACT rnd tr=1 6x9 F=7                   run:2,1,1,1,1,1 out (32, 7, 12, 18) rel_max 1.03e-15 (PASS) sigs 3  0.0s
+EXACT rnd tr=1 6x9 F=7                   run:1,1,1,1,1,1,1 out (32, 7, 12, 18) rel_max 1.03e-15 (PASS) sigs 3  0.1s
+EXACT rnd tr=1 6x9 F=7                   run:3,2,1,1  out (32, 7, 12, 18) rel_max 1.03e-15 (PASS) sigs 3  0.1s
+EXACT rnd tr=2 5x7 F=6                   disabled     out (32, 11, 10, 14) rel_max 1.03e-15 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 5x7 F=6                   init_whole   out (32, 11, 10, 14) rel_max 1.03e-15 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 5x7 F=6                   run1         out (32, 11, 10, 14) rel_max 1.03e-15 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 5x7 F=6                   run:2,1,1,1,1 out (32, 11, 10, 14) rel_max 1.03e-15 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 5x7 F=6                   run:1,1,1,1,1,1 out (32, 11, 10, 14) rel_max 1.03e-15 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 5x7 F=6                   run:3,2,1    out (32, 11, 10, 14) rel_max 1.03e-15 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 5x7 F=6                   frames       out (32, 11, 10, 14) rel_max 1.03e-15 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 1x4 F=5                   disabled     out (32, 9, 2, 8) rel_max 7.96e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 1x4 F=5                   init_whole   out (32, 9, 2, 8) rel_max 7.96e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 1x4 F=5                   run1         out (32, 9, 2, 8) rel_max 7.96e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 1x4 F=5                   run:2,1,1,1  out (32, 9, 2, 8) rel_max 7.96e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 1x4 F=5                   run:1,1,1,1,1 out (32, 9, 2, 8) rel_max 7.96e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 1x4 F=5                   run:3,2      out (32, 9, 2, 8) rel_max 7.96e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 1x4 F=5                   frames       out (32, 9, 2, 8) rel_max 7.96e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 4x1 F=5                   disabled     out (32, 9, 8, 2) rel_max 7.15e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 4x1 F=5                   init_whole   out (32, 9, 8, 2) rel_max 7.15e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 4x1 F=5                   run1         out (32, 9, 8, 2) rel_max 7.15e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 4x1 F=5                   run:2,1,1,1  out (32, 9, 8, 2) rel_max 7.15e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 4x1 F=5                   run:1,1,1,1,1 out (32, 9, 8, 2) rel_max 7.15e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 4x1 F=5                   run:3,2      out (32, 9, 8, 2) rel_max 7.15e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 4x1 F=5                   frames       out (32, 9, 8, 2) rel_max 7.15e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 1x1 F=4                   disabled     out (32, 7, 2, 2) rel_max 5.81e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 1x1 F=4                   init_whole   out (32, 7, 2, 2) rel_max 5.81e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 1x1 F=4                   run1         out (32, 7, 2, 2) rel_max 5.81e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 1x1 F=4                   run:2,1,1    out (32, 7, 2, 2) rel_max 5.81e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 1x1 F=4                   run:1,1,1,1  out (32, 7, 2, 2) rel_max 5.81e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 1x1 F=4                   run:3,1      out (32, 7, 2, 2) rel_max 5.81e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 1x1 F=4                   frames       out (32, 7, 2, 2) rel_max 5.81e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 6x9 F=7                   disabled     out (32, 13, 12, 18) rel_max 8.98e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 6x9 F=7                   init_whole   out (32, 13, 12, 18) rel_max 8.98e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 6x9 F=7                   run1         out (32, 13, 12, 18) rel_max 8.98e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 6x9 F=7                   run:2,1,1,1,1,1 out (32, 13, 12, 18) rel_max 8.98e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 6x9 F=7                   run:1,1,1,1,1,1,1 out (32, 13, 12, 18) rel_max 8.98e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 6x9 F=7                   run:3,2,1,1  out (32, 13, 12, 18) rel_max 8.98e-16 (PASS) sigs 5  0.1s
+EXACT rnd tr=2 6x9 F=7                   frames       out (32, 13, 12, 18) rel_max 8.98e-16 (PASS) sigs 5  0.1s
+NEG   rnd tr=2 5x7                       run:2,1,1,1  fault swap_phase   rel_max 1.24e+00  (PASS: broke as expected)
+NEG   rnd tr=2 5x7                       run:2,1,1,1  fault shift        rel_max 1.24e+00  (PASS: broke as expected)
+NEG   rnd tr=2 5x7                       run:2,1,1,1  fault drop_slice   rel_max 2.62e-01  (PASS: broke as expected)
+NEG   rnd tr=2 5x7                       run:2,1,1,1  fault no_edge      rel_max 1.41e-01 interior 9.3e-16 edge 1.4e-01 (PASS: broke as expected)
+NEG   rnd tr=2 5x7                       run:2,1,1,1  fault head_zero    rel_max 6.06e-01 per-frame rel 6e-01 4e-01 7e-16 7e-16 6e-16 8e-16 9e-16 6e-16 8e-16 (PASS: broke as expected)
+NEG   rnd tr=1 5x7                       run1         fault swap_phase   rel_max 1.36e+00  (PASS: broke as expected)
+NEG   rnd tr=1 5x7                       run1         fault shift        rel_max 1.14e+00  (PASS: broke as expected)
+NEG   rnd tr=1 5x7                       run1         fault drop_slice   rel_max 2.53e-01  (PASS: broke as expected)
+NEG   rnd tr=1 5x7                       run1         fault no_edge      rel_max 1.18e-01 interior 8.2e-16 edge 1.2e-01 (PASS: broke as expected)
+NEG   rnd tr=1 5x7                       run1         fault head_zero    rel_max 7.06e-01 per-frame rel 7e-01 5e-01 8e-16 8e-16 8e-16 (PASS: broke as expected)
+NEG   rnd tr=2 5x7                       run:2,1,1,1  fault ring_tag     rel_max 1.15e+00  (PASS: broke as expected)
+NEG   rnd tr=2 5x7                       frames       fault ring_tag     rel_max 8.60e-01  (PASS: broke as expected)
+EXACT REAL up_blocks.0 C=512 tr=2 6x10   run:2,1,1    out (512, 7, 12, 20) rel_max 1.11e-15 (PASS) sigs 5  2.5s
+EXACT REAL up_blocks.0 C=512 tr=2 6x10   disabled     out (512, 7, 12, 20) rel_max 1.11e-15 (PASS) sigs 5  2.5s
+EXACT REAL up_blocks.1 C=512 tr=2 6x10   frames       out (512, 7, 12, 20) rel_max 1.02e-15 (PASS) sigs 5  2.4s
+EXACT REAL up_blocks.1 C=512 tr=2 6x10   run:2,1,1    out (512, 7, 12, 20) rel_max 1.02e-15 (PASS) sigs 5  2.6s
+NEG   REAL up_blocks.1                   frames       fault swap_phase   rel_max 9.34e-01  (PASS: broke as expected)
+NEG   REAL up_blocks.1                   frames       fault ring_tag     rel_max 3.98e-01  (PASS: broke as expected)
+EXACT REAL up_blocks.2 C=256 tr=1 6x10   run1         out (256, 5, 12, 20) rel_max 1.22e-15 (PASS) sigs 3  0.4s
+EXACT REAL up_blocks.2 C=256 tr=1 6x10   disabled     out (256, 5, 12, 20) rel_max 1.22e-15 (PASS) sigs 3  0.4s
+NEG   REAL up_blocks.2                   run1         fault no_edge      rel_max 1.28e-02 interior 1.2e-15 edge 1.3e-02 (PASS: broke as expected)
+NEG   REAL up_blocks.2                   run1         fault head_zero    rel_max 6.40e-01 per-frame rel 6e-01 4e-01 9e-16 9e-16 1e-15 (PASS: broke as expected)
+FLOP per 2560x1440 output frame (decoder convs, amortised over the temporal rate):
+  conv_in 16->512 @lat                                           0.01 TF  ->     0.01 TF
+  mid 4x conv 512 @lat                                           0.82 TF  ->     0.82 TF
+  up0 resnets 6x conv 512 @lat                                   1.22 TF  ->     1.22 TF
+  up0 upsampler 512 (t x2) -> 2x                                 1.69 TF  ->     0.48 TF
+  up1 resnets 6x conv 512 @2x                                    9.78 TF  ->     9.78 TF
+  up1 upsampler 512 (t x2) -> 4x                                13.53 TF  ->     3.87 TF
+  up2 resnets conv 512->256 + 5x 256 + 1x1 512->256 @4x         23.07 TF  ->    23.07 TF
+  up2 upsampler 256 (spatial) -> 8x                             13.53 TF  ->     5.80 TF
+  up3 resnets conv 256->128 + 5x 128 + 1x1 256->128 @8x         23.07 TF  ->    23.07 TF
+  conv_out 128->3 @8x                                            0.08 TF  ->     0.08 TF
+  TOTAL                                                         86.80 TF  ->    68.20 TF  (-21.4 %)
+FP16  REAL up_blocks.0 x~N(0,1)      ref_rms 1.24 | unfolded rel_rms 2.727e-04 max 4.166e-03 psnr 89.3 dB | folded rel_rms 2.926e-04 max 5.131e-03 psnr 88.7 dB | fold/unfold 1.073 | |Wc|max 0.743 subnormal 3.94e-03 ftz 2.12e-06
+FP16  REAL up_blocks.0 x~N(0,4)      ref_rms 4.96 | unfolded rel_rms 2.725e-04 max 1.714e-02 psnr 91.0 dB | folded rel_rms 2.929e-04 max 2.011e-02 psnr 90.4 dB | fold/unfold 1.075 | |Wc|max 0.743 subnormal 3.94e-03 ftz 2.12e-06
+FP16  REAL up_blocks.1 x~N(0,1)      ref_rms 1.75 | unfolded rel_rms 2.696e-04 max 4.010e-03 psnr 86.9 dB | folded rel_rms 2.928e-04 max 4.624e-03 psnr 86.1 dB | fold/unfold 1.086 | |Wc|max 0.41 subnormal 2.48e-03 ftz 1.25e-06
+FP16  REAL up_blocks.1 x~N(0,4)      ref_rms 7 | unfolded rel_rms 2.696e-04 max 1.802e-02 psnr 88.6 dB | folded rel_rms 2.929e-04 max 1.750e-02 psnr 87.9 dB | fold/unfold 1.086 | |Wc|max 0.41 subnormal 2.48e-03 ftz 1.25e-06
+FP16  REAL up_blocks.2 x~N(0,1)      ref_rms 1.46 | unfolded rel_rms 2.642e-04 max 3.119e-03 psnr 87.1 dB | folded rel_rms 2.936e-04 max 3.185e-03 psnr 86.2 dB | fold/unfold 1.112 | |Wc|max 0.792 subnormal 2.48e-03 ftz 9.54e-07
+FP16  REAL up_blocks.2 x~N(0,4)      ref_rms 5.85 | unfolded rel_rms 2.639e-04 max 1.058e-02 psnr 86.8 dB | folded rel_rms 2.935e-04 max 1.222e-02 psnr 85.9 dB | fold/unfold 1.112 | |Wc|max 0.792 subnormal 2.48e-03 ftz 9.54e-07
+FOLD_TEST_PASS

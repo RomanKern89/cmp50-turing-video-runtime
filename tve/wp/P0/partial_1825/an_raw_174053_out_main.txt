@@ -1,0 +1,279 @@
+# P0 table [main] raw=/data/ep01/ops4k/P0/raw_174053
+
+ws events: {"_connected": 2, "_hist_saved": 18, "_start": 1, "progress": 1319, "progress_state": 1826, "status": 54}; nvidia-smi bad samples: 0 of 2538
+process start times corrected by +0.165 s (frac of boot time; /proc/uptime vs integer btime)
+prompts in history: 18; complete (started after listener, success, all nodes timed, win.json fresh): 16
+  excluded: port 8188 shot 005 status success complete=False why=- stale=False
+  excluded: port 8189 shot 007 status success complete=False why=- stale=False
+
+## All prompts, raw node timeline (incl. excluded): id type dur(s) [cached_ws/cached_hist]
+
+- port 8188 shot 005 start 1796751451.94 end 1796751691.03 span 239.09 exec_in 239.09 got_prompt 1796751451.92 dit_sit None rife (100, 7): 5 UNETLoader 0.00 [c1/1]; 6 VAELoader 0.00 [c1/1]; 15 FrameInterpolationModelLoader 0.00 [c1/1]; 1 LoadVideo 0.00 [c1/0]; 2 GetVideoComponents 0.00 [c1/0]; 3 ImageFromBatch 0.00 [c1/0]; 4 ImageScaleBy 0.00 [c1/0]; 7 SeedVR2Preprocess 0.00 [c1/0]; 8 VAEEncodeTiled 0.00 [c1/0]; 9 SeedVR2TemporalChunk 0.00 [c1/0]; 10 SeedVR2Conditioning 0.00 [c1/0]; 11 KSampler 0.00 [c1/0]; 12 SeedVR2TemporalMerge 0.00 [c1/0]; 13 VAEDecodeTiled 0.00 [c1/0]; 14 SeedVR2PostProcessing 0.00 [c1/0]; 16 FrameInterpolate 0.00 [c1/0]; 17 CreateVideo 0.00 [c1/0]; 18 SaveVideo 0.00 [c1/0]
+- port 8188 shot 006 start 1796751692.82 end 1796752006.61 span 313.78 exec_in 313.78 got_prompt 1796751692.81 dit_sit [13.51, 13.34, 11.44] rife (130, 10): 5 UNETLoader 0.00 [c1/1]; 6 VAELoader 0.00 [c1/1]; 15 FrameInterpolationModelLoader 0.00 [c1/1]; 1 LoadVideo 0.00; 2 GetVideoComponents 0.53; 3 ImageFromBatch 0.05; 4 ImageScaleBy 6.69; 7 SeedVR2Preprocess 0.81; 8 VAEEncodeTiled 55.23; 9 SeedVR2TemporalChunk 0.01; 10 SeedVR2Conditioning 0.01; 11 KSampler 39.36; 12 SeedVR2TemporalMerge 0.01; 13 VAEDecodeTiled 140.77; 14 SeedVR2PostProcessing 8.52; 16 FrameInterpolate 10.44; 17 CreateVideo 0.00; 18 SaveVideo 50.48
+- port 8188 shot 009 start 1796752008.94 end 1796752251.81 span 242.87 exec_in 242.87 got_prompt 1796752008.93 dit_sit [15.43, 13.35] rife (100, 8): 5 UNETLoader 0.00 [c1/1]; 6 VAELoader 0.00 [c1/1]; 15 FrameInterpolationModelLoader 0.00 [c1/1]; 1 LoadVideo 0.00; 2 GetVideoComponents 0.47; 3 ImageFromBatch 0.04; 4 ImageScaleBy 5.94; 7 SeedVR2Preprocess 0.64; 8 VAEEncodeTiled 42.23; 9 SeedVR2TemporalChunk 0.00; 10 SeedVR2Conditioning 0.01; 11 KSampler 29.59; 12 SeedVR2TemporalMerge 0.01; 13 VAEDecodeTiled 108.20; 14 SeedVR2PostProcessing 6.77; 16 FrameInterpolate 8.44; 17 CreateVideo 0.00; 18 SaveVideo 39.37
+- port 8188 shot 010 start 1796752253.01 end 1796752634.16 span 381.14 exec_in 381.15 got_prompt 1796752252.99 dit_sit [11.5, 11.29, 11.3, 11.32] rife (160, 13): 5 UNETLoader 0.00 [c1/1]; 6 VAELoader 0.00 [c1/1]; 15 FrameInterpolationModelLoader 0.00 [c1/1]; 1 LoadVideo 0.00; 2 GetVideoComponents 0.61; 3 ImageFromBatch 0.07; 4 ImageScaleBy 10.04; 7 SeedVR2Preprocess 0.67; 8 VAEEncodeTiled 64.32; 9 SeedVR2TemporalChunk 0.02; 10 SeedVR2Conditioning 0.05; 11 KSampler 46.72; 12 SeedVR2TemporalMerge 0.01; 13 VAEDecodeTiled 163.38; 14 SeedVR2PostProcessing 10.91; 16 FrameInterpolate 14.39; 17 CreateVideo 0.00; 18 SaveVideo 68.84
+- port 8188 shot 012 start 1796752634.84 end 1796752931.88 span 297.04 exec_in 297.04 got_prompt 1796752634.83 dit_sit [13.49, 13.48, 9.5] rife (124, 9): 5 UNETLoader 0.00 [c1/1]; 6 VAELoader 0.00 [c1/1]; 15 FrameInterpolationModelLoader 0.00 [c1/1]; 1 LoadVideo 0.01; 2 GetVideoComponents 0.60; 3 ImageFromBatch 0.06; 4 ImageScaleBy 7.62; 7 SeedVR2Preprocess 0.85; 8 VAEEncodeTiled 51.67; 9 SeedVR2TemporalChunk 0.01; 10 SeedVR2Conditioning 0.01; 11 KSampler 37.59; 12 SeedVR2TemporalMerge 0.01; 13 VAEDecodeTiled 132.16; 14 SeedVR2PostProcessing 8.16; 16 FrameInterpolate 10.07; 17 CreateVideo 0.00; 18 SaveVideo 46.42
+- port 8188 shot 014 start 1796752932.54 end 1796753229.03 span 296.49 exec_in 296.49 got_prompt 1796752932.52 dit_sit [13.65, 13.36, 9.5] rife (124, 9): 5 UNETLoader 0.00 [c1/1]; 6 VAELoader 0.00 [c1/1]; 15 FrameInterpolationModelLoader 0.00 [c1/1]; 1 LoadVideo 0.00; 2 GetVideoComponents 0.56; 3 ImageFromBatch 0.05; 4 ImageScaleBy 7.14; 7 SeedVR2Preprocess 0.80; 8 VAEEncodeTiled 52.02; 9 SeedVR2TemporalChunk 0.00; 10 SeedVR2Conditioning 0.01; 11 KSampler 37.71; 12 SeedVR2TemporalMerge 0.01; 13 VAEDecodeTiled 132.38; 14 SeedVR2PostProcessing 8.10; 16 FrameInterpolate 10.28; 17 CreateVideo 0.00; 18 SaveVideo 46.33
+- port 8188 shot 016 start 1796753229.64 end 1796753527.43 span 297.80 exec_in 297.80 got_prompt 1796753229.62 dit_sit [13.53, 13.44, 9.51] rife (128, 10): 5 UNETLoader 0.00 [c1/1]; 6 VAELoader 0.00 [c1/1]; 15 FrameInterpolationModelLoader 0.00 [c1/1]; 1 LoadVideo 0.00; 2 GetVideoComponents 0.55; 3 ImageFromBatch 0.05; 4 ImageScaleBy 7.24; 7 SeedVR2Preprocess 0.52; 8 VAEEncodeTiled 51.99; 9 SeedVR2TemporalChunk 0.00; 10 SeedVR2Conditioning 0.01; 11 KSampler 37.48; 12 SeedVR2TemporalMerge 0.01; 13 VAEDecodeTiled 132.57; 14 SeedVR2PostProcessing 8.39; 16 FrameInterpolate 10.35; 17 CreateVideo 0.00; 18 SaveVideo 47.49
+- port 8188 shot 020 start 1796753528.11 end 1796753823.77 span 295.67 exec_in 295.67 got_prompt 1796753528.07 dit_sit [13.53, 13.41, 9.51] rife (124, 9): 5 UNETLoader 0.00 [c1/1]; 6 VAELoader 0.00 [c1/1]; 15 FrameInterpolationModelLoader 0.00 [c1/1]; 1 LoadVideo 0.01; 2 GetVideoComponents 0.63; 3 ImageFromBatch 0.05; 4 ImageScaleBy 6.63; 7 SeedVR2Preprocess 0.78; 8 VAEEncodeTiled 51.99; 9 SeedVR2TemporalChunk 0.00; 10 SeedVR2Conditioning 0.01; 11 KSampler 37.45; 12 SeedVR2TemporalMerge 0.01; 13 VAEDecodeTiled 132.55; 14 SeedVR2PostProcessing 8.02; 16 FrameInterpolate 10.14; 17 CreateVideo 0.00; 18 SaveVideo 45.89
+- port 8188 shot 021 start 1796753824.55 end 1796754160.89 span 336.35 exec_in 336.35 got_prompt 1796753824.53 dit_sit [13.53, 13.33, 13.42] rife (138, 10): 5 UNETLoader 0.00 [c1/1]; 6 VAELoader 0.00 [c1/1]; 15 FrameInterpolationModelLoader 0.00 [c1/1]; 1 LoadVideo 0.00; 2 GetVideoComponents 0.55; 3 ImageFromBatch 0.05; 4 ImageScaleBy 7.20; 7 SeedVR2Preprocess 0.85; 8 VAEEncodeTiled 58.42; 9 SeedVR2TemporalChunk 0.01; 10 SeedVR2Conditioning 0.02; 11 KSampler 41.34; 12 SeedVR2TemporalMerge 0.01; 13 VAEDecodeTiled 148.96; 14 SeedVR2PostProcessing 9.13; 16 FrameInterpolate 11.28; 17 CreateVideo 0.00; 18 SaveVideo 57.51
+- port 8189 shot 007 start 1796751439.79 end 1796751782.67 span 342.88 exec_in 342.88 got_prompt 1796751439.77 dit_sit None rife (150, 11): 5 UNETLoader 0.00 [c1/1]; 6 VAELoader 0.00 [c1/1]; 15 FrameInterpolationModelLoader 0.00 [c1/1]; 1 LoadVideo 0.00 [c1/0]; 2 GetVideoComponents 0.00 [c1/0]; 3 ImageFromBatch 0.00 [c1/0]; 4 ImageScaleBy 0.00 [c1/0]; 7 SeedVR2Preprocess 0.00 [c1/0]; 8 VAEEncodeTiled 0.00 [c1/0]; 9 SeedVR2TemporalChunk 0.00 [c1/0]; 10 SeedVR2Conditioning 0.00 [c1/0]; 11 KSampler 0.00 [c1/0]; 12 SeedVR2TemporalMerge 0.00 [c1/0]; 13 VAEDecodeTiled 33.93; 14 SeedVR2PostProcessing 9.71; 16 FrameInterpolate 12.03; 17 CreateVideo 0.00; 18 SaveVideo 55.43
+- port 8189 shot 008 start 1796751783.29 end 1796752019.80 span 236.51 exec_in 236.51 got_prompt 1796751783.27 dit_sit [15.08, 13.03] rife (100, 7): 5 UNETLoader 0.00 [c1/1]; 6 VAELoader 0.00 [c1/1]; 15 FrameInterpolationModelLoader 0.00 [c1/1]; 1 LoadVideo 0.00; 2 GetVideoComponents 0.40; 3 ImageFromBatch 0.04; 4 ImageScaleBy 5.71; 7 SeedVR2Preprocess 0.64; 8 VAEEncodeTiled 41.00; 9 SeedVR2TemporalChunk 0.00; 10 SeedVR2Conditioning 0.01; 11 KSampler 28.69; 12 SeedVR2TemporalMerge 0.01; 13 VAEDecodeTiled 104.16; 14 SeedVR2PostProcessing 6.89; 16 FrameInterpolate 8.23; 17 CreateVideo 0.00; 18 SaveVideo 39.43
+- port 8189 shot 011 start 1796752021.03 end 1796752315.70 span 294.67 exec_in 294.67 got_prompt 1796752021.01 dit_sit [13.25, 13.05, 9.3] rife (124, 10): 5 UNETLoader 0.00 [c1/1]; 6 VAELoader 0.00 [c1/1]; 15 FrameInterpolationModelLoader 0.00 [c1/1]; 1 LoadVideo 0.00; 2 GetVideoComponents 0.49; 3 ImageFromBatch 0.04; 4 ImageScaleBy 6.41; 7 SeedVR2Preprocess 0.72; 8 VAEEncodeTiled 50.44; 9 SeedVR2TemporalChunk 0.00; 10 SeedVR2Conditioning 0.01; 11 KSampler 36.55; 12 SeedVR2TemporalMerge 0.01; 13 VAEDecodeTiled 127.81; 14 SeedVR2PostProcessing 9.15; 16 FrameInterpolate 10.38; 17 CreateVideo 0.00; 18 SaveVideo 51.78
+- port 8189 shot 013 start 1796752318.85 end 1796752632.41 span 313.56 exec_in 313.56 got_prompt 1796752318.83 dit_sit [13.16, 12.97, 11.1] rife (130, 11): 5 UNETLoader 0.00 [c1/1]; 6 VAELoader 0.00 [c1/1]; 15 FrameInterpolationModelLoader 0.00 [c1/1]; 1 LoadVideo 0.00; 2 GetVideoComponents 0.47; 3 ImageFromBatch 0.05; 4 ImageScaleBy 8.11; 7 SeedVR2Preprocess 0.88; 8 VAEEncodeTiled 53.02; 9 SeedVR2TemporalChunk 0.00; 10 SeedVR2Conditioning 0.01; 11 KSampler 38.12; 12 SeedVR2TemporalMerge 0.01; 13 VAEDecodeTiled 134.99; 14 SeedVR2PostProcessing 9.50; 16 FrameInterpolate 11.45; 17 CreateVideo 0.00; 18 SaveVideo 55.72
+- port 8189 shot 015 start 1796752703.07 end 1796753008.70 span 305.63 exec_in 305.63 got_prompt 1796752703.05 dit_sit [13.39, 13.03, 11.14] rife (130, 10): 1 LoadVideo 0.01; 2 GetVideoComponents 0.59; 3 ImageFromBatch 0.05; 4 ImageScaleBy 7.07; 6 VAELoader 0.13; 7 SeedVR2Preprocess 0.82; 8 VAEEncodeTiled 53.64; 9 SeedVR2TemporalChunk 0.00; 5 UNETLoader 0.14; 10 SeedVR2Conditioning 0.01; 11 KSampler 38.45; 12 SeedVR2TemporalMerge 0.01; 13 VAEDecodeTiled 135.75; 14 SeedVR2PostProcessing 8.92; 15 FrameInterpolationModelLoader 0.02; 16 FrameInterpolate 10.66; 17 CreateVideo 0.00; 18 SaveVideo 49.34
+- port 8189 shot 017 start 1796753009.30 end 1796753297.40 span 288.10 exec_in 288.10 got_prompt 1796753009.28 dit_sit [13.24, 13.1, 9.29] rife (124, 9): 5 UNETLoader 0.00 [c1/1]; 6 VAELoader 0.00 [c1/1]; 15 FrameInterpolationModelLoader 0.00 [c1/1]; 1 LoadVideo 0.00; 2 GetVideoComponents 0.50; 3 ImageFromBatch 0.04; 4 ImageScaleBy 6.68; 7 SeedVR2Preprocess 0.80; 8 VAEEncodeTiled 50.46; 9 SeedVR2TemporalChunk 0.00; 10 SeedVR2Conditioning 0.01; 11 KSampler 36.63; 12 SeedVR2TemporalMerge 0.01; 13 VAEDecodeTiled 128.18; 14 SeedVR2PostProcessing 8.58; 16 FrameInterpolate 9.96; 17 CreateVideo 0.00; 18 SaveVideo 45.15
+- port 8189 shot 018 start 1796753298.16 end 1796753585.47 span 287.31 exec_in 287.31 got_prompt 1796753298.14 dit_sit [13.27, 13.08, 9.28] rife (122, 9): 5 UNETLoader 0.00 [c1/1]; 6 VAELoader 0.00 [c1/1]; 15 FrameInterpolationModelLoader 0.00 [c1/1]; 1 LoadVideo 0.00; 2 GetVideoComponents 0.42; 3 ImageFromBatch 0.04; 4 ImageScaleBy 6.45; 7 SeedVR2Preprocess 0.80; 8 VAEEncodeTiled 50.44; 9 SeedVR2TemporalChunk 0.00; 10 SeedVR2Conditioning 0.01; 11 KSampler 36.54; 12 SeedVR2TemporalMerge 0.01; 13 VAEDecodeTiled 128.24; 14 SeedVR2PostProcessing 8.41; 16 FrameInterpolate 10.07; 17 CreateVideo 0.00; 18 SaveVideo 44.78
+- port 8189 shot 019 start 1796753586.25 end 1796753928.20 span 341.96 exec_in 341.96 got_prompt 1796753586.23 dit_sit [11.35, 11.15, 11.15, 9.28] rife (146, 11): 5 UNETLoader 0.00 [c1/1]; 6 VAELoader 0.00 [c1/1]; 15 FrameInterpolationModelLoader 0.00 [c1/1]; 1 LoadVideo 0.00; 2 GetVideoComponents 0.60; 3 ImageFromBatch 0.05; 4 ImageScaleBy 8.31; 7 SeedVR2Preprocess 0.97; 8 VAEEncodeTiled 59.72; 9 SeedVR2TemporalChunk 0.01; 10 SeedVR2Conditioning 0.01; 11 KSampler 44.00; 12 SeedVR2TemporalMerge 0.01; 13 VAEDecodeTiled 151.90; 14 SeedVR2PostProcessing 9.49; 16 FrameInterpolate 11.80; 17 CreateVideo 0.00; 18 SaveVideo 54.05
+- port 8189 shot 022 start 1796753928.92 end 1796754168.72 span 239.80 exec_in 239.80 got_prompt 1796753928.90 dit_sit [15.11, 13.03] rife (100, 8): 5 UNETLoader 0.00 [c1/1]; 6 VAELoader 0.00 [c1/1]; 15 FrameInterpolationModelLoader 0.00 [c1/1]; 1 LoadVideo 0.00; 2 GetVideoComponents 0.42; 3 ImageFromBatch 0.04; 4 ImageScaleBy 5.31; 7 SeedVR2Preprocess 0.66; 8 VAEEncodeTiled 41.14; 9 SeedVR2TemporalChunk 0.00; 10 SeedVR2Conditioning 0.01; 11 KSampler 28.77; 12 SeedVR2TemporalMerge 0.01; 13 VAEDecodeTiled 104.71; 14 SeedVR2PostProcessing 7.11; 16 FrameInterpolate 8.73; 17 CreateVideo 0.00; 18 SaveVideo 41.53
+
+## Per shot (complete prompts)
+
+| GPU | shot | frames | win.json s | Comfy 'executed in' s | history span s | sum nodes s | sum/win | gap before s | DiT chunks (journal s/it) | disk loads | TVE err |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 006 | 66 | 315.9 | 313.78 | 313.78 | 312.91 | 0.991 | 1.79 | 3: 13.5+13.3+11.4 lat[7, 7, 6] | 0 | 0 |
+| 0 | 009 | 51 | 243.7 | 242.87 | 242.87 | 241.72 | 0.992 | 2.33 | 2: 15.4+13.3 lat[8, 7] | 0 | 0 |
+| 0 | 010 | 81 | 381.5 | 381.15 | 381.14 | 380.04 | 0.996 | 1.20 | 4: 11.5+11.3+11.3+11.3 lat[6, 6, 6, 6] | 0 | 0 |
+| 0 | 012 | 63 | 297.5 | 297.04 | 297.04 | 295.23 | 0.992 | 0.68 | 3: 13.5+13.5+9.5 lat[7, 7, 5] | 0 | 0 |
+| 0 | 014 | 63 | 296.8 | 296.49 | 296.49 | 295.39 | 0.995 | 0.66 | 3: 13.7+13.4+9.5 lat[7, 7, 5] | 0 | 0 |
+| 0 | 016 | 65 | 298.2 | 297.80 | 297.80 | 296.66 | 0.995 | 0.61 | 3: 13.5+13.4+9.5 lat[7, 7, 5] | 0 | 0 |
+| 0 | 020 | 63 | 296.2 | 295.67 | 295.67 | 294.14 | 0.993 | 0.67 | 3: 13.5+13.4+9.5 lat[7, 7, 5] | 0 | 0 |
+| 0 | 021 | 70 | 336.7 | 336.35 | 336.35 | 335.32 | 0.996 | 0.77 | 3: 13.5+13.3+13.4 lat[7, 7, 7] | 0 | 0 |
+| 1 | 008 | 51 | 237.5 | 236.51 | 236.51 | 235.22 | 0.990 | 0.62 | 2: 15.1+13.0 lat[8, 7] | 0 | 0 |
+| 1 | 011 | 63 | 297.6 | 294.67 | 294.67 | 293.80 | 0.987 | 1.23 | 3: 13.2+13.1+9.3 lat[7, 7, 5] | 0 | 0 |
+| 1 | 013 | 66 | 313.9 | 313.56 | 313.56 | 312.33 | 0.995 | 3.15 | 3: 13.2+13.0+11.1 lat[7, 7, 6] | 0 | 0 |
+| 1 | 015 | 66 | 306.0 | 305.63 | 305.63 | 305.59 | 0.999 | 70.66 | 3: 13.4+13.0+11.1 lat[7, 7, 6] | 1 | 0 |
+| 1 | 017 | 63 | 288.6 | 288.10 | 288.10 | 287.02 | 0.995 | 0.60 | 3: 13.2+13.1+9.3 lat[7, 7, 5] | 0 | 0 |
+| 1 | 018 | 62 | 287.8 | 287.31 | 287.31 | 286.24 | 0.995 | 0.75 | 3: 13.3+13.1+9.3 lat[7, 7, 5] | 0 | 0 |
+| 1 | 019 | 74 | 342.4 | 341.96 | 341.96 | 340.91 | 0.996 | 0.78 | 4: 11.3+11.2+11.2+9.3 lat[6, 6, 6, 5] | 0 | 0 |
+| 1 | 022 | 51 | 240.1 | 239.80 | 239.80 | 238.45 | 0.993 | 0.72 | 2: 15.1+13.0 lat[8, 7] | 0 | 0 |
+
+## Per shot by node: seconds (GPU util %, comfy CPU %)
+
+| node | g0 006 (66f) | g0 009 (51f) | g0 010 (81f) | g0 012 (63f) | g0 014 (63f) | g0 016 (65f) | g0 020 (63f) | g0 021 (70f) | g1 008 (51f) | g1 011 (63f) | g1 013 (66f) | g1 015 (66f) | g1 017 (63f) | g1 018 (62f) | g1 019 (74f) | g1 022 (51f) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| LoadVideo | 0.00 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.01 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.01 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.01 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.00 (-, -) |
+| GetVideoComponents | 0.53 (0, -) | 0.47 (-, -) | 0.61 (-, -) | 0.60 (0, 424) | 0.56 (0, -) | 0.55 (0, -) | 0.63 (0, -) | 0.55 (0, 229) | 0.40 (0, 131) | 0.49 (-, -) | 0.47 (-, -) | 0.59 (-, -) | 0.50 (0, -) | 0.42 (-, 275) | 0.60 (0, 364) | 0.42 (-, -) |
+| ImageFromBatch | 0.05 (-, -) | 0.04 (-, -) | 0.07 (0, -) | 0.06 (-, -) | 0.05 (-, 618) | 0.05 (-, -) | 0.05 (-, -) | 0.05 (-, -) | 0.04 (-, -) | 0.04 (-, -) | 0.05 (-, -) | 0.05 (-, -) | 0.04 (-, -) | 0.04 (-, -) | 0.05 (-, -) | 0.04 (-, -) |
+| ImageScaleBy | 6.69 (0, 173) | 5.94 (0, 176) | 10.04 (0, 159) | 7.62 (0, 134) | 7.14 (0, 116) | 7.24 (0, 171) | 6.63 (0, 180) | 7.20 (0, 155) | 5.71 (0, 183) | 6.41 (0, 199) | 8.11 (0, 159) | 7.07 (0, 177) | 6.68 (0, 174) | 6.45 (0, 145) | 8.31 (0, 144) | 5.31 (0, 173) |
+| UNETLoader | cached | cached | cached | cached | cached | cached | cached | cached | cached | cached | cached | 0.14 (-, -) | cached | cached | cached | cached |
+| VAELoader | cached | cached | cached | cached | cached | cached | cached | cached | cached | cached | cached | 0.13 (-, -) | cached | cached | cached | cached |
+| SeedVR2Preprocess | 0.81 (-, 1118) | 0.64 (0, 708) | 0.67 (-, 570) | 0.85 (-, 648) | 0.80 (0, -) | 0.52 (0, -) | 0.78 (-, 1157) | 0.85 (0, 968) | 0.64 (0, -) | 0.72 (-, -) | 0.88 (0, 762) | 0.82 (-, 854) | 0.80 (0, 1110) | 0.80 (0, 874) | 0.97 (0, 996) | 0.66 (-, -) |
+| VAEEncodeTiled | 55.23 (97, 112) | 42.23 (97, 120) | 64.32 (96, 124) | 51.67 (98, 121) | 52.02 (97, 132) | 51.99 (97, 129) | 51.99 (96, 113) | 58.42 (97, 117) | 41.00 (97, 132) | 50.44 (96, 128) | 53.02 (95, 122) | 53.64 (96, 122) | 50.46 (97, 113) | 50.44 (98, 119) | 59.72 (98, 118) | 41.14 (95, 134) |
+| SeedVR2TemporalChunk | 0.01 (-, -) | 0.00 (-, -) | 0.02 (-, -) | 0.01 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.01 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.01 (-, -) | 0.00 (-, -) |
+| SeedVR2Conditioning | 0.01 (-, -) | 0.01 (-, -) | 0.05 (-, 255) | 0.01 (-, -) | 0.01 (-, -) | 0.01 (-, -) | 0.01 (-, -) | 0.02 (-, -) | 0.01 (-, -) | 0.01 (-, -) | 0.01 (-, -) | 0.01 (-, -) | 0.01 (-, -) | 0.01 (-, -) | 0.01 (-, -) | 0.01 (-, -) |
+| KSampler | 39.36 (97, 105) | 29.59 (97, 104) | 46.72 (97, 103) | 37.59 (97, 103) | 37.71 (96, 103) | 37.48 (97, 104) | 37.45 (97, 104) | 41.34 (97, 104) | 28.69 (98, 104) | 36.55 (97, 105) | 38.12 (97, 104) | 38.45 (97, 132) | 36.63 (97, 104) | 36.54 (97, 104) | 44.00 (97, 105) | 28.77 (98, 104) |
+| SeedVR2TemporalMerge | 0.01 (-, -) | 0.01 (-, -) | 0.01 (-, -) | 0.01 (-, -) | 0.01 (-, -) | 0.01 (-, -) | 0.01 (-, -) | 0.01 (-, -) | 0.01 (-, -) | 0.01 (-, -) | 0.01 (-, -) | 0.01 (-, -) | 0.01 (-, -) | 0.01 (-, -) | 0.01 (-, -) | 0.01 (-, -) |
+| VAEDecodeTiled | 140.77 (99, 113) | 108.20 (99, 114) | 163.38 (99, 117) | 132.16 (99, 118) | 132.38 (99, 109) | 132.57 (98, 112) | 132.55 (99, 117) | 148.96 (99, 117) | 104.16 (98, 113) | 127.81 (98, 114) | 134.99 (99, 114) | 135.75 (99, 114) | 128.18 (99, 117) | 128.24 (99, 113) | 151.90 (98, 118) | 104.71 (99, 113) |
+| SeedVR2PostProcessing | 8.52 (51, 553) | 6.77 (47, 551) | 10.91 (46, 477) | 8.16 (52, 514) | 8.10 (53, 590) | 8.39 (52, 563) | 8.02 (50, 500) | 9.13 (49, 513) | 6.89 (55, 579) | 9.15 (45, 555) | 9.50 (42, 508) | 8.92 (52, 557) | 8.58 (47, 480) | 8.41 (49, 541) | 9.49 (52, 529) | 7.11 (50, 544) |
+| FrameInterpolationModelLoader | cached | cached | cached | cached | cached | cached | cached | cached | cached | cached | cached | 0.02 (-, -) | cached | cached | cached | cached |
+| FrameInterpolate | 10.44 (66, 216) | 8.44 (68, 200) | 14.39 (62, 212) | 10.07 (64, 224) | 10.28 (64, 239) | 10.35 (65, 211) | 10.14 (67, 237) | 11.28 (66, 210) | 8.23 (61, 203) | 10.38 (65, 245) | 11.45 (64, 197) | 10.66 (64, 252) | 9.96 (67, 238) | 10.07 (62, 242) | 11.80 (69, 212) | 8.73 (59, 221) |
+| CreateVideo | 0.00 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.00 (-, -) | 0.00 (-, -) |
+| SaveVideo | 50.48 (1, 545) | 39.37 (1, 542) | 68.84 (1, 506) | 46.42 (2, 550) | 46.33 (2, 552) | 47.49 (1, 566) | 45.89 (1, 544) | 57.51 (1, 518) | 39.43 (2, 542) | 51.78 (0, 513) | 55.72 (1, 504) | 49.34 (1, 539) | 45.15 (1, 553) | 44.78 (2, 553) | 54.05 (1, 561) | 41.53 (1, 516) |
+
+## Aggregate over 16 complete shots, 1018 window frames, 4780.4 s of shots (win.json)
+
+| node | total s | s per window frame | fit a + b*frames (R2) | mean GPU util % | mean GPU W | SM MHz | power cap % of time (1 s flag) | comfy CPU % | share of shot (win.json) |
+|---|---|---|---|---|---|---|---|---|---|
+| LoadVideo | 0.1 | 0.000 | 0.0 + 0.000*f (0.02) | - | - | - | - | - | 0.0 % |
+| GetVideoComponents | 8.4 | 0.008 | 0.1 + 0.006*f (0.49) | 0 | 83 | 1965 | - | 298 | 0.2 % |
+| ImageFromBatch | 0.8 | 0.001 | -0.0 + 0.001*f (0.63) | 0 | 85 | 1965 | - | 618 | 0.0 % |
+| ImageScaleBy | 112.5 | 0.111 | -1.1 + 0.128*f (0.81) | 0 | 81 | 1965 | - | 162 | 2.4 % |
+| UNETLoader (cached 15/16) | 0.1 | 0.000 | - | - | - | - | - | - | 0.0 % |
+| VAELoader (cached 15/16) | 0.1 | 0.000 | - | - | - | - | - | - | 0.0 % |
+| SeedVR2Preprocess | 12.2 | 0.012 | 0.4 + 0.006*f (0.17) | 0 | 80 | 1965 | - | 895 | 0.3 % |
+| VAEEncodeTiled | 827.7 | 0.813 | 1.4 + 0.791*f (0.98) | 97 | 216 | 1628 | - | 122 | 17.3 % |
+| SeedVR2TemporalChunk | 0.1 | 0.000 | -0.0 + 0.000*f (0.39) | - | - | - | - | - | 0.0 % |
+| SeedVR2Conditioning | 0.2 | 0.000 | -0.0 + 0.001*f (0.47) | - | - | - | - | 255 | 0.0 % |
+| KSampler | 595.0 | 0.584 | -1.9 + 0.614*f (0.98) | 97 | 213 | 1705 | - | 106 | 12.4 % |
+| SeedVR2TemporalMerge | 0.1 | 0.000 | -0.0 + 0.000*f (0.93) | - | - | - | - | - | 0.0 % |
+| VAEDecodeTiled | 2106.7 | 2.069 | 4.4 + 2.001*f (0.98) | 99 | 215 | 1579 | - | 115 | 44.1 % |
+| SeedVR2PostProcessing | 136.1 | 0.134 | 0.5 + 0.126*f (0.89) | 49 | 124 | 1965 | - | 533 | 2.8 % |
+| FrameInterpolationModelLoader (cached 15/16) | 0.0 | 0.000 | - | - | - | - | - | - | 0.0 % |
+| FrameInterpolate | 166.7 | 0.164 | -0.8 + 0.176*f (0.93) | 65 | 170 | 1954 | - | 222 | 3.5 % |
+| CreateVideo | 0.0 | 0.000 | 0.0 + -0.000*f (0.01) | - | - | - | - | - | 0.0 % |
+| SaveVideo | 784.1 | 0.770 | -5.7 + 0.861*f (0.83) | 1 | 84 | 1965 | - | 536 | 16.4 % |
+| (gaps between nodes inside the prompt) | 17.7 | 0.017 | | | | | | | 0.4 % |
+| (client after prompt end: poll lag + move + json, win.json mtime - execution_success) | 11.3 | 0.011 | | | | | | | 0.2 % |
+| **sum of nodes** | 4751.0 | 4.667 | | | | | | | 99.4 % |
+
+- shot time model (win.json seconds vs window frames, 16 shots): 0.4 s + 4.689 s x frames (R2 0.986)
+- constant part by node (fit intercept a, slope b per window frame): LoadVideo a=0.0 b=0.000, GetVideoComponents a=0.1 b=0.006, ImageFromBatch a=-0.0 b=0.001, ImageScaleBy a=-1.1 b=0.128, SeedVR2Preprocess a=0.4 b=0.006, VAEEncodeTiled a=1.4 b=0.791, SeedVR2TemporalChunk a=-0.0 b=0.000, SeedVR2Conditioning a=-0.0 b=0.001, KSampler a=-1.9 b=0.614, SeedVR2TemporalMerge a=-0.0 b=0.000, VAEDecodeTiled a=4.4 b=2.001, SeedVR2PostProcessing a=0.5 b=0.126, FrameInterpolate a=-0.8 b=0.176, CreateVideo a=0.0 b=-0.000, SaveVideo a=-5.7 b=0.861; sum of a = -2.8 s, sum of b = 4.710 s/frame
+
+## Constant part of the shot time (what the intercept of 'a + b x window frames' is made of)
+
+- shot model (win.json s vs window frames, n=16): 0.4 s + 4.689 s x frames (R2 0.986)
+- two-variable model (window frames w, master frames m, n=16): 4.0 s + 4.811 s x w + -0.146 s x m (R2 0.986)
+- two-variable model (window frames w, DiT chunks c, n=16): -21.9 s + 5.751 s x w + -15.40 s x c (R2 0.990)
+
+Per node: fit vs window frames (a + b x w) and, for nodes before the encode, vs master frames (a + b x m).
+Mean dur = mean seconds per shot. The intercept a of every node adds up to the shot intercept.
+
+| node | mean dur s | a (vs w) s | b s/frame | R2 | a (vs m) s | b (vs m) s/frame | R2 (vs m) |
+|---|---|---|---|---|---|---|---|
+| LoadVideo | 0.00 | 0.00 | 0.000 | 0.02 | 0.00 | 0.0000 | 0.03 |
+| GetVideoComponents | 0.53 | 0.12 | 0.006 | 0.49 | 0.03 | 0.0064 | 0.58 |
+| ImageFromBatch | 0.05 | -0.01 | 0.001 | 0.63 | 0.01 | 0.0005 | 0.25 |
+| ImageScaleBy | 7.03 | -1.13 | 0.128 | 0.81 | 0.45 | 0.0844 | 0.42 |
+| UNETLoader | 0.14 | - | - | - | - | - | - |
+| VAELoader | 0.13 | - | - | - | - | - | - |
+| SeedVR2Preprocess | 0.76 | 0.39 | 0.006 | 0.17 | 0.20 | 0.0073 | 0.32 |
+| VAEEncodeTiled | 51.73 | 1.39 | 0.791 | 0.98 | 7.68 | 0.5648 | 0.60 |
+| SeedVR2TemporalChunk | 0.01 | -0.02 | 0.000 | 0.39 | -0.00 | 0.0001 | 0.08 |
+| SeedVR2Conditioning | 0.01 | -0.04 | 0.001 | 0.47 | -0.00 | 0.0002 | 0.03 |
+| KSampler | 37.19 | -1.86 | 0.614 | 0.98 | 2.06 | 0.4503 | 0.63 |
+| SeedVR2TemporalMerge | 0.01 | -0.00 | 0.000 | 0.93 | 0.00 | 0.0001 | 0.59 |
+| VAEDecodeTiled | 131.67 | 4.35 | 2.001 | 0.98 | 20.05 | 1.4310 | 0.60 |
+| SeedVR2PostProcessing | 8.50 | 0.52 | 0.126 | 0.89 | 2.12 | 0.0819 | 0.45 |
+| FrameInterpolationModelLoader | 0.02 | - | - | - | - | - | - |
+| FrameInterpolate | 10.42 | -0.75 | 0.176 | 0.93 | 2.10 | 0.1067 | 0.41 |
+| CreateVideo | 0.00 | 0.00 | -0.000 | 0.01 | 0.00 | 0.0000 | 0.00 |
+| SaveVideo | 49.01 | -5.74 | 0.861 | 0.83 | 9.51 | 0.5064 | 0.34 |
+| (gaps between nodes) | 1.11 | 1.81 | -0.011 | | | | |
+| (client: execution_success -> win.json) | 0.71 | 1.36 | -0.010 | | | | |
+| (queue: 'got prompt' -> execution_start) | 0.02 | 0.01 | 0.000 | | | | |
+| **sum of node intercepts / slopes** | | **-2.8** | **4.710** | | | | |
+
+- note: per-node intercepts include fit noise (window lengths of the sample are clustered), so their sum need not equal the shot intercept exactly; 'a (vs m)' shows which pre-encode nodes scale with the MASTER length (whole master decoded) rather than the window
+
+## DiT 7B (KSampler) breakdown
+
+- KSampler node total 595.0 s = 12.4 % of shot time; pure DiT steps (journal tqdm s/it, 47 chunks) 579.5 s = 12.1 %; rest inside KSampler (per-chunk staging 'prepared for dynamic VRAM loading', conditioning, merge into batch) 15.5 s = 0.97 s per shot, 0.33 s per chunk
+- chunks per shot (journal s/it lines, win.json latent_sizes, 'prepared' lines): [('006', 3, 3, 3), ('009', 2, 2, 2), ('010', 4, 4, 4), ('012', 3, 3, 3), ('014', 3, 3, 3), ('016', 3, 3, 3), ('020', 3, 3, 3), ('021', 3, 3, 3), ('008', 2, 2, 2), ('011', 3, 3, 3), ('013', 3, 3, 3), ('015', 3, 3, 3), ('017', 3, 3, 3), ('018', 3, 3, 3), ('019', 4, 4, 4), ('022', 2, 2, 2)]
+- disk reloads of a model inside complete prompts ('Found quantization metadata'): 1; 'Requested to load' lines: ['[INFO] Requested to load IFNet', '[INFO] Requested to load SeedVR2', '[INFO] Requested to load VideoAutoencoderKLWrapper']
+- loader nodes (UNETLoader, VAELoader, FrameInterpolationModelLoader): 45 of 48 in history execution_cached; 3 of them had any progress_state (0 = never staged, not executed); non-loader nodes in execution_cached: 0
+
+## PCIe traffic by node (nvidia-smi dmon -s ut, 1 s; nodes inside the dmon window only)
+
+dmon covers 17:47:01 .. 18:23:10 UTC, 4014 samples (both cards). rx = host->GPU, tx = GPU->host, MB = 10^6 B as printed by dmon (MB/s x s). Per window frame = node volume / window frames of the same shots.
+
+| node | n nodes | dmon sm % | rx MB/s (host->GPU) | tx MB/s (GPU->host) | rx GB per node | rx MB per window frame | tx MB per window frame |
+|---|---|---|---|---|---|---|---|
+| ImageScaleBy | 13 | 0 | 2 | 2 | 0.01 | 0.2 | 0.2 |
+| VAEEncodeTiled | 14 | 98 | 78 | 16 | 4.00 | 63.7 | 12.6 |
+| KSampler | 14 | 97 | 499 | 72 | 17.95 | 285.5 | 41.8 |
+| VAEDecodeTiled | 14 | 98 | 13 | 31 | 1.71 | 27.3 | 64.3 |
+| SeedVR2PostProcessing | 14 | 48 | 754 | 521 | 6.49 | 103.3 | 69.4 |
+| FrameInterpolate | 14 | 68 | 146 | 654 | 1.56 | 24.8 | 105.5 |
+| SaveVideo | 14 | 0 | 2 | 2 | 0.08 | 1.3 | 1.5 |
+
+Whole shot (sum of 1 s dmon samples over the prompt span; shots fully inside the dmon window):
+
+| GPU | shot | window frames | span s | samples | rx GB | tx GB | rx MB/frame | tx MB/frame | mean rx MB/s | peak rx MB/s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 010 | 81 | 381.1 | 374 | 37.10 | 19.64 | 458.0 | 242.5 | 99 | 7087 |
+| 0 | 012 | 63 | 297.0 | 275 | 23.18 | 17.72 | 367.9 | 281.3 | 84 | 4708 |
+| 0 | 014 | 63 | 296.5 | 271 | 26.15 | 18.16 | 415.0 | 288.3 | 96 | 7129 |
+| 0 | 016 | 65 | 297.8 | 271 | 37.47 | 26.09 | 576.5 | 401.3 | 138 | 7124 |
+| 0 | 020 | 63 | 295.7 | 268 | 50.66 | 22.32 | 804.1 | 354.3 | 189 | 4551 |
+| 0 | 021 | 70 | 336.3 | 306 | 34.95 | 9.39 | 499.2 | 134.1 | 114 | 4080 |
+| 1 | 011 | 63 | 294.7 | 267 | 33.98 | 11.07 | 539.4 | 175.7 | 127 | 7110 |
+| 1 | 013 | 66 | 313.6 | 313 | 38.78 | 24.02 | 587.6 | 364.0 | 124 | 7021 |
+| 1 | 015 | 66 | 305.6 | 278 | 24.40 | 16.35 | 369.7 | 247.7 | 88 | 4447 |
+| 1 | 017 | 63 | 288.1 | 261 | 18.20 | 9.93 | 288.9 | 157.6 | 70 | 5646 |
+| 1 | 018 | 62 | 287.3 | 261 | 23.76 | 21.54 | 383.2 | 347.4 | 91 | 4803 |
+| 1 | 019 | 74 | 342.0 | 312 | 37.89 | 20.39 | 512.0 | 275.6 | 121 | 7080 |
+| 1 | 022 | 51 | 239.8 | 219 | 28.46 | 14.62 | 558.1 | 286.6 | 130 | 7035 |
+| | **all** | 850 | | | 414.98 | 231.24 | **488.2** | **272.1** | | |
+
+- gap before 015 excluded as a GPU-window pause / >30 s: 70.7 s
+## Between shots (same card, prev execution_success -> next execution_start), n=15
+
+| part | mean s | min | max | n |
+|---|---|---|---|---|
+| gap | 1.10 | 0.60 | 3.15 | 15 |
+| poll_move_json | 0.81 | 0.30 | 2.88 | 15 |
+| poll_move_est | 0.82 | 0.30 | 2.91 | 15 |
+| json_to_next_py_start | 160.10 | 0.03 | 2400.92 | 15 |
+| py_exit | 0.14 | 0.03 | 0.25 | 14 |
+| bash_loop | 171.39 | -0.22 | 2400.83 | 14 |
+| py_start_to_ffprobe | -429.00 | -1884.57 | 606.52 | 11 |
+| ffprobe | 0.28 | 0.26 | 0.34 | 11 |
+| copy_graph_post | 210.70 | -606.55 | 1226.96 | 11 |
+| queue_to_start | 0.02 | 0.01 | 0.03 | 15 |
+| client_start_to_post | -159.82 | -2400.65 | 0.35 | 15 |
+| gpu_util | 0.00 | 0.00 | 0.00 | 12 |
+
+- card cycle = execution span + gap before it (shots that have a previous prompt on the card): gaps 16.6 s of 4479.6 s = 0.37 % of card time; per shot mean gap 1.10 s
+
+## Clock limits by stage (nvidia-smi 1 s: clocks_event_reasons flags + counters, clocks, power, temperature)
+
+- not in this raw dir (listener v1 had no throttle fields); see the raw2_ dir
+
+## Pre-encode segment: 'got prompt' -> VAEEncodeTiled start, by node (+ encode end -> first DiT chunk)
+
+| GPU | shot | master frames | window frames | queue | setup | LoadVideo | GetVideoComponents | ImageFromBatch | ImageScaleBy | SeedVR2Preprocess | gaps | **total pre-encode** | VAEEncodeTiled | encode end -> KSampler | KSampler start -> chunk 1 staging | **got prompt -> chunk 1 staging** | disk loads |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 006 | 81 | 66 | 0.01 | 0.01 | 0.00 | 0.53 | 0.05 | 6.69 | 0.81 | 0.85 | **8.94** | 55.23 | 0.04 | 0.46 | **64.67** | 0 |
+| 0 | 009 | 65 | 51 | 0.01 | 0.01 | 0.00 | 0.47 | 0.04 | 5.94 | 0.64 | 1.13 | **8.24** | 42.23 | 0.02 | 0.49 | **50.98** | 0 |
+| 0 | 010 | 81 | 81 | 0.02 | 0.01 | 0.00 | 0.61 | 0.07 | 10.04 | 0.67 | 1.08 | **12.51** | 64.32 | 0.07 | 0.49 | **77.39** | 0 |
+| 0 | 012 | 81 | 63 | 0.01 | 0.01 | 0.01 | 0.60 | 0.06 | 7.62 | 0.85 | 1.78 | **10.94** | 51.67 | 0.03 | 0.55 | **63.18** | 0 |
+| 0 | 014 | 81 | 63 | 0.02 | 0.01 | 0.00 | 0.56 | 0.05 | 7.14 | 0.80 | 1.07 | **9.65** | 52.02 | 0.02 | 0.56 | **62.24** | 0 |
+| 0 | 016 | 81 | 65 | 0.02 | 0.01 | 0.00 | 0.55 | 0.05 | 7.24 | 0.52 | 1.11 | **9.50** | 51.99 | 0.02 | 0.48 | **61.99** | 0 |
+| 0 | 020 | 81 | 63 | 0.03 | 0.02 | 0.01 | 0.63 | 0.05 | 6.63 | 0.78 | 1.49 | **9.64** | 51.99 | 0.02 | 0.48 | **62.12** | 0 |
+| 0 | 021 | 81 | 70 | 0.02 | 0.01 | 0.00 | 0.55 | 0.05 | 7.20 | 0.85 | 1.01 | **9.68** | 58.42 | 0.03 | 0.46 | **68.59** | 0 |
+| 1 | 008 | 65 | 51 | 0.02 | 0.01 | 0.00 | 0.40 | 0.04 | 5.71 | 0.64 | 1.27 | **8.10** | 41.00 | 0.02 | 0.30 | **49.42** | 0 |
+| 1 | 011 | 81 | 63 | 0.02 | 0.01 | 0.00 | 0.49 | 0.04 | 6.41 | 0.72 | 0.85 | **8.55** | 50.44 | 0.02 | 0.34 | **59.35** | 0 |
+| 1 | 013 | 81 | 66 | 0.02 | 0.01 | 0.00 | 0.47 | 0.05 | 8.11 | 0.88 | 1.20 | **10.73** | 53.02 | 0.02 | 0.32 | **64.08** | 0 |
+| 1 | 015 | 81 | 66 | 0.02 | 0.01 | 0.01 | 0.59 | 0.05 | 7.07 | 0.82 | 0.01 | **8.69** | 53.64 | 0.16 | 0.32 | **62.82** | 1 |
+| 1 | 017 | 81 | 63 | 0.02 | 0.01 | 0.00 | 0.50 | 0.04 | 6.68 | 0.80 | 1.06 | **9.12** | 50.46 | 0.02 | 0.32 | **59.91** | 0 |
+| 1 | 018 | 65 | 62 | 0.02 | 0.01 | 0.00 | 0.42 | 0.04 | 6.45 | 0.80 | 1.05 | **8.80** | 50.44 | 0.02 | 0.38 | **59.65** | 0 |
+| 1 | 019 | 97 | 74 | 0.02 | 0.01 | 0.00 | 0.60 | 0.05 | 8.31 | 0.97 | 1.02 | **10.98** | 59.72 | 0.02 | 0.31 | **71.03** | 0 |
+| 1 | 022 | 65 | 51 | 0.02 | 0.01 | 0.00 | 0.42 | 0.04 | 5.31 | 0.66 | 1.33 | **7.80** | 41.14 | 0.02 | 0.31 | **49.26** | 0 |
+| | **mean** | 78.0 | 63.6 | 0.02 | 0.01 | 0.00 | 0.53 | 0.05 | 7.03 | 0.76 | 1.08 | **9.49** | 51.73 | 0.03 | 0.41 | **61.67** | |
+
+- total: vs master frames r=0.634, fit 2.33 + 0.0918*m (R2 0.40); vs window frames r=0.827, fit 1.17 + 0.1308*w (R2 0.68)
+- ImageScaleBy: vs master frames r=0.648, fit 0.45 + 0.0844*m (R2 0.42); vs window frames r=0.902, fit -1.13 + 0.1284*w (R2 0.81)
+- GetVideoComponents: vs master frames r=0.759, fit 0.03 + 0.0064*m (R2 0.58); vs window frames r=0.700, fit 0.12 + 0.0064*w (R2 0.49)
+- SeedVR2Preprocess: vs master frames r=0.564, fit 0.20 + 0.0073*m (R2 0.32); vs window frames r=0.412, fit 0.39 + 0.0058*w (R2 0.17)
+
+## Journal: every prompt since pass C start (executed-in vs frames; 'Prompt executed' -> next 'got prompt')
+
+| GPU | # | shot | frames | Prompt executed in s | win s (prod4k.log) | pair ok | got prompt -> exec line - executed-in (queue) | 'Prompt executed' -> next 'got prompt' s |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0 | 001 | 66 | 315.94 | 319 | True | 0.01 | 3.28 |
+| 0 | 1 | 003 | 52 | 242.59 | 244 | True | 0.02 | 1.24 |
+| 0 | 2 | 005 | 51 | 239.09 | 241 | True | 0.02 | 1.78 |
+| 0 | 3 | 006 | 66 | 313.78 | 316 | True | 0.01 | 2.32 |
+| 0 | 4 | 009 | 51 | 242.87 | 244 | True | 0.01 | 1.18 |
+| 0 | 5 | 010 | 81 | 381.15 | 382 | True | 0.02 | 0.67 |
+| 0 | 6 | 012 | 63 | 297.04 | 298 | True | 0.01 | 0.64 |
+| 0 | 7 | 014 | 63 | 296.49 | 297 | True | 0.02 | 0.59 |
+| 0 | 8 | 016 | 65 | 297.80 | 298 | True | 0.02 | 0.64 |
+| 0 | 9 | 020 | 63 | 295.67 | 296 | True | 0.03 | 0.75 |
+| 0 | 10 | 021 | 70 | 336.35 | 337 | True | 0.02 | 0.62 |
+| 1 | 0 | 002 | 63 | 293.33 | 295 | True | 0.01 | 1.83 |
+| 1 | 1 | 004 | 54 | 254.06 | 256 | True | 0.03 | 1.66 |
+| 1 | 2 | 007 | 76 | 342.88 | 343 | True | 0.02 | 0.60 |
+| 1 | 3 | 008 | 51 | 236.51 | 238 | True | 0.02 | 1.21 |
+| 1 | 4 | 011 | 63 | 294.67 | 298 | True | 0.02 | 3.13 |
+| 1 | 5 | 013 | 66 | 313.56 | 314 | True | 0.02 | 70.64 |
+| 1 | 6 | 015 | 66 | 305.63 | 306 | True | 0.02 | 0.58 |
+| 1 | 7 | 017 | 63 | 288.10 | 289 | True | 0.02 | 0.73 |
+| 1 | 8 | 018 | 62 | 287.31 | 288 | True | 0.02 | 0.76 |
+| 1 | 9 | 019 | 74 | 341.96 | 342 | True | 0.02 | 0.70 |
+| 1 | 10 | 022 | 51 | 239.80 | 240 | True | 0.02 | - |
+
+- 'Prompt executed in' vs window frames, all shots except the first per worker (n=20): 6.3 s + 4.574 s x frames (R2 0.986); residual std 4.64 s
+- first shot after the worker restart g0 001: executed in 315.94 s, model predicts 308.14 s -> first-load extra 7.8 s (7B read from disk + first VAE/RIFE loads)
+- first shot after the worker restart g1 002: executed in 293.33 s, model predicts 294.42 s -> first-load extra -1.1 s (7B read from disk + first VAE/RIFE loads)
+- client gap 'Prompt executed' line -> next 'got prompt' (journal, both cards, n=21): mean 4.55 s, median 0.76, min 0.58, max 70.64
+
+## Gates
+
+- G1 sum of nodes vs win.json seconds, every shot within +-5 %: **PASS**; deviations 006/g0 -0.95%, 009/g0 -0.81%, 010/g0 -0.38%, 012/g0 -0.76%, 014/g0 -0.48%, 016/g0 -0.52%, 020/g0 -0.70%, 021/g0 -0.41%, 008/g1 -0.96%, 011/g1 -1.28%, 013/g1 -0.50%, 015/g1 -0.13%, 017/g1 -0.55%, 018/g1 -0.54%, 019/g1 -0.44%, 022/g1 -0.69%
+- (cross-check) history span vs ComfyUI 'Prompt executed in': 006 +0.00%, 009 +0.00%, 010 -0.00%, 012 +0.00%, 014 -0.00%, 016 -0.00%, 020 -0.00%, 021 -0.00%, 008 -0.00%, 011 +0.00%, 013 -0.00%, 015 +0.00%, 017 +0.00%, 018 +0.00%, 019 -0.00%, 022 +0.00%
+- (independent, journal vs ws) decode block = 'Requested to load VideoAutoencoder' -> 'Model IFNet prepared' vs ws VAEDecodeTiled.start -> FrameInterpolate.start: 006 149.30/149.29 s (+0.01), 009 114.99/114.98 s (+0.01), 010 174.31/174.29 s (+0.01), 012 140.33/140.32 s (+0.01), 014 140.49/140.48 s (+0.01), 016 140.98/140.97 s (+0.01), 020 140.58/140.57 s (+0.01), 021 158.11/158.09 s (+0.01), 008 111.06/111.05 s (+0.01), 011 136.97/136.96 s (+0.01), 013 144.51/144.50 s (+0.02), 015 144.71/144.69 s (+0.01), 017 136.78/136.77 s (+0.01), 018 136.66/136.65 s (+0.01), 019 161.40/161.39 s (+0.01), 022 111.83/111.82 s (+0.01)
+- (independent) first 'SeedVR2 prepared' line after ws KSampler start: mean 0.41 s (0.30..0.56), n=16
+- G2 VAEEncodeTiled per window frame 0.813 s vs 0.80 +-15 %: **PASS** (per shot 0.794..0.837)
+- G2 VAEDecodeTiled per window frame 2.069 s vs 1.95 +-15 %: **PASS** (per shot 2.017..2.133)
+- complete shots per card: {0: 8, 1: 8} (need >= 5 each): **PASS**
+
+## Decision inputs
+
+- SaveVideo (ProRes 4444 encode) share of shot: 16.4 % (+ CreateVideo 0.00 %) -> S2 threshold 8 %
+- DiT share: KSampler node 12.4 %, pure steps 12.1 % -> D2 threshold 20 %
+- power-cap flag not in this raw dir (listener v1): see the raw2_ table
+- S1.1 (poll 3 s -> 0.5 s): measured client lag after execution_success (win.json mtime - execution_success) mean 0.71 s (n=16, 0.30..2.88); uniform-phase model: non-poll part 0.00 s, lag with 0.5 s poll ~0.25 s -> saving ~0.46 s per shot = 0.15 % of mean shot (298.8 s)
+
+GATES {"G1_sum_vs_win": true, "G2_vae_enc": true, "G2_vae_dec": true, "G0_5_shots_per_card": true}

@@ -1,0 +1,64 @@
+v4_installed.sass tve_conv3x3 instr 3696 HMMA 128
+tve_conv_v5.sass tve5c_conv3x3 instr 3696 HMMA 128
+tve_conv_v5.sass tve5_conv3x3 instr 3696 HMMA 128
+v5_order0.sass tve5c_conv3x3 instr 3696 HMMA 128
+v5_kswap.sass tve5c_conv3x3 instr 3696 HMMA 128
+vs tve_conv_v5.sass tve5c_conv3x3 identical
+   HMMA sequence identical: True
+vs tve_conv_v5.sass tve5_conv3x3 ratio 0.7814, opcodes non-equal 312
+   HMMA sequence identical: False
+vs v5_order0.sass tve5c_conv3x3 identical
+   HMMA sequence identical: True
+vs v5_kswap.sass tve5c_conv3x3 ratio 0.9724, opcodes non-equal 12
+   HMMA sequence identical: False
+vs v5_order0.sass tve5_conv3x3 identical
+   HMMA sequence identical: True
+
+v4_installed.sass tve_conv3x3_e instr 1720 HMMA 128
+tve_conv_v5.sass tve5c_conv3x3_e instr 1720 HMMA 128
+tve_conv_v5.sass tve5_conv3x3_e instr 1720 HMMA 128
+v5_order0.sass tve5c_conv3x3_e instr 1720 HMMA 128
+v5_kswap.sass tve5c_conv3x3_e instr 1720 HMMA 128
+vs tve_conv_v5.sass tve5c_conv3x3_e identical
+   HMMA sequence identical: True
+vs tve_conv_v5.sass tve5_conv3x3_e ratio 0.6791, opcodes non-equal 92
+   HMMA sequence identical: False
+vs v5_order0.sass tve5c_conv3x3_e identical
+   HMMA sequence identical: True
+vs v5_kswap.sass tve5c_conv3x3_e ratio 0.9407, opcodes non-equal 12
+   HMMA sequence identical: False
+vs v5_order0.sass tve5_conv3x3_e identical
+   HMMA sequence identical: True
+
+v4_installed.sass tve_conv3x3_w instr 3656 HMMA 128
+tve_conv_v5.sass tve5c_conv3x3_w instr 3656 HMMA 128
+tve_conv_v5.sass tve5_conv3x3_w instr 3656 HMMA 128
+v5_order0.sass tve5c_conv3x3_w instr 3656 HMMA 128
+v5_kswap.sass tve5c_conv3x3_w instr 3656 HMMA 128
+vs tve_conv_v5.sass tve5c_conv3x3_w identical
+   HMMA sequence identical: True
+vs tve_conv_v5.sass tve5_conv3x3_w ratio 0.9530, opcodes non-equal 79
+   HMMA sequence identical: True
+vs v5_order0.sass tve5c_conv3x3_w identical
+   HMMA sequence identical: True
+vs v5_kswap.sass tve5c_conv3x3_w ratio 0.9768, opcodes non-equal 14
+   HMMA sequence identical: False
+vs v5_order0.sass tve5_conv3x3_w identical
+   HMMA sequence identical: True
+
+v4_installed.sass tve_conv3x3_we instr 1712 HMMA 128
+tve_conv_v5.sass tve5c_conv3x3_we instr 1712 HMMA 128
+tve_conv_v5.sass tve5_conv3x3_we instr 1712 HMMA 128
+v5_order0.sass tve5c_conv3x3_we instr 1712 HMMA 128
+v5_kswap.sass tve5c_conv3x3_we instr 1712 HMMA 128
+vs tve_conv_v5.sass tve5c_conv3x3_we identical
+   HMMA sequence identical: True
+vs tve_conv_v5.sass tve5_conv3x3_we ratio 0.9013, opcodes non-equal 59
+   HMMA sequence identical: True
+vs v5_order0.sass tve5c_conv3x3_we identical
+   HMMA sequence identical: True
+vs v5_kswap.sass tve5c_conv3x3_we ratio 0.9504, opcodes non-equal 14
+   HMMA sequence identical: False
+vs v5_order0.sass tve5_conv3x3_we identical
+   HMMA sequence identical: True
+

@@ -1,0 +1,34 @@
+== unit comfyui@0.service
+
+ActiveState=active
+ExecStart={ path=/bin/bash ; argv[]=/bin/bash -c mkdir -p /data/comfy-out/0 && exec /data/ai-venv-cu130/bin/python main.py --listen 127.0.0.1 --port $((8188+0)) --preview-method none --output-directory /data/comfy-out/0 ; ignore_errors=no ; start_time=[Tue 2026-12-08 17:27:57 UTC] ; stop_time=[n/a] ; pid=1017943 ; code=(null) ; status=0/0 }
+Environment=CUDA_VISIBLE_DEVICES=0 PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True LD_LIBRARY_PATH=/data/ai-venv-cu130/lib/python3.12/site-packages/nvidia/cu13/lib SEEDVR2_RESIDENT=1 SEEDVR2_CACHE_QUANT_BYTES=4611686018427387904 CMP50_TVE=1
+== unit comfyui@1.service
+ActiveState=active
+ExecStart={ path=/bin/bash ; argv[]=/bin/bash -c mkdir -p /data/comfy-out/1 && exec /data/ai-venv-cu130/bin/python main.py --listen 127.0.0.1 --port $((8188+1)) --preview-method none --output-directory /data/comfy-out/1 ; ignore_errors=no ; start_time=[Tue 2026-12-08 17:27:57 UTC] ; stop_time=[n/a] ; pid=1017946 ; code=(null) ; status=0/0 }
+Environment=CUDA_VISIBLE_DEVICES=1 PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True LD_LIBRARY_PATH=/data/ai-venv-cu130/lib/python3.12/site-packages/nvidia/cu13/lib SEEDVR2_RESIDENT=1 SEEDVR2_CACHE_QUANT_BYTES=4611686018427387904 CMP50_TVE=1
+== running main.py processes
+1017943 /data/ai-venv-cu130/bin/python main.py --listen 127.0.0.1 --port 8188 --preview-method none --output-directory /data/comfy-out/0
+1017946 /data/ai-venv-cu130/bin/python main.py --listen 127.0.0.1 --port 8189 --preview-method none --output-directory /data/comfy-out/1
+== seedvr attention backend selection
+62:        out_i = _attention.optimized_attention(q_i, k_i, v_i, heads, skip_reshape=True, skip_output_reshape=True, **kwargs)
+== cli args related to attention / fast
+148:attn_group.add_argument("--use-split-cross-attention", action="store_true", help="Use the split cross attention optimization. Ignored when xformers is used.")
+149:attn_group.add_argument("--use-quad-cross-attention", action="store_true", help="Use the sub-quadratic cross attention optimization . Ignored when xformers is used.")
+150:attn_group.add_argument("--use-pytorch-cross-attention", action="store_true", help="Use the new pytorch 2.0 cross attention function.")
+151:attn_group.add_argument("--use-sage-attention", action="store_true", help="Use sage attention.")
+152:attn_group.add_argument("--use-flash-attention", action="store_true", help="Use FlashAttention.")
+172:vram_group.add_argument("--lowvram", action="store_true", help="Doesn't do anything if dynamic vram is enabled. If dynamic vram isn't being used this option makes the text encoders run on the CPU.")
+182:parser.add_argument("--disable-dynamic-vram", action="store_true", help="Disable dynamic VRAM and use estimate based model loading.")
+183:parser.add_argument("--enable-dynamic-vram", action="store_true", help="Enable dynamic VRAM on systems where it's not enabled by default.")
+184:parser.add_argument("--fast-disk", action="store_true", help="Force disk-backed dynamic loading and offload over unpinned RAM. Can be faster for users with fast NVME disks.")
+185:parser.add_argument("--disable-fast-disk", action="store_true", help="Disable disk-backed dynamic loading and offload over unpinned RAM. Overrides --fast-disk.")
+197:class PerformanceFeature(enum.Enum):
+198:    Fp16Accumulation = "fp16_accumulation"
+203:parser.add_argument("--fast", nargs="*", type=PerformanceFeature, help="Enable some untested and potentially quality deteriorating optimizations. This is used to test new features so using it might crash your comfyui. --fast with no arguments enables everything. You can pass a list specific optimizations if you only want to enable specific ones. Current valid optimizations: {}".format(" ".join(map(lambda c: c.value, PerformanceFeature))))
+331:    args.fast = set(PerformanceFeature)
+336:def enables_dynamic_vram():
+337:    if args.enable_dynamic_vram:
+339:    return not args.disable_dynamic_vram and not args.highvram and not args.gpu_only and not args.novram and not args.cpu
+
+[lm.py] RC=0

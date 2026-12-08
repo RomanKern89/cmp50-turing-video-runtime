@@ -1,0 +1,137 @@
+2026-12-08T19:12:48Z [gpuwin K1V1_g0_20261208T191248Z] START pkg=K1V1 card=g0 maxmin=10 flagdir=/data/ep01 url=http://127.0.0.1:8188 mock=0 cvd='0' cmd: /data/ep01/ops4k/K1/k1v1_gate.sh
+2026-12-08T19:12:48Z [gpuwin K1V1_g0_20261208T191248Z] card g0 = GPU-5b03d096-b16f-e842-eaf2-4322ef9a2f7a; prod comfyui@0 pid 1017943 has its CUDA context on it
+2026-12-08T19:12:48Z [gpuwin K1V1_g0_20261208T191248Z] lock taken /data/ep01/gpuwin.lock.g0
+2026-12-08T19:12:48Z [gpuwin K1V1_g0_20261208T191248Z] budget: used 15.68 + reserved 10 of 60 card-min
+2026-12-08T19:12:48Z [gpuwin K1V1_g0_20261208T191248Z] pause set /data/ep01/prod4k.pause.g0; waiting up to 480s for a fresh /data/ep01/prod4k.idle.g0
+2026-12-08T19:14:04Z [gpuwin K1V1_g0_20261208T191248Z] IDLE after 76s, window clock starts 2026-12-08T19:14:04Z; prod log: 19:14:03 g0 paused before 043
+2026-12-08T19:14:04Z [gpuwin K1V1_g0_20261208T191248Z] POST http://127.0.0.1:8188/free -> HTTP 200
+2026-12-08T19:14:04Z [gpuwin K1V1_g0_20261208T191248Z] card g0 free after 0s: used 975 MiB (limit 1024), only prod comfyui@0 pid 1017943 on it
+2026-12-08T19:14:04Z [gpuwin K1V1_g0_20261208T191248Z] RUN unit=gpuwin-g0-20261208T191248Z RuntimeMaxSec=600 CUDA_VISIBLE_DEVICES='0'
+Running as unit: gpuwin-g0-20261208T191248Z.service; invocation ID: c0d8a77e1aa0461c9a84c6c9e90f28c5
+K1V1 start 2026-12-08T19:14:05Z card=[0] wid=K1V1_g0_20261208T191248Z limit=540s out=/data/ep01/ops4k/K1/gate_20261208T191405Z
+GPU start: 0, NVIDIA CMP 50HX, 971 MiB, 1965 MHz, 87.33 W, 53, Not Active
+inputs: md5 ok (9 files); stage sha256 checked by v1_ab G0
+torch 2.11.0+cu130 NVIDIA CMP 50HX | v4 /home/lmserver/tve4/tve.py | v5 /home/lmserver/tve5/tve.py | v5 K2 budget 0
+GPU used at start 0.38 GiB of 19.47
+GATE R1 512->512 kt3 96x160 fp32 ref rms v4 = v5, < 1e-3        PASS  rms 2.089e-04 / 2.089e-04
+GATE R1 128->128 kt1 37x101 +res fp32 ref rms v4 = v5, < 1e-3   PASS  rms 2.079e-04 / 2.079e-04
+GATE R1 256->256 kt3 45x77 +res fp32 ref rms v4 = v5, < 1e-3    PASS  rms 2.082e-04 / 2.082e-04
+GATE D0 v4 twice equal (determinism)                            PASS  80/80
+GATE E1 v5 tve5c == v4 (all variants, rasters)                  PASS  80/80
+GATE E2 v5 tve5 K-2 table == v4 (all variants, rasters)         PASS  80/80
+GATE E3 v5 auto path, cache on, cached table == v4              PASS  10/10
+GATE P1 order-0 cubin (v4 order) == v4, both families           PASS  80/80
+GATE N1 NEG kswap cubin != v4 (both families)                   PASS  10/10
+GATE N2 NEG swapped table slices != v4                          PASS  10/10
+GATE N3 NEG dropped tap != v4                                   PASS  10/10
+GATE N4 NEG one-pixel shift != v4                               PASS  10/10
+GATE N5 NEG 2-byte-offset frame/out/table -> ValueError, process alive PASS  frame: ValueError; out: ValueError; table: ValueError; next call == v4: True
+GATE N6 NEG v4 cubin in the v5 runtime -> RuntimeError          PASS  TVE cuModuleGetFunction tve5c_conv3x3_e failed: 500 b'CUDA_ERROR_NOT_FOUND'
+SPEED per shape (TF, default raster, variant e): median of 3 interleaved repeats, spread=(max-min)/med
+GATE S 128->128 kt1 256x384 +res                                PASS  x50 | v4 55.1 (19.1%) | v5c 54.7 (3.8%) | k2 53.4 (6.0%) x0.970 | k2+perm 53.2 (3.5%) x0.966
+GATE S 512->512 kt3 96x160                                      PASS  x37 | v4 58.1 (1.7%) | v5c 58.3 (0.4%) | k2 60.3 (0.5%) x1.037 | k2+perm 58.5 (0.4%) x1.007
+GATE S 256->256 kt1 720x1280 +res                               PASS  x7 | v4 60.8 (0.8%) | v5c 60.8 (0.2%) | k2 59.1 (0.5%) x0.972 | k2+perm 58.9 (0.5%) x0.970
+GATE S 128->128 kt1 1440x2560                                   PASS  x7 | v4 60.3 (2.5%) | v5c 59.7 (0.4%) | k2 58.6 (0.9%) x0.971 | k2+perm 59.2 (0.4%) x0.981
+GATE S 128->128 kt1 1440x2560 +res                              PASS  x7 | v4 56.0 (0.8%) | v5c 55.8 (0.7%) | k2 55.2 (0.1%) x0.987 | k2+perm 55.0 (0.5%) x0.983
+GATE S 512->512 kt3 360x640 +res                                PASS  x3 | v4 59.9 (4.0%) | v5c 60.3 (1.0%) | k2 61.1 (0.6%) x1.021 | k2+perm 60.9 (0.8%) x1.017
+GATE S 512->512 kt1 360x640                                     PASS  x7 | v4 62.5 (1.6%) | v5c 62.3 (0.7%) | k2 60.9 (0.4%) x0.974 | k2+perm 61.0 (0.4%) x0.975
+GATE S 256->128 kt1 1440x2560                                   PASS  x3 | v4 61.6 (6.6%) | v5c 61.5 (1.0%) | k2 60.0 (1.0%) x0.973 | k2+perm 60.4 (0.8%) x0.980
+GATE S 128->128 kt1 37x101 +res                                 FAIL  x50 | v4 16.9 (3.3%) | v5c 15.0 (0.7%) | k2 15.1 (0.9%) x0.893 | k2+perm 8.4 (1.1%) x0.498
+GATE S 256->256 kt3 45x77 +res                                  PASS  x50 | v4 49.7 (15.6%) | v5c 49.7 (14.8%) | k2 46.8 (2.0%) x0.942 | k2+perm 43.4 (4.0%) x0.873
+SPEED v5c/v4 ratios: 0.993 1.004 1.001 0.990 0.997 1.007 0.996 0.998 0.887 1.001
+STEP K1 FAIL  rc=0 K1_GATE SOME_FAIL (24 checks, 1 failed) | peak alloc 10.40 GB, 28.0 s K1_GATE SOME_FAIL (24 checks, 1 failed)   (t=29 s)
+2.11.0+cu130 NVIDIA CMP 50HX runtime /data/ep01/ops4k/V1/stage/tve_rt.py
+P0 taps 512->512 128x128 kt3 +res determinism                  PASS  
+P1 taps 512->512 128x128 kt3 +res lifetime x200                PASS  mismatches 0, junk landed in a freed input block in 200/200 reps, 1.7 s
+P3 taps 512->512 128x128 kt3 +res side stream waits, then overwrites PASS  mismatches 0/10
+N1 taps 512->512 128x128 kt3 +res NEG side stream overwrites before sync PASS  mismatches 10/10 (must be > 0)
+P0 taps 128->128 1024x1024 kt3 determinism                     PASS  
+P1 taps 128->128 1024x1024 kt3 lifetime x200                   PASS  mismatches 0, junk landed in a freed input block in 200/200 reps, 7.8 s
+P3 taps 128->128 1024x1024 kt3 side stream waits, then overwrites PASS  mismatches 0/10
+N1 taps 128->128 1024x1024 kt3 NEG side stream overwrites before sync PASS  mismatches 10/10 (must be > 0)
+P0 head 256->256 512x512 kt1 (summed filter) determinism       PASS  
+P1 head 256->256 512x512 kt1 (summed filter) lifetime x200     PASS  mismatches 0, junk landed in a freed input block in 200/200 reps, 2.2 s
+P3 head 256->256 512x512 kt1 (summed filter) side stream waits, then overwrites PASS  mismatches 0/10
+N1 head 256->256 512x512 kt1 (summed filter) NEG side stream overwrites before sync PASS  mismatches 10/10 (must be > 0)
+P0 buf 256->256 256x256 kt3 z4 +res (one buffer) determinism   PASS  
+P1 buf 256->256 256x256 kt3 z4 +res (one buffer) lifetime x200 PASS  mismatches 0, junk landed in a freed input block in 200/200 reps, 5.4 s
+P3 buf 256->256 256x256 kt3 z4 +res (one buffer) side stream waits, then overwrites PASS  mismatches 0/10
+N1 buf 256->256 256x256 kt3 z4 +res (one buffer) NEG side stream overwrites before sync PASS  mismatches 10/10 (must be > 0)
+P2 ring as V1 keeps it (own, head [buf, buf]) 128x128          PASS  mismatches 0/24
+P2b ring with copies (pre-V1)                                  PASS  mismatches 0/24
+N2 NEG ring keeps buf but the owner writes it after the push   PASS  mismatches 23/24 (must be > 0)
+N3 NEG comparator: one ulp in one element                      PASS  
+peak alloc 2.56 GB
+STEP ST4 PASS  /data/ep01/ops4k/V1/stage: TVE_STRESS ALL_PASS (20 checks, 0 failed, 25.6 s)  (t=57 s)
+2.11.0+cu130 NVIDIA CMP 50HX runtime /home/lmserver/tve5/tve.py
+P0 taps 512->512 128x128 kt3 +res determinism                  PASS  
+P1 taps 512->512 128x128 kt3 +res lifetime x200                PASS  mismatches 0, junk landed in a freed input block in 200/200 reps, 1.7 s
+P3 taps 512->512 128x128 kt3 +res side stream waits, then overwrites PASS  mismatches 0/10
+N1 taps 512->512 128x128 kt3 +res NEG side stream overwrites before sync PASS  mismatches 10/10 (must be > 0)
+P0 taps 128->128 1024x1024 kt3 determinism                     PASS  
+P1 taps 128->128 1024x1024 kt3 lifetime x200                   PASS  mismatches 0, junk landed in a freed input block in 200/200 reps, 7.7 s
+P3 taps 128->128 1024x1024 kt3 side stream waits, then overwrites PASS  mismatches 0/10
+N1 taps 128->128 1024x1024 kt3 NEG side stream overwrites before sync PASS  mismatches 10/10 (must be > 0)
+P0 head 256->256 512x512 kt1 (summed filter) determinism       PASS  
+P1 head 256->256 512x512 kt1 (summed filter) lifetime x200     PASS  mismatches 0, junk landed in a freed input block in 200/200 reps, 2.2 s
+P3 head 256->256 512x512 kt1 (summed filter) side stream waits, then overwrites PASS  mismatches 0/10
+N1 head 256->256 512x512 kt1 (summed filter) NEG side stream overwrites before sync PASS  mismatches 10/10 (must be > 0)
+P0 buf 256->256 256x256 kt3 z4 +res (one buffer) determinism   PASS  
+P1 buf 256->256 256x256 kt3 z4 +res (one buffer) lifetime x200 PASS  mismatches 0, junk landed in a freed input block in 200/200 reps, 5.2 s
+P3 buf 256->256 256x256 kt3 z4 +res (one buffer) side stream waits, then overwrites PASS  mismatches 0/10
+N1 buf 256->256 256x256 kt3 z4 +res (one buffer) NEG side stream overwrites before sync PASS  mismatches 10/10 (must be > 0)
+P2 ring as V1 keeps it (own, head [buf, buf]) 128x128          PASS  mismatches 0/24
+P2b ring with copies (pre-V1)                                  PASS  mismatches 0/24
+N2 NEG ring keeps buf but the owner writes it after the push   PASS  mismatches 23/24 (must be > 0)
+N3 NEG comparator: one ulp in one element                      PASS  
+peak alloc 2.56 GB
+STEP ST5 PASS  /home/lmserver/tve5: TVE_STRESS ALL_PASS (20 checks, 0 failed, 25.3 s)  (t=84 s)
+torch 2.11.0+cu130 NVIDIA CMP 50HX used at start 0.38 GiB
+v5 runtime /home/lmserver/tve5/tve.py sha256 a5fe0c65d0756e45, cubin sha256 1fb3054ead39f03e, K2 budget 0
+input (1, 25, 1440, 2560, 3) 0.000..1.000  setup 6.6 s
+G0 setup: sha256, prod env, free GPU, 4 modules + VAEs, input PASS  runtime /data/ep01/ops4k/V1/stage/tve_rt.py, comfy /opt/ai
+RUN A enc      20.66 s  peak alloc 7.220 GB  tve {'taps': 840, 'buf': 336, 'shape': 0, 'err': 0}  push {'copy': 1248}
+RUN B enc      20.38 s  peak alloc 7.220 GB  tve {'taps': 840, 'buf': 336, 'shape': 0, 'err': 0}  push {'own': 840, 'copy': 408}
+G1 encode 25 frames: B latent == A latent                PASS  
+RUN A dec      51.08 s  peak alloc 11.835 GB  tve {'taps': 2400, 'buf': 312, 'shape': 150, 'err': 0}  push {'copy': 4110}
+RUN B dec      50.14 s  peak alloc 11.296 GB  tve {'taps': 2400, 'buf': 312, 'shape': 150, 'err': 0}  push {'own': 3390, 'copy': 720}
+G2 decode 25 frames: B image == A image                  PASS  image (25, 1440, 2560, 3)
+G3 peak alloc B <= A                                     PASS  enc 7.220 vs 7.220 GB, dec 11.296 vs 11.835 GB
+G4 TVE counters B == A per pass, err 0, staged runtime   PASS  enc {'taps': 840, 'buf': 336, 'shape': 0, 'err': 0} dec {'taps': 2400, 'buf': 312, 'shape': 150, 'err': 0} | B enc {'taps': 840, 'buf': 336, 'shape': 0, 'err': 0} dec {'taps': 2400, 'buf': 312, 'shape': 150, 'err': 0}
+INFO counters A enc+dec {'taps': 3240, 'buf': 648, 'shape': 150, 'err': 0}; p_ab1024.log 2026-12-08 (2 enc + 2 dec, 25 f, tile 1024) / 2 = {'taps': 3240, 'buf': 648, 'shape': 150, 'err': 0} -> same
+G5 B ran the V1 path (own pushes), A has none            PASS  A {'copy': 4110} B {'own': 3390, 'copy': 720}
+TIME encode A 20.66 s B 20.38 s (B/A 0.9864) | decode A 51.08 s B 50.14 s (B/A 0.9817)
+RUN A dec2     10.04 s  peak alloc 10.454 GB  tve {'taps': 420, 'buf': 102, 'shape': 30, 'err': 0}  push {'copy': 4560}
+RUN A dec2'    10.04 s  peak alloc 10.454 GB  tve {'taps': 420, 'buf': 102, 'shape': 30, 'err': 0}  push {'copy': 5010}
+RUN X dec2      9.78 s  peak alloc 9.915 GB  tve {'taps': 420, 'buf': 102, 'shape': 30, 'err': 0}  push {'own': 450}
+C1 A decode twice (2 latent frames) -> equal, both computed PASS  counters {'taps': 420, 'buf': 102, 'shape': 30, 'err': 0} / {'taps': 420, 'buf': 102, 'shape': 30, 'err': 0}
+N1 NEG kept buffer written after the push -> differs     PASS  max abs 0.238, 19528968 of 55296000 elements differ
+V1_AB_CORE ALL_PASS (G0-G5, C1, N1: 8 checks, 0 failed, 180.5 s)
+RUN C enc      20.42 s  peak alloc 7.220 GB  tve {'taps': 840, 'buf': 336, 'shape': 0, 'err': 0}  push {'own': 840, 'copy': 408}
+RUN C dec      50.06 s  peak alloc 11.296 GB  tve {'taps': 2400, 'buf': 312, 'shape': 150, 'err': 0}  push {'own': 3390, 'copy': 720}
+G6 D1 pre-check: V1 + v5 runtime == A (enc, dec), counters, v5 kernels PASS  enc True dec True | counters enc {'taps': 840, 'buf': 336, 'shape': 0, 'err': 0} dec {'taps': 2400, 'buf': 312, 'shape': 150, 'err': 0} | kernels {'tve5c_conv3x3_e': 3888} | time enc 20.42 dec 50.06 s (vs A 20.66 / 51.08) | peak enc 7.220 dec 11.296 GB
+total 251.6 s, peak alloc overall 11.30 GB
+V1_AB ALL_PASS (9 checks, 0 failed)
+STEP V1 PASS  V1_AB_CORE ALL_PASS (G0-G5, C1, N1: 8 checks, 0 failed, 180.5 s)  (t=337 s)
+STEP G6 PASS  V1 + v5 runtime == A (D1 pre-check)  (t=337 s)
+GPU end: 0, NVIDIA CMP 50HX, 257 MiB, 1965 MHz, 102.50 W, 61, Not Active
+K1V1 SUMMARY (337 s of 540, logs /data/ep01/ops4k/K1/gate_20261208T191405Z)
+  K1   FAIL     rc=0 K1_GATE SOME_FAIL (24 checks, 1 failed) | peak alloc 10.40 GB, 28.0 s K1_GATE SOME_FAIL (24 checks, 1 failed) 
+  ST4  PASS     /data/ep01/ops4k/V1/stage: TVE_STRESS ALL_PASS (20 checks, 0 failed, 25.6 s)
+  ST5  PASS     /home/lmserver/tve5: TVE_STRESS ALL_PASS (20 checks, 0 failed, 25.3 s)
+  V1   PASS     V1_AB_CORE ALL_PASS (G0-G5, C1, N1: 8 checks, 0 failed, 180.5 s)
+  G6   PASS     V1 + v5 runtime == A (D1 pre-check)
+K1V1_GATE SOME_FAIL (1 failed, 337 s)
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+               Service runtime: 5min 38.078s
+             CPU time consumed: 6min 11.594s
+                   Memory peak: 8.3G (swap: 0B)
+2026-12-08T19:19:43Z [gpuwin K1V1_g0_20261208T191248Z] unit gpuwin-g0-20261208T191248Z ended, systemd-run rc=1;           Finished with result: exit-code
+2026-12-08T19:19:43Z [gpuwin K1V1_g0_20261208T191248Z] unit gpuwin-g0-20261208T191248Z state at close: inactive
+2026-12-08T19:19:43Z [gpuwin K1V1_g0_20261208T191248Z] card g0 at close: used 257 MiB; processes other than prod comfyui@0 (pid 1017943): none
+2026-12-08T19:19:43Z [gpuwin K1V1_g0_20261208T191248Z] pause removed /data/ep01/prod4k.pause.g0
+2026-12-08T19:19:43Z [gpuwin K1V1_g0_20261208T191248Z] budget: this window 5.65 card-min (cmd_rc=1); used now 21.33 of 60
+2026-12-08T19:19:43Z [gpuwin K1V1_g0_20261208T191248Z] kernel Xid lines since 2026-12-08T19:12:48Z: 0
+2026-12-08T19:19:43Z [gpuwin K1V1_g0_20261208T191248Z] lock released /data/ep01/gpuwin.lock.g0
+2026-12-08T19:19:43Z [gpuwin K1V1_g0_20261208T191248Z] GPUWIN CLOSE wid=K1V1_g0_20261208T191248Z reason=cmd_rc=1 rc=8 card_min=5.65

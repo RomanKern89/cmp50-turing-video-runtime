@@ -1,0 +1,4 @@
+# name	staged	destination	old md5	new md5
+sr4k.py	sr4k.py	@M@/sr4k.py	dd72095fe3e1ca3132dfcb7574023a8f	44ba49a5cc653791e37e5f0d2cbd8c63
+prores_async.py	prores_async.py	@COMFY@/custom_nodes/cmp50_turing/prores_async.py	absent	68578a4929952b039487726b903534d5
+__init__.py	__init__.py	@COMFY@/custom_nodes/cmp50_turing/__init__.py	299334698e94b8e6203c846cced5cb82	097f3855b4ac61b3249f04a016ec6d5d

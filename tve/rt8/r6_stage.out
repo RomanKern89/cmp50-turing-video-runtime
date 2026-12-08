@@ -1,0 +1,193 @@
+== where the Staged line is printed
+/opt/ai/ComfyUI/comfy/model_patcher.py:2120:            logging.log(level, f"Model {self.model.__class__.__name__} prepared for dynamic VRAM loading. {allocated_size // (1024 ** 2)}MB Staged. {num_patches} patches attached.{force_load_stat}")
+== file: /opt/ai/ComfyUI/comfy/model_patcher.py
+
+                    if key in self.weight_wrapper_patches:
+                        weight_function.extend(self.weight_wrapper_patches[key])
+                    setattr(m, param_key + "_function", weight_function)
+                    geometry = weight
+                    if not isinstance(weight, QuantizedTensor):
+                        model_dtype = getattr(m, param_key + "_comfy_model_dtype", None) or weight.dtype
+                        weight._model_dtype = model_dtype
+                        geometry = comfy.memory_management.TensorGeometry(shape=weight.shape, dtype=model_dtype)
+                    return (False, comfy.memory_management.vram_aligned_size(geometry))
+
+                def force_load_param(self, param_key, device_to):
+                    key = key_param_name_to_key(n, param_key)
+                    weight, _, _ = get_key_weight(self.model, key)
+                    if weight is None:
+                        return
+                    if key in self.backup:
+                        comfy.utils.set_attr_param(self.model, key, self.backup[key].weight)
+                    self.patch_weight_to_device(key, device_to=device_to, force_cast=True)
+                    weight, _, _ = get_key_weight(self.model, key)
+                    if weight is not None:
+                        self.model.model_loaded_weight_memory += weight.numel() * weight.element_size()
+
+                if hasattr(m, "comfy_cast_weights"):
+                    m.comfy_cast_weights = True
+                    m.seed_key = n
+                    m._pin_state = pin_state
+                    set_dirty(m, dirty)
+
+                    #Models that mix tiny and giant weights can causing lopsided stream buffer
+                    #rotations and stall. force the tinys over.
+                    if module_mem > 16 * 1024 or self.model.comfy_writable:
+                        force_load, v_weight_size = setup_param(self, m, n, "weight")
+                        force_load_bias, v_weight_bias = setup_param(self, m, n, "bias")
+                        force_load = force_load or force_load_bias
+                        v_weight_size += v_weight_bias
+                        if force_load:
+                            logging.info(f"Module {n} has resizing Lora - force loading")
+                    else:
+                        force_load=True
+
+                    if force_load:
+                        if hasattr(m, "_v"):
+                            comfy_aimdo.model_vbar.vbar_unpin(m._v)
+                            delattr(m, "_v")
+                        force_load_param(self, "weight", device_to)
+                        force_load_param(self, "bias", device_to)
+                    else:
+                        if vbar is not None and not hasattr(m, "_v"):
+                            m._v = vbar.alloc(v_weight_size)
+                        allocated_size += v_weight_size
+
+                    for param in params:
+                        if param not in ("weight", "bias"):
+                            force_load_param(self, param, device_to)
+
+                else:
+                    for param in params:
+                        key = key_param_name_to_key(n, param)
+                        weight, _, _ = get_key_weight(self.model, key)
+                        if key not in self.backup:
+                            self.backup[key] = collections.namedtuple('Dimension', ['weight', 'inplace_update'])(weight, False)
+                        model_dtype = getattr(m, param + "_comfy_model_dtype", None)
+                        casted_weight = weight.to(dtype=model_dtype, device=device_to)
+                        comfy.utils.set_attr_param(self.model, key, casted_weight)
+                        self.model.model_loaded_weight_memory += casted_weight.numel() * casted_weight.element_size()
+
+                move_weight_functions(m, device_to)
+
+                if hasattr(m, "_v"):
+                    v_block = m._v if v_block is None else (v_block[0], v_block[1], max(v_block[2], m._v[1] + m._v[2] - v_block[1]))
+                if end_of_block is not None:
+                    unit = end_of_block
+                    (unit[0] if isinstance(unit, (list, tuple)) else unit)._v_block = v_block
+                    v_block = None
+
+            for key, buf in self.model.named_buffers(recurse=True):
+                if key not in self.backup_buffers:
+                    self.backup_buffers[key] = buf
+                module, buf_name = comfy.utils.resolve_attr(self.model, key)
+                model_dtype = getattr(module, buf_name + "_comfy_model_dtype", None)
+                casted_buf = buf.to(dtype=model_dtype, device=device_to)
+                comfy.utils.set_attr_buffer(self.model, key, casted_buf)
+                self.model.model_loaded_weight_memory += casted_buf.numel() * casted_buf.element_size()
+
+            force_load_stat = f" Force pre-loaded {len(self.backup)} weights: {self.model.model_loaded_weight_memory // 1024} KB." if len(self.backup) > 0 else ""
+            log_key = (self.patches_uuid, allocated_size, num_patches, len(self.backup), self.model.model_loaded_weight_memory)
+            in_loop = bool(getattr(tqdm.tqdm, "_instances", None))
+            level = logging.DEBUG if in_loop and getattr(self, "_last_prepare_log_key", None) == log_key else logging.INFO
+            self._last_prepare_log_key = log_key
+            logging.log(level, f"Model {self.model.__class__.__name__} prepared for dynamic VRAM loading. {allocated_size // (1024 ** 2)}MB Staged. {num_patches} patches attached.{force_load_stat}")
+
+            self.model.device = device_to
+            self.model.current_weight_patches_uuid = self.patches_uuid
+
+            for callback in self.get_all_callbacks(CallbacksMP.ON_LOAD):
+== comfy_aimdo package
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_aimdo /data/ai-venv-cu130/lib/python3.12/site-packages/comfy_aimdo-0.6.0.dist-info
+total 1176
+drwxr-xr-x   3 root root   4096 Nov  2 10:34 .
+drwxr-xr-x 248 root root  16384 Nov 12 19:51 ..
+drwxr-xr-x   2 root root   4096 Nov 12 19:35 __pycache__
+-rw-r--r--   1 root root    528 Nov  2 10:32 _version.py
+-rwxr-xr-x   1 root root 568704 Nov  2 10:32 aimdo.so
+-rwxr-xr-x   1 root root 554656 Nov  2 10:32 aimdo_rocm.so
+-rw-r--r--   1 root root   8996 Nov  2 10:32 control.py
+-rw-r--r--   1 root root   5936 Nov  2 10:32 host_buffer.py
+-rw-r--r--   1 root root   2670 Nov  2 10:32 malloc_graph.py
+-rw-r--r--   1 root root   1574 Nov  2 10:32 model_mmap.py
+-rw-r--r--   1 root root   6696 Nov  2 10:32 model_vbar.py
+-rw-r--r--   1 root root    411 Nov  2 10:32 storage.py
+-rw-r--r--   1 root root   1969 Nov  2 10:32 torch.py
+-rw-r--r--   1 root root   1861 Nov  2 10:32 vram_buffer.py
+total 48
+drwxr-xr-x   3 root root  4096 Nov  2 10:34 .
+drwxr-xr-x 248 root root 16384 Nov 12 19:51 ..
+-rw-r--r--   1 root root     2 Nov  2 10:34 INSTALLER
+-rw-r--r--   1 root root  4381 Nov  2 10:32 METADATA
+-rw-r--r--   1 root root  1489 Nov  2 10:34 RECORD
+-rw-r--r--   1 root root     0 Nov  2 10:34 REQUESTED
+-rw-r--r--   1 root root   147 Nov  2 10:32 WHEEL
+drwxr-xr-x   2 root root  4096 Nov  2 10:34 licenses
+-rw-r--r--   1 root root    12 Nov  2 10:32 top_level.txt
+== vbar / aimdo usage in comfy
+/opt/ai/ComfyUI/comfy/model_management.py:36:import comfy_aimdo.host_buffer
+/opt/ai/ComfyUI/comfy/model_management.py:37:import comfy_aimdo.vram_buffer
+/opt/ai/ComfyUI/comfy/model_management.py:1114:    if comfy.memory_management.aimdo_enabled:
+/opt/ai/ComfyUI/comfy/model_management.py:1222:    if comfy.memory_management.aimdo_enabled:
+/opt/ai/ComfyUI/comfy/model_management.py:1233:    if comfy.memory_management.aimdo_enabled:
+/opt/ai/ComfyUI/comfy/model_management.py:1445:def get_aimdo_cast_buffer(offload_stream, device):
+/opt/ai/ComfyUI/comfy/model_management.py:1448:        cast_buffer = comfy_aimdo.vram_buffer.VRAMBuffer(DEFAULT_AIMDO_CAST_BUFFER_RESERVATION_SIZE, device.index)
+/opt/ai/ComfyUI/comfy/model_management.py:1487:                pin_state[subset] = (comfy_aimdo.host_buffer.HostBuffer(0, 8 * 1024 * 1024, pinned_hostbuf_size(model.model_size())), [], [-1], [0], [0], {})
+/opt/ai/ComfyUI/comfy/model_patcher.py:42:import comfy_aimdo.host_buffer
+/opt/ai/ComfyUI/comfy/model_patcher.py:49:import comfy_aimdo.model_vbar
+/opt/ai/ComfyUI/comfy/model_patcher.py:426:        aimdo_mem = 0
+/opt/ai/ComfyUI/comfy/model_patcher.py:427:        if comfy.memory_management.aimdo_enabled:
+/opt/ai/ComfyUI/comfy/model_patcher.py:428:            aimdo_device = device.index if getattr(device, "type", None) == "cuda" else None
+/opt/ai/ComfyUI/comfy/model_patcher.py:429:            aimdo_mem = comfy_aimdo.model_vbar.vbars_analyze(aimdo_device)
+/opt/ai/ComfyUI/comfy/model_patcher.py:430:        return comfy.model_management.get_free_memory(device) + aimdo_mem
+/opt/ai/ComfyUI/comfy/model_patcher.py:1798:        if not hasattr(self.model, "dynamic_vbars"):
+/opt/ai/ComfyUI/comfy/model_patcher.py:1799:            self.model.dynamic_vbars = {}
+/opt/ai/ComfyUI/comfy/model_patcher.py:1820:                "weights": (comfy_aimdo.host_buffer.HostBuffer(0, 0, 0), [], [-1], [0], [0], {}),
+/opt/ai/ComfyUI/comfy/model_patcher.py:1821:                "patches": (comfy_aimdo.host_buffer.HostBuffer(0, 0, 0), [], [-1], [0], [0], {}),
+/opt/ai/ComfyUI/comfy/model_patcher.py:1822:                "weights-loaded": (comfy_aimdo.host_buffer.HostBuffer(0, 0, 0), [], [-1], [0], [0], {}),
+/opt/ai/ComfyUI/comfy/model_patcher.py:1823:                "patches-loaded": (comfy_aimdo.host_buffer.HostBuffer(0, 0, 0), [], [-1], [0], [0], {}),
+/opt/ai/ComfyUI/comfy/model_patcher.py:1824:                "weights-fast": (comfy_aimdo.host_buffer.HostBuffer(0, 0, 0), [], [-1], [0], [0], {}),
+/opt/ai/ComfyUI/comfy/model_patcher.py:1825:                "patches-fast": (comfy_aimdo.host_buffer.HostBuffer(0, 0, 0), [], [-1], [0], [0], {}),
+/opt/ai/ComfyUI/comfy/model_patcher.py:1857:                    vbar = model.dynamic_vbars.pop(patcher.load_device, None)
+/opt/ai/ComfyUI/comfy/model_patcher.py:1858:                    if vbar is not None:
+/opt/ai/ComfyUI/comfy/model_patcher.py:1859:                        vbar.close()
+/opt/ai/ComfyUI/comfy/model_patcher.py:1869:    def _vbar_get(self, create=False):
+/opt/ai/ComfyUI/comfy/model_patcher.py:1872:        vbar = self.model.dynamic_vbars.get(self.load_device, None)
+/opt/ai/ComfyUI/comfy/model_patcher.py:1873:        if create and vbar is None:
+/opt/ai/ComfyUI/comfy/model_patcher.py:1874:            # x10. We dont know what model defined type casts we have in the vbar, but virtual address
+/opt/ai/ComfyUI/comfy/model_patcher.py:1891:                        vbar, address, length = m._v
+/opt/ai/ComfyUI/comfy/model_patcher.py:1892:                        start = address - vbar.base_addr
+/opt/ai/ComfyUI/comfy/model_patcher.py:1897:            vbar = comfy_aimdo.model_vbar.ModelVBAR(size, self.load_device.index, pageout_callback=pageout)
+/opt/ai/ComfyUI/comfy/model_patcher.py:1898:            self.model.dynamic_vbars[self.load_device] = vbar
+/opt/ai/ComfyUI/comfy/model_patcher.py:1899:        return vbar
+/opt/ai/ComfyUI/comfy/model_patcher.py:1902:        vbar = self._vbar_get()
+/opt/ai/ComfyUI/comfy/model_patcher.py:1903:        return (vbar.loaded_size() if vbar is not None else 0) + self.model.model_loaded_weight_memory
+/opt/ai/ComfyUI/comfy/model_patcher.py:1965:            vbar = self._vbar_get(create=True)
+/opt/ai/ComfyUI/comfy/model_patcher.py:1969:                pin_state["weights"] = (comfy_aimdo.host_buffer.HostBuffer(0, 64 * 1024 * 1024, hostbuf_size), [], [-1], [0], [0], {})
+/opt/ai/ComfyUI/comfy/model_patcher.py:1970:                pin_state["patches"] = (comfy_aimdo.host_buffer.HostBuffer(0, 8 * 1024 * 1024, hostbuf_size), [], [-1], [0], [0], {})
+/opt/ai/ComfyUI/comfy/model_patcher.py:1971:                pin_state["weights-loaded"] = (comfy_aimdo.host_buffer.HostBuffer(0, 64 * 1024 * 1024, hostbuf_size), [], [-1], [0], [0], {})
+/opt/ai/ComfyUI/comfy/model_patcher.py:1972:                pin_state["patches-loaded"] = (comfy_aimdo.host_buffer.HostBuffer(0, 8 * 1024 * 1024, hostbuf_size), [], [-1], [0], [0], {})
+/opt/ai/ComfyUI/comfy/model_patcher.py:1973:                pin_state["weights-fast"] = (comfy_aimdo.host_buffer.HostBuffer(0, 64 * 1024 * 1024, hostbuf_size), [], [-1], [0], [0], {})
+/opt/ai/ComfyUI/comfy/model_patcher.py:1974:                pin_state["patches-fast"] = (comfy_aimdo.host_buffer.HostBuffer(0, 8 * 1024 * 1024, hostbuf_size), [], [-1], [0], [0], {})
+/opt/ai/ComfyUI/comfy/model_patcher.py:1978:            if vbar is not None:
+/opt/ai/ComfyUI/comfy/model_patcher.py:1979:                vbar.prioritize()
+/opt/ai/ComfyUI/comfy/model_patcher.py:2073:                            comfy_aimdo.model_vbar.vbar_unpin(m._v)
+/opt/ai/ComfyUI/comfy/model_patcher.py:2078:                        if vbar is not None and not hasattr(m, "_v"):
+/opt/ai/ComfyUI/comfy/model_patcher.py:2079:                            m._v = vbar.alloc(v_weight_size)
+/opt/ai/ComfyUI/comfy/model_patcher.py:2135:        vbar = self._vbar_get()
+/opt/ai/ComfyUI/comfy/model_patcher.py:2136:        vbar_freed = 0 if vbar is None else vbar.free_memory(memory_to_free)
+/opt/ai/ComfyUI/comfy/model_patcher.py:2137:        freed = vbar_freed
+/opt/ai/ComfyUI/comfy/model_patcher.py:2144:        method = "vbar+backups" if vbar_freed and backup_freed else "vbar" if vbar_freed else "backups" if backup_freed else "none"
+/opt/ai/ComfyUI/comfy/model_patcher.py:2152:            detail("AIMDO free: model=%s device=%s prevailing_method=%s methods=%s requested=%s vbar_mb=%.1f backups_mb=%.1f", self.model.__class__.__name__, self.load_device, prevailing_method, free_methods, requested, vbar_freed / (1024 ** 2), backup_freed / (1024 ** 2))
+/opt/ai/ComfyUI/comfy/ops.py:33:import comfy_aimdo.model_vbar
+/opt/ai/ComfyUI/comfy/ops.py:34:import comfy_aimdo.torch
+/opt/ai/ComfyUI/comfy/ops.py:135:def vbar_above_watermark(s):
+/opt/ai/ComfyUI/comfy/ops.py:139:    vbar, alloc, size = s._v
+/opt/ai/ComfyUI/comfy/ops.py:140:    return alloc - vbar.base_addr + size > vbar.get_watermark() * (32 << 20)  # watermark is in VBAR pages
+/opt/ai/ComfyUI/comfy/ops.py:144:def cast_modules_with_vbar(comfy_modules, dtype, device, bias_dtype, non_blocking, return_faulted=False):
+== memory per card now (read-only)
+0, 16785 MiB, 20480 MiB, 2, 16, 2, 16
+1, 18513 MiB, 20480 MiB, 2, 16, 2, 16
+R6_DONE
+
+[lm.py] RC=0

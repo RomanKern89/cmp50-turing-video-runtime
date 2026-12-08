@@ -1,0 +1,74 @@
+# Дополнительные пути моделей на SATA (/data): освобождаем корень (там 95% занято).
+ai_data:
+  base_path: /data/ai-models
+  checkpoints: checkpoints
+  diffusion_models: diffusion_models
+  text_encoders: text_encoders
+  vae: vae
+  audio_encoders: audio_encoders
+  loras: loras
+FILE=/data/ai-models/vae/seedvr2_ema_vae_fp16.safetensors
+
+file /data/ai-models/vae/seedvr2_ema_vae_fp16.safetensors tensors 249 3x3 conv weights 58
+encoder 25 convs; (C_in, N_out, KT): count -> {(3, 128, 3): 1, (128, 128, 1): 1, (128, 128, 3): 4, (128, 256, 3): 1, (256, 256, 3): 4, (256, 512, 3): 1, (512, 32, 3): 1, (512, 512, 3): 12}
+   encoder.conv_in.weight [128, 3, 3, 3, 3]
+   encoder.conv_out.weight [32, 512, 3, 3, 3]
+   encoder.down_blocks.0.downsamplers.0.conv.weight [128, 128, 1, 3, 3]
+   encoder.down_blocks.0.resnets.0.conv1.weight [128, 128, 3, 3, 3]
+   encoder.down_blocks.0.resnets.0.conv2.weight [128, 128, 3, 3, 3]
+   encoder.down_blocks.0.resnets.1.conv1.weight [128, 128, 3, 3, 3]
+   encoder.down_blocks.0.resnets.1.conv2.weight [128, 128, 3, 3, 3]
+   encoder.down_blocks.1.downsamplers.0.conv.weight [256, 256, 3, 3, 3]
+   encoder.down_blocks.1.resnets.0.conv1.weight [256, 128, 3, 3, 3]
+   encoder.down_blocks.1.resnets.0.conv2.weight [256, 256, 3, 3, 3]
+   encoder.down_blocks.1.resnets.1.conv1.weight [256, 256, 3, 3, 3]
+   encoder.down_blocks.1.resnets.1.conv2.weight [256, 256, 3, 3, 3]
+   encoder.down_blocks.2.downsamplers.0.conv.weight [512, 512, 3, 3, 3]
+   encoder.down_blocks.2.resnets.0.conv1.weight [512, 256, 3, 3, 3]
+   encoder.down_blocks.2.resnets.0.conv2.weight [512, 512, 3, 3, 3]
+   encoder.down_blocks.2.resnets.1.conv1.weight [512, 512, 3, 3, 3]
+   encoder.down_blocks.2.resnets.1.conv2.weight [512, 512, 3, 3, 3]
+   encoder.down_blocks.3.resnets.0.conv1.weight [512, 512, 3, 3, 3]
+   encoder.down_blocks.3.resnets.0.conv2.weight [512, 512, 3, 3, 3]
+   encoder.down_blocks.3.resnets.1.conv1.weight [512, 512, 3, 3, 3]
+   encoder.down_blocks.3.resnets.1.conv2.weight [512, 512, 3, 3, 3]
+   encoder.mid_block.resnets.0.conv1.weight [512, 512, 3, 3, 3]
+   encoder.mid_block.resnets.0.conv2.weight [512, 512, 3, 3, 3]
+   encoder.mid_block.resnets.1.conv1.weight [512, 512, 3, 3, 3]
+   encoder.mid_block.resnets.1.conv2.weight [512, 512, 3, 3, 3]
+decoder 33 convs; (C_in, N_out, KT): count -> {(16, 512, 3): 1, (128, 3, 3): 1, (128, 128, 3): 5, (256, 128, 3): 1, (256, 256, 3): 6, (512, 256, 3): 1, (512, 512, 3): 18}
+   decoder.conv_in.weight [512, 16, 3, 3, 3]
+   decoder.conv_out.weight [3, 128, 3, 3, 3]
+   decoder.mid_block.resnets.0.conv1.weight [512, 512, 3, 3, 3]
+   decoder.mid_block.resnets.0.conv2.weight [512, 512, 3, 3, 3]
+   decoder.mid_block.resnets.1.conv1.weight [512, 512, 3, 3, 3]
+   decoder.mid_block.resnets.1.conv2.weight [512, 512, 3, 3, 3]
+   decoder.up_blocks.0.resnets.0.conv1.weight [512, 512, 3, 3, 3]
+   decoder.up_blocks.0.resnets.0.conv2.weight [512, 512, 3, 3, 3]
+   decoder.up_blocks.0.resnets.1.conv1.weight [512, 512, 3, 3, 3]
+   decoder.up_blocks.0.resnets.1.conv2.weight [512, 512, 3, 3, 3]
+   decoder.up_blocks.0.resnets.2.conv1.weight [512, 512, 3, 3, 3]
+   decoder.up_blocks.0.resnets.2.conv2.weight [512, 512, 3, 3, 3]
+   decoder.up_blocks.0.upsamplers.0.conv.weight [512, 512, 3, 3, 3]
+   decoder.up_blocks.1.resnets.0.conv1.weight [512, 512, 3, 3, 3]
+   decoder.up_blocks.1.resnets.0.conv2.weight [512, 512, 3, 3, 3]
+   decoder.up_blocks.1.resnets.1.conv1.weight [512, 512, 3, 3, 3]
+   decoder.up_blocks.1.resnets.1.conv2.weight [512, 512, 3, 3, 3]
+   decoder.up_blocks.1.resnets.2.conv1.weight [512, 512, 3, 3, 3]
+   decoder.up_blocks.1.resnets.2.conv2.weight [512, 512, 3, 3, 3]
+   decoder.up_blocks.1.upsamplers.0.conv.weight [512, 512, 3, 3, 3]
+   decoder.up_blocks.2.resnets.0.conv1.weight [256, 512, 3, 3, 3]
+   decoder.up_blocks.2.resnets.0.conv2.weight [256, 256, 3, 3, 3]
+   decoder.up_blocks.2.resnets.1.conv1.weight [256, 256, 3, 3, 3]
+   decoder.up_blocks.2.resnets.1.conv2.weight [256, 256, 3, 3, 3]
+   decoder.up_blocks.2.resnets.2.conv1.weight [256, 256, 3, 3, 3]
+   decoder.up_blocks.2.resnets.2.conv2.weight [256, 256, 3, 3, 3]
+   decoder.up_blocks.2.upsamplers.0.conv.weight [256, 256, 3, 3, 3]
+   decoder.up_blocks.3.resnets.0.conv1.weight [128, 256, 3, 3, 3]
+   decoder.up_blocks.3.resnets.0.conv2.weight [128, 128, 3, 3, 3]
+   decoder.up_blocks.3.resnets.1.conv1.weight [128, 128, 3, 3, 3]
+   decoder.up_blocks.3.resnets.1.conv2.weight [128, 128, 3, 3, 3]
+   decoder.up_blocks.3.resnets.2.conv1.weight [128, 128, 3, 3, 3]
+   decoder.up_blocks.3.resnets.2.conv2.weight [128, 128, 3, 3, 3]
+
+[lm.py] RC=0

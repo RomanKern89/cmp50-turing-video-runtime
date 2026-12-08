@@ -1,0 +1,55 @@
+SIG ck module /data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/cuda/__init__.py
+SIG ck._cuda_device_is_turing                                  OK 
+SIG ck._cuda_device_should_use_turing_kernels                  OK 
+SIG ck._prefer_turing_fused_int8                               OK 
+SIG ck._CONVROT_FUSED_MAX_K                                    OK 
+SIG ck._convrot_fused_shared_memory_fits                       OK 
+SIG ck._should_use_convrot_fused_kernel                        OK 
+SIG ck.quantize_int8_rowwise_convrot64                         OK 
+SIG ck.quantize_int8_rowwise_convrot                           OK 
+SIG ck._build_hadamard                                         OK 
+SIG ck.quantize_and_rotate_rowwise                             OK 
+SIG ck._int8_weight_scale_arg                                  OK 
+SIG ck._empty_cuda_tensor                                      OK 
+SIG ck.DTYPE_TO_CODE                                           OK 
+SIG ck._round_up                                               OK 
+SIG ck._cublas_int8_n_alignment                                OK 
+SIG ck.get_cublas_workspace                                    OK 
+SIG ck._gemm_vector_arg                                        OK 
+SIG ck._wrap_for_dlpack                                        OK 
+SIG ck._CUBLASLT_AVAILABLE                                     OK 
+SIG ck._EXT_AVAILABLE                                          OK 
+SIG ck._C                                                      OK 
+SIG ck.int8_linear                                             OK 
+SIG ck._C.cutlass_turing_int8_dequant                          OK ["cutlass_turing_int8_dequant(a: ndarray[dtype=int8, shape=(*, *), device='cuda'], b: ndarray[dtype=int8, shape=(*, *), device='cuda'], xs: ndarray[dtype=float32, device='cuda'], ws: ndarray[dtype=float32, device='cuda'], bias: ndarray[device='cuda'], d: ndarray[shape=(*, *), device='cuda'], out_dtype_code: int, stream_ptr: int) -> bool"]
+SIG ck._C.cublas_gemm_int8                                     OK ["cublas_gemm_int8(a: ndarray[dtype=int8, shape=(*, *), device='cuda'], b: ndarray[dtype=int8, shape=(*, *), device='cuda'], c: ndarray[dtype=int32, shape=(*, *), device='cuda'], workspace: ndarray[device='cuda'], stream_ptr: int) -> None"]
+SIG ck._C.dequantize_int8_linear                               OK ["dequantize_int8_linear(input: ndarray[dtype=int32, shape=(*, *), device='cuda'], x_scales: ndarray[dtype=float32, shape=(*, *), device='cuda'], weight_scales: ndarray[dtype=float32, device='cuda'], bias: ndarray[device='cuda'], output: ndarray[shape=(*, *), device='cuda'], output_dtype_code: int, stream_ptr: int) -> None"]
+SIG ck._C.quantize_int8_rowwise_convrot64                      OK ["quantize_int8_rowwise_convrot64(input: ndarray[shape=(*, *), device='cuda'], output: ndarray[dtype=int8, shape=(*, *), device='cuda'], scales: ndarray[dtype=float32, shape=(*, *), device='cuda'], group_size: int, stochastic: bool, act_code: int, seed: int, act_weight: ndarray[device='cuda'], act_eps: float, stream_ptr: int) -> None"]
+SIG _EXT_AVAILABLE True _CUBLASLT_AVAILABLE True
+SIG DTYPE_TO_CODE[float16] = 1
+SIG DTYPE_TO_CODE[fp16]==1                                     OK 
+SIG int8_linear (x: torch.Tensor, weight: torch.Tensor, weight_scale: torch.Tensor, bias: torch.Tensor = None, out_dtype: torch.dtype = None, convrot: bool = False, convrot_groupsize: int = 256, input_act: str | None = None, input_act_weight: torch.Tensor | None = None, input_act_eps: float = 0.0, residual: torch.Tensor | None = None, residual_scale: torch.Tensor | None = None) -> torch.Tensor
+SIG _prefer_turing_fused_int8 src: def _prefer_turing_fused_int8(m: int, n: int, k: int) -> bool: |     """Use fused SM75 kernels for latency shapes and feed-forward expansions.""" |     return m <= 128 or n >= 2 * k
+SIG path qkv      M  86400 N  9216 K  3072 -> fused_turing True
+SIG path attn_out M  86400 N  3072 K  3072 -> fused_turing False
+SIG path mlp_in   M   8192 N 12288 K  3072 -> fused_turing True
+SIG path mlp_out  M   8192 N  3072 K 12288 -> fused_turing False
+SIG path txt_qkv  M     58 N  9216 K  3072 -> fused_turing True
+SIG torch.ops.comfy_kitchen.int8_linear                        OK {'': comfy_kitchen::int8_linear(Tensor x, Tensor weight, Tensor weight_scale, Tensor? bias, SymInt output_dtype_code, bool convrot=False, SymInt convrot_groupsize=256, str? input_act=None, Tensor? inp
+Traceback (most recent call last):
+  File "/data/ep01/ops4k/RT8/rt8_sig.py", line 49, in <module>
+    import comfy.ops  # noqa: E402
+    ^^^^^^^^^^^^^^^^
+  File "/opt/ai/ComfyUI/comfy/ops.py", line 24, in <module>
+    import comfy.model_management
+  File "/opt/ai/ComfyUI/comfy/model_management.py", line 364, in <module>
+    total_vram = get_total_memory(get_torch_device()) / (1024 * 1024)
+                                  ^^^^^^^^^^^^^^^^^^
+  File "/opt/ai/ComfyUI/comfy/model_management.py", line 213, in get_torch_device
+    return torch.device(torch.cuda.current_device())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/ai-venv-cu130/lib/python3.12/site-packages/torch/cuda/__init__.py", line 1148, in current_device
+    _lazy_init()
+  File "/data/ai-venv-cu130/lib/python3.12/site-packages/torch/cuda/__init__.py", line 478, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: No CUDA GPUs are available

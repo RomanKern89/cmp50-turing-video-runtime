@@ -1,0 +1,91 @@
+== VAE / model load lines in the worker journals (last 4 each)
+-- comfyui@0
+
+Dec 08 17:28:16 lmserver bash[1017943]: [INFO] Using pytorch attention in VAE
+Dec 08 17:28:16 lmserver bash[1017943]: [INFO] Using pytorch attention in VAE
+Dec 08 17:28:16 lmserver bash[1017943]: [INFO] VAE load device: cuda:0, offload device: cpu, dtype: torch.float16
+Dec 08 17:29:12 lmserver bash[1017943]: [INFO] model weight dtype torch.float16, manual cast: torch.float16
+-- comfyui@1
+Dec 08 18:41:45 lmserver bash[1017946]: [INFO] Using pytorch attention in VAE
+Dec 08 18:41:45 lmserver bash[1017946]: [INFO] Using pytorch attention in VAE
+Dec 08 18:41:45 lmserver bash[1017946]: [INFO] VAE load device: cuda:0, offload device: cpu, dtype: torch.float16
+Dec 08 18:42:37 lmserver bash[1017946]: [INFO] model weight dtype torch.float16, manual cast: torch.float16
+== TVE decode output dtype hints in the live vae.py
+113:        return out.to(storage_device).float()
+137:        return result.to(dtype=x.dtype)
+177:    return result.to(dtype=x.dtype)
+1380:    def _decode(self, z, memory_state=MemoryState.DISABLED, memory_cache=None):
+1404:    def slicing_decode(self, z: torch.Tensor, output_buffer=None) -> torch.Tensor:
+1488:    def decode_tiled(self, z, tile_x=32, tile_y=32, overlap=8, tile_t=None, overlap_t=None):
+1498:    def encode_tiled(self, x, tile_x=None, tile_y=None, overlap=None, tile_t=None, overlap_t=None):
+== tve module location
+total 1192
+drwxr-xr-x  3 root root   4096 Dec  8 16:19 .
+drwxr-xr-x 55 root root   4096 Nov  2 10:37 ..
+drwxr-xr-x  2 root root   4096 Dec  8 16:19 __pycache__
+-rw-r--r--  1 root root   2885 Nov  2 10:32 attention.py
+-rw-r--r--  1 root root   9044 Nov  2 10:32 color_fix.py
+-rw-r--r--  1 root root   4115 Dec  8 15:40 constants.py
+-rw-r--r--  1 root root   4051 Nov  2 10:32 constants.py.bak-20261208
+-rw-r--r--  1 root root  49263 Nov  2 10:32 model.py
+-rw-r--r--  1 root root 668704 Dec  8 16:19 tve_conv.cubin
+-rw-r--r--  1 root root 211872 Dec  8 15:50 tve_conv.cubin.bak-v3-20261208-161906
+-rw-r--r--  1 root root   6893 Dec  8 16:19 tve_rt.py
+-rw-rw-r--  1 root root   6180 Dec  8 15:57 tve_rt.py.bak-v3-20261208-161906
+-rw-r--r--  1 root root  77325 Dec  8 16:06 vae.py
+-rw-r--r--  1 root root  73024 Nov  2 10:32 vae.py.bak-20261208
+-rw-r--r--  1 root root  73153 Dec  8 15:40 vae.py.bak-tve-20261208-160602
+/data/ep01/bad/040_v0229 dir
+/data/ep01/devsr/040 dir
+/data/ep01/locks/040.done 89
+/data/ep01/locks/040.lock 24
+/data/ep01/rife/040 dir
+/data/ep01/sr4k/040 dir
+/data/ep01/sr4k_t3b/040 dir
+/data/ep01/sr4k_t7b/040 dir
+/data/ep01/vfb/safe_g0/040 dir
+/data/ep01/vfb/safe_g1/040 dir
+/data/ep01/vfb/stock_g0/040 dir
+/data/ep01/vfb/stock_g1/040 dir
+/data/ep01/vfb/uv200_g0/040 dir
+/data/ep01/vfb/uv200_g1/040 dir
+/data/ep01/vfb/uv200m400_g0/040 dir
+/data/ep01/vfb/uv200m400_g1/040 dir
+/data/ep01/vrt/A0/040 dir
+/data/ep01/vrt/A1/040 dir
+/data/ep01/vrt/B1/040 dir
+/data/ep01/vrt/Bt1/040 dir
+== shot sources dir
+__pycache__
+after_p3.log
+bad
+chunktest.log
+chunktest.log.1
+chunktest_g0.log
+chunktest_g1.log
+cut
+devsr
+edit_plan.json
+edit_plan.json.bak-1700
+ep01_sup.sh
+ep01_wan.py
+gpuwin
+latfix.py
+locks
+nancheck.py
+ops4k
+pan182.log
+pan182.log.py
+prod4k.log
+prod4k.log.run1
+prod4k_g0.log
+prod4k_g0.log.run1
+prod4k_g1.log
+prod4k_g1.log.run1
+queue.final
+queue.json
+rife
+seam.log
+PROBE4_DONE
+
+[lm.py] RC=0

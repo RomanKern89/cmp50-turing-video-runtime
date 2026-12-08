@@ -1,0 +1,23 @@
+old window code : s0, s1 = max(0, a - MARGIN), min(nb, b + MARGIN)
+old SKIP code   : old.get("src") == [s0, s1] and old.get("master_mtime") == win["master_mtime"] and old.get("model") == model \ and old.get("chunk", "auto") == CHUNK
+final_cut_4k block: 10 lines (a, b = plan["%03d" % n] ...     raise SystemExit("plan outside master %03d" % n))
+shots 182: plan frames 10920
+window frames (real)   old 11952  new 11830  (-1.02 %)
+window frames (padded to 4n+1 = VAE/DiT work)  old 12238  new 11990  (-2.03 %)
+4n+1 windows: old 48, new 93 (+ 89 clamped at the master end, padded by the node as before)
+new tail e (frames after b): {0: 30, 1: 92, 2: 19, 3: 41}
+SR4K_TAIL=4 reproduces the old window: 182 / 182
+final_cut_4k accepts new windows: 182 / 182; rejects 1-short tail: 182 / 182; rejects 1-short head: 182 / 182
+even_chunks 21/1 on new windows: shots with a chunk < 5 latent: 0
+finished prod shots 10: new SKIP keeps 10; old SKIP code with the new window would redo 4; old SKIP code with the old window keeps 10; up_to_date negative cases x6 per shot: all refused = False
+FAIL 001 up_to_date accepted negative case: tail one short
+FAIL 002 up_to_date accepted negative case: tail one short
+FAIL 003 up_to_date accepted negative case: tail one short
+FAIL 004 up_to_date accepted negative case: tail one short
+FAIL 005 up_to_date accepted negative case: tail one short
+FAIL 006 up_to_date accepted negative case: tail one short
+FAIL 007 up_to_date accepted negative case: tail one short
+FAIL 008 up_to_date accepted negative case: tail one short
+FAIL 009 up_to_date accepted negative case: tail one short
+FAIL 011 up_to_date accepted negative case: tail one short
+S12_OFFLINE FAIL (10 failures)

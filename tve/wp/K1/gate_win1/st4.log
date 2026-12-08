@@ -1,0 +1,23 @@
+2.11.0+cu130 NVIDIA CMP 50HX runtime /data/ep01/ops4k/V1/stage/tve_rt.py
+P0 taps 512->512 128x128 kt3 +res determinism                  PASS  
+P1 taps 512->512 128x128 kt3 +res lifetime x200                PASS  mismatches 0, junk landed in a freed input block in 200/200 reps, 1.7 s
+P3 taps 512->512 128x128 kt3 +res side stream waits, then overwrites PASS  mismatches 0/10
+N1 taps 512->512 128x128 kt3 +res NEG side stream overwrites before sync PASS  mismatches 10/10 (must be > 0)
+P0 taps 128->128 1024x1024 kt3 determinism                     PASS  
+P1 taps 128->128 1024x1024 kt3 lifetime x200                   PASS  mismatches 0, junk landed in a freed input block in 200/200 reps, 7.8 s
+P3 taps 128->128 1024x1024 kt3 side stream waits, then overwrites PASS  mismatches 0/10
+N1 taps 128->128 1024x1024 kt3 NEG side stream overwrites before sync PASS  mismatches 10/10 (must be > 0)
+P0 head 256->256 512x512 kt1 (summed filter) determinism       PASS  
+P1 head 256->256 512x512 kt1 (summed filter) lifetime x200     PASS  mismatches 0, junk landed in a freed input block in 200/200 reps, 2.2 s
+P3 head 256->256 512x512 kt1 (summed filter) side stream waits, then overwrites PASS  mismatches 0/10
+N1 head 256->256 512x512 kt1 (summed filter) NEG side stream overwrites before sync PASS  mismatches 10/10 (must be > 0)
+P0 buf 256->256 256x256 kt3 z4 +res (one buffer) determinism   PASS  
+P1 buf 256->256 256x256 kt3 z4 +res (one buffer) lifetime x200 PASS  mismatches 0, junk landed in a freed input block in 200/200 reps, 5.4 s
+P3 buf 256->256 256x256 kt3 z4 +res (one buffer) side stream waits, then overwrites PASS  mismatches 0/10
+N1 buf 256->256 256x256 kt3 z4 +res (one buffer) NEG side stream overwrites before sync PASS  mismatches 10/10 (must be > 0)
+P2 ring as V1 keeps it (own, head [buf, buf]) 128x128          PASS  mismatches 0/24
+P2b ring with copies (pre-V1)                                  PASS  mismatches 0/24
+N2 NEG ring keeps buf but the owner writes it after the push   PASS  mismatches 23/24 (must be > 0)
+N3 NEG comparator: one ulp in one element                      PASS  
+peak alloc 2.56 GB
+TVE_STRESS ALL_PASS (20 checks, 0 failed, 25.6 s)

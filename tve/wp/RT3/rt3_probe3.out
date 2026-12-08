@@ -1,0 +1,46 @@
+ed29f577b5cbd391c2627c4639dac22e  /opt/ai/ComfyUI/comfy/ldm/seedvr/color_fix.py
+6e9165b1ab0cef024e2f68f331c15c53  /opt/ai/ComfyUI/comfy/ldm/seedvr/constants.py
+df229419ef5bcceba3bf43e56acfe73b  /opt/ai/ComfyUI/comfy_extras/frame_interpolation_models/ifnet.py
+== process_output in sd.py
+519:        self.process_output = lambda image: image.add_(1.0).div_(2.0).clamp_(0.0, 1.0)
+542:                self.process_output = lambda audio: audio
+577:                self.process_output = lambda image: image
+742:                self.process_output = lambda audio: audio
+921:                self.process_output = lambda audio: audio
+951:                self.process_output = lambda audio: audio
+964:                    self.process_input = self.process_output = lambda image: image
+971:                    self.process_input = self.process_output = lambda image: image
+972:                    self.process_output = lambda image: image
+983:                    self.process_input = self.process_output = lambda image: image
+== custom node cmp50_turing on server
+total 36
+drwxr-xr-x  6 root root 4096 Dec  6 21:32 .
+drwxr-xr-x 27 root root 4096 Dec  8 17:28 ..
+drwxr-xr-x  5 root root 4096 Nov  2 10:37 ComfyUI-GGUF
+drwxr-xr-x  2 root root 4096 Nov  2 10:37 __pycache__
+drwxr-xr-x  3 root root 4096 Nov 16 19:40 cmp50_studio
+drwxr-xr-x  3 root root 4096 Dec  6 21:32 cmp50_turing
+-rw-r--r--  1 root root 5151 Nov  2 10:32 example_node.py.example
+-rw-r--r--  1 root root 1301 Nov  2 10:32 websocket_image_save.py
+total 28
+drwxr-xr-x 3 root root  4096 Dec  6 21:32 .
+drwxr-xr-x 6 root root  4096 Dec  6 21:32 ..
+-rw-r--r-- 1 root root 16128 Dec  6 23:21 __init__.py
+drwxr-xr-x 2 root root  4096 Dec  6 23:21 __pycache__
+299334698e94b8e6203c846cced5cb82  /opt/ai/ComfyUI/custom_nodes/cmp50_turing/__init__.py
+== torch threads in a worker (from py-spy? no: from /proc status Threads)
+VmRSS:	25855868 kB
+Threads:	124
+VmRSS:	 3297908 kB
+Threads:	125
+36
+Model name:                              Intel(R) Xeon(R) CPU E5-2696 v3 @ 2.30GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      18
+Socket(s):                               1
+               total        used        free      shared  buff/cache   available
+Mem:             121          49          17           0          55          71
+Swap:             31           0          31
+PROBE3_DONE
+
+[lm.py] RC=0

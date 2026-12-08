@@ -1,0 +1,7 @@
+RT6 gate 20261208-192942: torch 2.5.1+cu121, NVIDIA GeForce RTX 3070 (46 SMs), CUDA_VISIBLE_DEVICES=0, nvidia-smi id 0, parts ['kernel'] SMALL; v5 ../wp/RT6/data/v5_sm86.cubin; v6 ../wp/RT6/data/tve_conv_v6_sm86.cubin
+K 128->128 kt=1  720x1280 res=1 r0 | equal ALL | neg {'tap_swap_equal': False, 'shift_equal': False} | v5 31.4 TF v6 33.6 TF (x1.068) @ 1602/1629 MHz 124/124 W cap 100% | v6 20.7 TF/GHz 44% peak | PASS
+K 512->512 kt=3  180x 320 res=0 r1 | equal ALL | neg - | v5 33.3 TF v6 35.4 TF (x1.062) @ 1677/1650 MHz 124/124 W cap 100% | v6 21.3 TF/GHz 45% peak | PASS
+K 256->256 kt=1  360x 640 res=1 r0 | equal ALL | neg {'tap_swap_equal': False, 'shift_equal': False} | v5 32.8 TF v6 35.0 TF (x1.068) @ 1638/1659 MHz 124/124 W cap 100% | v6 21.2 TF/GHz 45% peak | PASS
+== part kernel PASS in 12 s
+json ../wp/RT6/smoke\gate_20261208-192942_small.json
+RT6_SMOKE_ONLY (small; not a gate) RT6_GATE_PASS

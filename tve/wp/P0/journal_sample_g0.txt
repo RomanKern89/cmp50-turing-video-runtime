@@ -1,0 +1,59 @@
+2026-12-08T17:28:16.221569+00:00 lmserver bash[1017943]: [INFO] Model storage policy: fast_disk=False paths=['/data/ai-models/hf/03_seedvr2/vae/seedvr2_ema_vae_fp16.safetensors']
+2026-12-08T17:28:16.226941+00:00 lmserver bash[1017943]: [INFO] Using pytorch attention in VAE
+2026-12-08T17:28:16.230325+00:00 lmserver bash[1017943]: [INFO] Using pytorch attention in VAE
+2026-12-08T17:28:16.339706+00:00 lmserver bash[1017943]: [INFO] VAE load device: cuda:0, offload device: cpu, dtype: torch.float16
+2026-12-08T17:28:17.316910+00:00 lmserver bash[1017943]: [INFO] Requested to load VideoAutoencoderKLWrapper
+2026-12-08T17:28:17.452505+00:00 lmserver bash[1017943]: [INFO] loaded completely;  478.07 MB loaded, full load: True
+2026-12-08T17:28:18.612324+00:00 lmserver bash[1017943]: [WARNING] CMP50 TVE calls {'taps': 1, 'buf': 0, 'shape': 0, 'err': 0}
+2026-12-08T17:29:12.298301+00:00 lmserver bash[1017943]: [INFO] Found quantization metadata version 1
+2026-12-08T17:29:12.299256+00:00 lmserver bash[1017943]: [INFO] Detected mixed precision quantization
+2026-12-08T17:29:12.299256+00:00 lmserver bash[1017943]: [INFO] Using mixed precision operations
+2026-12-08T17:29:12.299256+00:00 lmserver bash[1017943]: [INFO] Native ops: convrot_w4a4, asym_w4a8_int8, int8_tensorwise, w6a8_int8 , emulated ops: nvfp4, float8_e4m3fn, float8_e5m2, mxfp8
+2026-12-08T17:29:12.345095+00:00 lmserver bash[1017943]: [INFO] model weight dtype torch.float16, manual cast: torch.float16
+2026-12-08T17:29:12.353275+00:00 lmserver bash[1017943]: [INFO] model_type FLOW
+2026-12-08T17:29:12.354246+00:00 lmserver bash[1017943]: [INFO] Model storage policy: fast_disk=False paths=['/data/ai-models/hf/03_seedvr2/diffusion_models/seedvr2_7b_int8_convrot.safetensors']
+2026-12-08T17:29:12.499835+00:00 lmserver bash[1017943]: [INFO] Requested to load SeedVR2
+2026-12-08T17:29:12.951260+00:00 lmserver bash[1017943]: [INFO] Model SeedVR2 prepared for dynamic VRAM loading. 7944MB Staged. 0 patches attached. Force pre-loaded 576 weights: 3853 KB.
+2026-12-08T17:29:27.624898+00:00 lmserver bash[1017943]: [338B blob data]
+2026-12-08T17:29:27.624898+00:00 lmserver bash[1017943]:   hid_len = hid_shape.prod(-1)
+2026-12-08T17:29:27.697852+00:00 lmserver bash[1017943]: [275B blob data]
+2026-12-08T17:29:27.697852+00:00 lmserver bash[1017943]: [INFO] 0 models unloaded.
+2026-12-08T17:29:28.124520+00:00 lmserver bash[1017943]: [INFO] Model SeedVR2 prepared for dynamic VRAM loading. 7944MB Staged. 0 patches attached. Force pre-loaded 576 weights: 3853 KB.
+2026-12-08T17:29:41.450553+00:00 lmserver bash[1017943]: [379B blob data]
+2026-12-08T17:29:41.450553+00:00 lmserver bash[1017943]: [INFO] 0 models unloaded.
+2026-12-08T17:29:41.624452+00:00 lmserver bash[1017943]: [INFO] Model SeedVR2 prepared for dynamic VRAM loading. 7944MB Staged. 0 patches attached. Force pre-loaded 576 weights: 3853 KB.
+2026-12-08T17:29:53.044202+00:00 lmserver bash[1017943]: [379B blob data]
+2026-12-08T17:29:53.044202+00:00 lmserver bash[1017943]: [INFO] Requested to load VideoAutoencoderKLWrapper
+2026-12-08T17:29:53.233966+00:00 lmserver bash[1017943]: [INFO] loaded completely;  478.07 MB loaded, full load: True
+2026-12-08T17:30:33.805062+00:00 lmserver bash[1017943]: [WARNING] CMP50 TVE calls {'taps': 3874, 'buf': 1038, 'shape': 89, 'err': 0}
+2026-12-08T17:32:00.605619+00:00 lmserver bash[1017943]: [WARNING] CMP50 TVE calls {'taps': 8125, 'buf': 1526, 'shape': 350, 'err': 0}
+2026-12-08T17:32:22.810037+00:00 lmserver bash[1017943]: [INFO] Model storage policy: fast_disk=False paths=['/data/ai-models/hf/02_rife/frame_interpolation/rife_v4.26.safetensors']
+2026-12-08T17:32:22.812487+00:00 lmserver bash[1017943]: [INFO] Requested to load IFNet
+2026-12-08T17:32:22.825678+00:00 lmserver bash[1017943]: [INFO] Model IFNet prepared for dynamic VRAM loading. 10MB Staged. 0 patches attached. Force pre-loaded 14 weights: 44 KB.
+2026-12-08T17:33:24.799067+00:00 lmserver bash[1017943]: [5.2K blob data]
+2026-12-08T17:33:24.799067+00:00 lmserver bash[1017943]: [INFO] Prompt executed in 315.94 seconds
+2026-12-08T17:33:24.799768+00:00 lmserver bash[1017943]: [INFO] ComfyUI is developed by Comfy Org. We also offer commercial products to deploy ComfyUI as scalable cloud endpoints. Visit platform.comfy.org/ascii-job for more information.
+2026-12-08T17:33:28.075124+00:00 lmserver bash[1017943]: [INFO] got prompt
+2026-12-08T17:34:18.261140+00:00 lmserver bash[1017943]: [INFO] Model SeedVR2 prepared for dynamic VRAM loading. 7944MB Staged. 0 patches attached. Force pre-loaded 576 weights: 3853 KB.
+2026-12-08T17:34:33.711277+00:00 lmserver bash[1017943]: [379B blob data]
+2026-12-08T17:34:33.711277+00:00 lmserver bash[1017943]: [INFO] 0 models unloaded.
+2026-12-08T17:34:33.894073+00:00 lmserver bash[1017943]: [INFO] Model SeedVR2 prepared for dynamic VRAM loading. 7944MB Staged. 0 patches attached. Force pre-loaded 576 weights: 3853 KB.
+2026-12-08T17:34:47.268362+00:00 lmserver bash[1017943]: [379B blob data]
+2026-12-08T17:34:47.268362+00:00 lmserver bash[1017943]: [INFO] Requested to load VideoAutoencoderKLWrapper
+2026-12-08T17:34:47.467719+00:00 lmserver bash[1017943]: [INFO] loaded completely;  478.07 MB loaded, full load: True
+2026-12-08T17:35:16.442926+00:00 lmserver bash[1017943]: [WARNING] CMP50 TVE calls {'taps': 12080, 'buf': 2442, 'shape': 479, 'err': 0}
+2026-12-08T17:36:42.411734+00:00 lmserver bash[1017943]: [INFO] Model IFNet prepared for dynamic VRAM loading. 10MB Staged. 0 patches attached. Force pre-loaded 14 weights: 44 KB.
+2026-12-08T17:37:30.683580+00:00 lmserver bash[1017943]: [4.1K blob data]
+2026-12-08T17:37:30.683580+00:00 lmserver bash[1017943]: [INFO] Prompt executed in 242.59 seconds
+2026-12-08T17:37:31.923071+00:00 lmserver bash[1017943]: [INFO] got prompt
+2026-12-08T17:37:41.472774+00:00 lmserver bash[1017943]: [WARNING] CMP50 TVE calls {'taps': 16308, 'buf': 2961, 'shape': 732, 'err': 0}
+2026-12-08T17:38:21.712530+00:00 lmserver bash[1017943]: [INFO] Model SeedVR2 prepared for dynamic VRAM loading. 7944MB Staged. 0 patches attached. Force pre-loaded 576 weights: 3853 KB.
+2026-12-08T17:38:37.204453+00:00 lmserver bash[1017943]: [379B blob data]
+2026-12-08T17:38:37.204453+00:00 lmserver bash[1017943]: [INFO] 0 models unloaded.
+2026-12-08T17:38:37.385183+00:00 lmserver bash[1017943]: [INFO] Model SeedVR2 prepared for dynamic VRAM loading. 7944MB Staged. 0 patches attached. Force pre-loaded 576 weights: 3853 KB.
+2026-12-08T17:38:50.769283+00:00 lmserver bash[1017943]: [379B blob data]
+2026-12-08T17:38:50.769283+00:00 lmserver bash[1017943]: [INFO] Requested to load VideoAutoencoderKLWrapper
+2026-12-08T17:38:50.968871+00:00 lmserver bash[1017943]: [INFO] loaded completely;  478.07 MB loaded, full load: True
+2026-12-08T17:39:51.344942+00:00 lmserver bash[1017943]: [WARNING] CMP50 TVE calls {'taps': 20276, 'buf': 3856, 'shape': 869, 'err': 0}
+
+[lm.py] RC=0

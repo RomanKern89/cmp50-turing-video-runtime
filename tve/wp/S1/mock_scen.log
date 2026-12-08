@@ -1,0 +1,14 @@
+== NEW
+RESULT ok 30 outcome=ok wall=30.19 latency=0.165 queue_calls=10 history_calls=60 files=['/data/comfy-out/1112\\ep01sr\\001_sr7b_g0_00001_.mov'] msg=
+RESULT gap 3.2 2.0 outcome=ok wall=5.54 latency=0.321 queue_calls=2 history_calls=11 files=['/data/comfy-out/1112\\ep01sr\\001_sr7b_g0_00001_.mov'] msg=
+RESULT gap 3.2 4.5 outcome=ok wall=8.07 latency=0.347 queue_calls=3 history_calls=16 files=['/data/comfy-out/1112\\ep01sr\\001_sr7b_g0_00001_.mov'] msg=
+RESULT gap 3.2 12 outcome=lost wall=9.55 latency= queue_calls=4 history_calls=19 files=None msg=GPU1112 worker lost prompt 02fb4d1b-e9ee-4105-a330-82569711ce11 (not queued, no history): the worker crashed or was restarted. See: journalctl -u comfyui@1112
+RESULT lost 3.2 outcome=lost wall=9.56 latency= queue_calls=4 history_calls=19 files=None msg=GPU1112 worker lost prompt 296853ee-9a1e-4471-bfc7-d6cff2a0fbf8 (not queued, no history): the worker crashed or was restarted. See: journalctl -u comfyui@1112
+RESULT error 2.2 outcome=error wall=2.54 latency= queue_calls=1 history_calls=5 files=None msg=ComfyUI error in MockNode: mock failure
+== OLD
+RESULT ok 30 outcome=ok wall=30.07 latency=0.048 queue_calls=9 history_calls=10 files=['/data/comfy-out/1112\\ep01sr\\001_sr7b_g0_00001_.mov'] msg=
+RESULT gap 3.2 2.0 outcome=ok wall=6.03 latency=0.804 queue_calls=1 history_calls=2 files=['/data/comfy-out/1112\\ep01sr\\001_sr7b_g0_00001_.mov'] msg=
+RESULT gap 3.2 4.5 outcome=ok wall=9.04 latency=1.319 queue_calls=2 history_calls=3 files=['/data/comfy-out/1112\\ep01sr\\001_sr7b_g0_00001_.mov'] msg=
+RESULT gap 3.2 12 outcome=lost wall=12.03 latency= queue_calls=4 history_calls=4 files=None msg=GPU1112 worker lost prompt dee667a9-3627-412a-9f7f-6d524dabc454 (not queued, no history): the worker crashed or was restarted. See: journalctl -u comfyui@1112
+RESULT lost 3.2 outcome=lost wall=12.03 latency= queue_calls=4 history_calls=4 files=None msg=GPU1112 worker lost prompt 524f3350-8377-46b9-8320-7885ea7e2578 (not queued, no history): the worker crashed or was restarted. See: journalctl -u comfyui@1112
+RESULT error 2.2 outcome=error wall=3.02 latency= queue_calls=0 history_calls=1 files=None msg=ComfyUI error in MockNode: mock failure

@@ -1,0 +1,17 @@
+torch 2.5.1+cu121 NVIDIA GeForce RTX 3070
+PASS strides decoded (VAEDecodeTiled view) stock (1872, 1872, 52, 1) replay (1872, 1872, 52, 1) (plain contiguous (5616, 1872, 52, 1))
+PASS strides decoded cropped stock (1536, 1536, 48, 1) replay (1536, 1536, 48, 1) (plain contiguous (4608, 1536, 48, 1))
+PASS strides reference (ImageScaleBy view) stock (5616, 1872, 52, 1) replay (5616, 1872, 52, 1) (plain contiguous (5616, 1872, 52, 1))
+PASS strides contiguous NHWC stock (5616, 1, 156, 3) replay (5616, 1, 156, 3) (plain contiguous (5616, 1872, 52, 1))
+PASS strides negative control: plain .contiguous() differs for some layout 
+PASS fp32->fp16 CPU == CUDA == cross-device .to(fp16, cuda) 4092162 values
+PASS fp16 negative control: truncation differs 
+PASS quant_u16 CUDA == stock numpy expression 2262148 values
+PASS quant negative control: round() differs 
+PASS lanczos CUDA == CPU (2, 720, 1280, 3) stride (2764800, 1280, 1, 921600), 0.100s
+PASS lanczos negative control: one coefficient +2^14 differs 
+INFO direct D2H into pinned 9.53 GB/s
+PASS PinnedStager bytes 8.20 GB/s
+INFO pageable copy_ 6.82 GB/s, pinned stager 8.20 GB/s
+PASS RawWriter.put_gpu bytes 18662400 bytes, 1676.8 MB/s incl. disk
+RESULT PASS (0 fails: )

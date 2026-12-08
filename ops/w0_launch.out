@@ -1,0 +1,15 @@
+2026-12-08T17:55:35Z
+
+GPUWIN BG started unit=gpuwin-ctl-g1-20261208T175535Z log=/data/ep01/gpuwin/W0_20261208T175535Z.log out=/data/ep01/gpuwin/ctl_W0_20261208T175535Z.out
+launch rc=0
+-rw-r--r--  1 root root  686 Dec  8 17:55 W0_20261208T175535Z.log
+-rw-r--r--  1 root root  686 Dec  8 17:55 ctl_W0_20261208T175535Z.out
+drwxr-xr-x   2 root root   4096 Dec  8 17:55 gpuwin.lock.g1
+-rw-r--r--   1 root root      0 Dec  8 17:55 prod4k.pause.g1
+2026-12-08T17:55:35Z [gpuwin W0_g1_20261208T175535Z] START pkg=W0 card=g1 maxmin=5 flagdir=/data/ep01 url=http://127.0.0.1:8189 mock=0 cvd='1' cmd: /home/lmserver/mf1207/ops4k/w0_smoke.sh 1
+2026-12-08T17:55:35Z [gpuwin W0_g1_20261208T175535Z] card g1 = GPU-ef311e27-7284-cf20-ef94-44991a9c83d3; prod comfyui@1 pid 1017946 has its CUDA context on it
+2026-12-08T17:55:35Z [gpuwin W0_g1_20261208T175535Z] lock taken /data/ep01/gpuwin.lock.g1
+2026-12-08T17:55:35Z [gpuwin W0_g1_20261208T175535Z] budget: used 0.00 + reserved 5 of 60 card-min
+2026-12-08T17:55:35Z [gpuwin W0_g1_20261208T175535Z] pause set /data/ep01/prod4k.pause.g1; waiting up to 480s for a fresh /data/ep01/prod4k.idle.g1
+
+[lm.py] RC=0

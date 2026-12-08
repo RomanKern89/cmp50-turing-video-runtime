@@ -1,0 +1,4 @@
+/opt/ai/ComfyUI/comfy/ops.py:1297:            module._full_precision_mm = True
+/opt/ai/ComfyUI/comfy/text_encoders/ming_image.py:347:                model_options["custom_operations"] = comfy.ops.mixed_precision_ops(llama_quantization_metadata or {}, dtype, full_precision_mm=True)
+/opt/ai/ComfyUI/comfy/text_encoders/gpt_oss.py:491:            operations = comfy.ops.mixed_precision_ops(quant_config, dtype, full_precision_mm=True)
+/opt/ai/ComfyUI/comfy/sd1_clip.py:114:                operations = comfy.ops.mixed_precision_ops(quant_config, dtype, full_precision_mm=True)

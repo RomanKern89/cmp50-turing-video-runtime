@@ -1,0 +1,19 @@
+device cuda NVIDIA GeForce RTX 3070
+029.mov 1280x720 241 fr 60 fps (2.9 s): A3 4.96 % (floor 0.07 %, snr 66.3) sharp phase 0 contrast +7.66 % phases ['1.0497', '0.9731', '0.9770'] | real-only A3 0.37 % (floor 0.27 %) | blur0.7 control A3 73.64 % | blur sweep {0.3: 1.7, 0.5: 42.6, 0.7: 73.64, 1.0: 88.71}
+    interpolated/real lapvar 0.929 -> equivalent Gauss blur sigma 0.32 px; curve [(0.0, 1.0), (0.3, 0.975), (0.5, 0.472), (0.7, 0.189), (1.0, 0.074)]
+037.mov 1280x720 193 fr 60 fps (1.4 s): A3 7.36 % (floor 0.12 %, snr 59.6) sharp phase 0 contrast +11.52 % phases ['1.0740', '0.9648', '0.9613'] | real-only A3 0.74 % (floor 0.47 %) | blur0.7 control A3 68.09 % | blur sweep {0.3: 1.8, 0.5: 39.52, 0.7: 68.09, 1.0: 84.73}
+    interpolated/real lapvar 0.908 -> equivalent Gauss blur sigma 0.33 px; curve [(0.0, 1.0), (0.3, 0.976), (0.5, 0.501), (0.7, 0.232), (1.0, 0.102)]
+040.mov 1280x720 241 fr 60 fps (1.8 s): A3 11.45 % (floor 0.17 %, snr 68.3) sharp phase 0 contrast +18.30 % phases ['1.1147', '0.9413', '0.9433'] | real-only A3 0.26 % (floor 0.34 %) | blur0.7 control A3 64.29 % | blur sweep {0.3: 1.71, 0.5: 36.94, 0.7: 64.29, 1.0: 81.82}
+    interpolated/real lapvar 0.845 -> equivalent Gauss blur sigma 0.36 px; curve [(0.0, 1.0), (0.3, 0.978), (0.5, 0.529), (0.7, 0.264), (1.0, 0.122)]
+084.mov 1280x720 241 fr 60 fps (1.8 s): A3 9.02 % (floor 0.12 %, snr 75.6) sharp phase 0 contrast +14.23 % phases ['1.0904', '0.9570', '0.9521'] | real-only A3 0.43 % (floor 0.47 %) | blur0.7 control A3 60.88 % | blur sweep {0.3: 1.08, 0.5: 34.96, 0.7: 60.88, 1.0: 77.86}
+    interpolated/real lapvar 0.879 -> equivalent Gauss blur sigma 0.34 px; curve [(0.0, 1.0), (0.3, 0.978), (0.5, 0.535), (0.7, 0.277), (1.0, 0.139)]
+001.mov 2560x1440 196 fr 60 fps (5.6 s): A3 13.20 % (floor 0.19 %, snr 71.1) sharp phase 0 contrast +21.32 % phases ['1.1324', '0.9359', '0.9308'] | real-only A3 1.43 % (floor 0.78 %) | blur0.7 control A3 63.94 % | blur sweep {0.3: 2.84, 0.5: 38.5, 0.7: 63.94, 1.0: 79.51}
+    interpolated/real lapvar 0.822 -> equivalent Gauss blur sigma 0.37 px; curve [(0.0, 1.0), (0.3, 0.977), (0.5, 0.519), (0.7, 0.271), (1.0, 0.142)]
+002.mov 2560x1440 187 fr 60 fps (5.4 s): A3 13.63 % (floor 0.18 %, snr 75.0) sharp phase 0 contrast +22.06 % phases ['1.1368', '0.9345', '0.9282'] | real-only A3 0.27 % (floor 0.36 %) | blur0.7 control A3 71.37 % | blur sweep {0.3: 1.63, 0.5: 43.52, 0.7: 71.37, 1.0: 86.2}
+    interpolated/real lapvar 0.828 -> equivalent Gauss blur sigma 0.36 px; curve [(0.0, 1.0), (0.3, 0.973), (0.5, 0.453), (0.7, 0.199), (1.0, 0.086)]
+003.mov 2560x1440 154 fr 60 fps (4.4 s): A3 19.39 % (floor 0.36 %, snr 53.8) sharp phase 0 contrast +32.47 % phases ['1.1943', '0.9026', '0.9004'] | real-only A3 2.46 % (floor 1.56 %) | blur0.7 control A3 61.62 % | blur sweep {0.3: 2.63, 0.5: 36.03, 0.7: 61.62, 1.0: 77.85}
+    interpolated/real lapvar 0.757 -> equivalent Gauss blur sigma 0.40 px; curve [(0.0, 1.0), (0.3, 0.977), (0.5, 0.527), (0.7, 0.276), (1.0, 0.143)]
+004.mov 2560x1440 160 fr 60 fps (4.7 s): A3 21.02 % (floor 0.33 %, snr 64.5) sharp phase 0 contrast +35.53 % phases ['1.2104', '0.8938', '0.8923'] | real-only A3 1.48 % (floor 1.19 %) | blur0.7 control A3 62.42 % | blur sweep {0.3: 2.39, 0.5: 37.0, 0.7: 62.42, 1.0: 78.24}
+    interpolated/real lapvar 0.739 -> equivalent Gauss blur sigma 0.41 px; curve [(0.0, 1.0), (0.3, 0.978), (0.5, 0.531), (0.7, 0.282), (1.0, 0.149)]
+005.mov 2560x1440 151 fr 60 fps (4.4 s): A3 11.35 % (floor 0.22 %, snr 51.3) sharp phase 0 contrast +18.18 % phases ['1.1139', '0.9422', '0.9428'] | real-only A3 1.25 % (floor 0.80 %) | blur0.7 control A3 68.34 % | blur sweep {0.3: 0.95, 0.5: 40.58, 0.7: 68.34, 1.0: 83.73}
+    interpolated/real lapvar 0.853 -> equivalent Gauss blur sigma 0.35 px; curve [(0.0, 1.0), (0.3, 0.975), (0.5, 0.484), (0.7, 0.227), (1.0, 0.106)]

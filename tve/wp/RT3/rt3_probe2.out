@@ -1,0 +1,50 @@
+210332ca51299a5d4819ec02d89b661b  /opt/ai/ComfyUI/comfy_extras/nodes_frame_interpolation.py
+13f539c3f8163134bc14f6a2000313c6  /opt/ai/ComfyUI/comfy_extras/nodes_video.py
+
+58440e2f37383736f57906100d6682a2  /opt/ai/ComfyUI/comfy_extras/nodes_images.py
+10b51adf414edccea23b56d9e3771008  /opt/ai/ComfyUI/comfy_api/latest/_input_impl/video_types.py
+fb307260dbd5f0f816d30e8140ddf2ae  /opt/ai/ComfyUI/comfy_api/latest/_util/video_types.py
+== RIFE model code location
+1:import torch
+2:from tqdm import tqdm
+3:from typing_extensions import override
+5:import comfy.model_patcher
+6:import comfy.storage
+7:import comfy.utils
+8:import folder_paths
+9:from comfy import model_management
+10:from comfy_extras.frame_interpolation_models.ifnet import IFNet, detect_rife_config
+11:from comfy_extras.frame_interpolation_models.film_net import FILMNet
+12:from comfy_api.latest import ComfyExtension, io
+/opt/ai/ComfyUI/comfy_extras/nodes_frame_interpolation.py
+/opt/ai/ComfyUI/comfy_extras/frame_interpolation_models/ifnet.py
+/opt/ai/ComfyUI/comfy_extras/frame_interpolation_models/__pycache__/ifnet.cpython-312.pyc
+== worker env (no secrets expected; only names we need)
+-- comfyui@0 pid 1017943
+CMP50_TVE=1
+CUDA_VISIBLE_DEVICES=0
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+SEEDVR2_CACHE_QUANT_BYTES=4611686018427387904
+SEEDVR2_RESIDENT=1
+/data/ai-venv-cu130/bin/python main.py --listen 127.0.0.1 --port 8188 --preview-method none --output-directory /data/comfy-out/0 
+-- comfyui@1 pid 1017946
+CMP50_TVE=1
+CUDA_VISIBLE_DEVICES=1
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+SEEDVR2_CACHE_QUANT_BYTES=4611686018427387904
+SEEDVR2_RESIDENT=1
+/data/ai-venv-cu130/bin/python main.py --listen 127.0.0.1 --port 8189 --preview-method none --output-directory /data/comfy-out/1 
+== prod chunk / log tail
+21/1
+18:07:09 g0 014 ok SR4K 014 7b tile=1024 src[18,81) 63 frames in 297s
+18:08:17 g1 017 ok SR4K 017 7b tile=1024 src[18,81) 63 frames in 289s
+18:12:07 g0 016 ok SR4K 016 7b tile=1024 src[16,81) 65 frames in 298s
+18:13:05 g1 018 ok SR4K 018 7b tile=1024 src[3,65) 62 frames in 288s
+18:17:04 g0 020 ok SR4K 020 7b tile=1024 src[18,81) 63 frames in 296s
+18:18:48 g1 019 ok SR4K 019 7b tile=1024 src[23,97) 74 frames in 342s
+index, memory.used [MiB], memory.total [MiB], utilization.gpu [%], power.draw [W], clocks.current.sm [MHz]
+0, 879 MiB, 20480 MiB, 0 %, 85.94 W, 1965 MHz
+1, 847 MiB, 20480 MiB, 0 %, 82.48 W, 1965 MHz
+PROBE2_DONE
+
+[lm.py] RC=0

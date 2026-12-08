@@ -1,0 +1,24 @@
+torch 2.15.0+cpu | python 3.13.12 | cpu threads 1 | calls 200 x 7 rounds | K2 budget 0 B
+v4 v4_frozen/tve.py
+v5 ../../tve.py
+HOST 128->128 kt1 37x101 +res   v4 21.81 us (4%) | v5c 28.71 us (3%) | v5auto 29.02 us (5%) | v5f 21.64 us (3%) | v5c-v4 +6.91, v5auto-v4 +7.21, v5f-v4 -0.17 us
+HOST 512->512 kt3 68x96         v4 28.00 us (4%) | v5c 35.64 us (6%) | v5auto 36.01 us (3%) | v5f 27.81 us (54%) | v5c-v4 +7.65, v5auto-v4 +8.01, v5f-v4 -0.19 us
+PART os.path.abspath(cubin)           0.656 us
+PART alignment list build             0.683 us
+PART _check_aligned(4 tensors)+bias   1.704 us
+PART OR of 7 ints                     0.042 us
+PART k2_score+_k2_lookup (off)        0.245 us
+PART bias.to(fp16).contiguous()       0.912 us
+PART tensor.data_ptr()                0.128 us
+NOT MEASURED (needs CUDA): torch.cuda.device guard enter/exit, current_stream(dev), the ctypes driver call
+HOSTCOST DONE launches 11208
+ABL v4                         21.84 us  (v5auto minus this: +7.66 us)
+ABL v5auto                     29.50 us  (v5auto minus this: +0.00 us)
+ABL v5f                        21.98 us  (v5auto minus this: +7.52 us)
+ABL no alignment checks        26.54 us  (v5auto minus this: +2.96 us)
+ABL lookup without abspath     28.10 us  (v5auto minus this: +1.41 us)
+ABL no device guard            28.67 us  (v5auto minus this: +0.83 us)
+ABL no k2 scoring              28.96 us  (v5auto minus this: +0.54 us)
+ABL no out dtype/device        29.28 us  (v5auto minus this: +0.23 us)
+ABL no bias device/numel       29.04 us  (v5auto minus this: +0.46 us)
+ABL DONE

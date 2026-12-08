@@ -1,0 +1,228 @@
+=== now 2026-12-08T18:19:00Z
+=== prod4k.log lines 17:40-18:20
+17:41:32 g0 005 ok SR4K 005 7b tile=1024 src[14,65) 51 frames in 241s
+17:43:03 g1 007 ok SR4K 007 7b tile=1024 src[0,76) 76 frames in 343s
+17:46:48 g0 006 ok SR4K 006 7b tile=1024 src[15,81) 66 frames in 316s
+17:47:00 g1 008 ok SR4K 008 7b tile=1024 src[14,65) 51 frames in 238s
+17:50:52 g0 009 ok SR4K 009 7b tile=1024 src[14,65) 51 frames in 244s
+17:51:58 g1 011 ok SR4K 011 7b tile=1024 src[18,81) 63 frames in 298s
+17:57:12 g1 013 ok SR4K 013 7b tile=1024 src[11,77) 66 frames in 314s
+17:57:12 g1 paused before 015
+17:57:14 g0 010 ok SR4K 010 7b tile=1024 src[0,81) 81 frames in 382s
+17:58:22 g1 resumed
+18:02:12 g0 012 ok SR4K 012 7b tile=1024 src[18,81) 63 frames in 298s
+18:03:29 g1 015 ok SR4K 015 7b tile=1024 src[11,77) 66 frames in 306s
+18:07:09 g0 014 ok SR4K 014 7b tile=1024 src[18,81) 63 frames in 297s
+18:08:17 g1 017 ok SR4K 017 7b tile=1024 src[18,81) 63 frames in 289s
+18:12:07 g0 016 ok SR4K 016 7b tile=1024 src[16,81) 65 frames in 298s
+18:13:05 g1 018 ok SR4K 018 7b tile=1024 src[3,65) 62 frames in 288s
+18:17:04 g0 020 ok SR4K 020 7b tile=1024 src[18,81) 63 frames in 296s
+18:18:48 g1 019 ok SR4K 019 7b tile=1024 src[23,97) 74 frames in 342s
+=== prod4k.log all g1 lines (last 15)
+17:33:03 g1 002 ok SR4K 002 7b tile=1024 src[18,81) 63 frames in 295s
+17:37:19 g1 004 ok SR4K 004 7b tile=1024 src[9,63) 54 frames in 256s
+17:43:03 g1 007 ok SR4K 007 7b tile=1024 src[0,76) 76 frames in 343s
+17:47:00 g1 008 ok SR4K 008 7b tile=1024 src[14,65) 51 frames in 238s
+17:51:58 g1 011 ok SR4K 011 7b tile=1024 src[18,81) 63 frames in 298s
+17:57:12 g1 013 ok SR4K 013 7b tile=1024 src[11,77) 66 frames in 314s
+17:57:12 g1 paused before 015
+17:58:22 g1 resumed
+18:03:29 g1 015 ok SR4K 015 7b tile=1024 src[11,77) 66 frames in 306s
+18:08:17 g1 017 ok SR4K 017 7b tile=1024 src[18,81) 63 frames in 289s
+18:13:05 g1 018 ok SR4K 018 7b tile=1024 src[3,65) 62 frames in 288s
+18:18:48 g1 019 ok SR4K 019 7b tile=1024 src[23,97) 74 frames in 342s
+=== window log
+2026-12-08T17:55:35Z [gpuwin W0_g1_20261208T175535Z] START pkg=W0 card=g1 maxmin=5 flagdir=/data/ep01 url=http://127.0.0.1:8189 mock=0 cvd='1' cmd: /home/lmserver/mf1207/ops4k/w0_smoke.sh 1
+2026-12-08T17:55:35Z [gpuwin W0_g1_20261208T175535Z] card g1 = GPU-ef311e27-7284-cf20-ef94-44991a9c83d3; prod comfyui@1 pid 1017946 has its CUDA context on it
+2026-12-08T17:55:35Z [gpuwin W0_g1_20261208T175535Z] lock taken /data/ep01/gpuwin.lock.g1
+2026-12-08T17:55:35Z [gpuwin W0_g1_20261208T175535Z] budget: used 0.00 + reserved 5 of 60 card-min
+2026-12-08T17:55:35Z [gpuwin W0_g1_20261208T175535Z] pause set /data/ep01/prod4k.pause.g1; waiting up to 480s for a fresh /data/ep01/prod4k.idle.g1
+2026-12-08T17:57:14Z [gpuwin W0_g1_20261208T175535Z] IDLE after 99s, window clock starts 2026-12-08T17:57:14Z; prod log: 17:57:12 g1 paused before 015
+2026-12-08T17:57:14Z [gpuwin W0_g1_20261208T175535Z] POST http://127.0.0.1:8189/free -> HTTP 200
+2026-12-08T17:57:14Z [gpuwin W0_g1_20261208T175535Z] card g1 free after 0s: used 847 MiB (limit 1024), only prod comfyui@1 pid 1017946 on it
+2026-12-08T17:57:14Z [gpuwin W0_g1_20261208T175535Z] RUN unit=gpuwin-g1-20261208T175535Z RuntimeMaxSec=300 CUDA_VISIBLE_DEVICES='1'
+Running as unit: gpuwin-g1-20261208T175535Z.service; invocation ID: fefb8462176145f3a1d30c354f1098e1
+SMOKE start 17:57:14 card=1 CUDA_VISIBLE_DEVICES=[1] wid=W0_g1_20261208T175535Z
+2026-12-08T17:57:14Z [devcomfy] inside gpuwin window W0_g1_20261208T175535Z for card 1
+2026-12-08T17:57:16Z [devcomfy] env: PYTHONUNBUFFERED=1 CMP50_TVE=1 SEEDVR2_RESIDENT=1 LANG=en_US.UTF-8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True SEEDVR2_CACHE_QUANT_BYTES=4611686018427387904 LD_LIBRARY_PATH=/data/ai-venv-cu130/lib/python3.12/site-packages/nvidia/cu13/lib PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/snap/bin CUDA_VISIBLE_DEVICES=1 HOME=/root DEVCOMFY=1 
+2026-12-08T17:57:16Z [devcomfy] args: /data/ai-venv-cu130/bin/python main.py --listen 127.0.0.1 --port 8190 --preview-method none --output-directory /data/comfy-out/2  (cwd /opt/ai/ComfyUI-dev, nice 5)
+2026-12-08T17:57:16Z [devcomfy] started pid 1065379, log /data/ep01/gpuwin/devcomfy_g1_20261208T175716Z.log; waiting for /system_stats (<= 240s)
+2026-12-08T17:57:27Z [devcomfy] up after 11s
+2026-12-08T17:57:27Z [devcomfy] env equal to prod comfyui@1 (pid 1017946) for CUDA_VISIBLE_DEVICES SEEDVR2_RESIDENT SEEDVR2_CACHE_QUANT_BYTES CMP50_TVE PYTORCH_CUDA_ALLOC_CONF LD_LIBRARY_PATH
+2026-12-08T17:57:27Z [devcomfy] card: dev pid 1065379 context on GPU-ef311e27-7284-cf20-ef94-44991a9c83d3; card 1 (prod comfyui@1) = GPU-ef311e27-7284-cf20-ef94-44991a9c83d3
+2026-12-08T17:57:27Z [devcomfy] system_stats: {"system": {"os": "linux", "ram_total": 130397118464, "ram_free": 103004446720, "comfyui_version": "0.43.0", "required_frontend_version": "1.57.6", "installed_templates_version": "0.11.100", "required_templates_version": "0.11.100", "comfy_package_versions": [{"name": "comfyui-frontend-package", "installed": "1.57.6", "required": "1.57.6"}, {"name": "comfyui-workflow-templates", "installed": "0.11.100", "required": "0.11.100"}, {"name": "comfyui-embedded-docs", "installed": "0.5.15", "required":
+2026-12-08T17:57:27Z [devcomfy] DEVCOMFY UP pid=1065379 card=1 port=8190 out=/data/comfy-out/2 log=/data/ep01/gpuwin/devcomfy_g1_20261208T175716Z.log
+SR4K 040 7b tile=1024 src[9,18) 9 frames in 46s
+SR4K_DONE
+2026-12-08T17:58:15Z [devcomfy] stopping dev ComfyUI pids: 1065379 
+/home/lmserver/mf1207/ops4k/devcomfy.sh: line 50: /proc/1065379/cmdline: No such file or directory
+2026-12-08T17:58:19Z [devcomfy] DEVCOMFY DOWN card=1 (stopped 1065379 ; no process left, port 8190 closed, no GPU context)
+SMOKE end 17:58:19 rc=0 stop_rc=0
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1min 4.804s
+             CPU time consumed: 2min 5.110s
+                   Memory peak: 14G (swap: 0B)
+2026-12-08T17:58:19Z [gpuwin W0_g1_20261208T175535Z] unit gpuwin-g1-20261208T175535Z ended, systemd-run rc=0;           Finished with result: success
+2026-12-08T17:58:19Z [gpuwin W0_g1_20261208T175535Z] unit gpuwin-g1-20261208T175535Z state at close: inactive
+2026-12-08T17:58:19Z [gpuwin W0_g1_20261208T175535Z] card g1 at close: used 257 MiB; processes other than prod comfyui@1 (pid 1017946): none
+2026-12-08T17:58:19Z [gpuwin W0_g1_20261208T175535Z] pause removed /data/ep01/prod4k.pause.g1
+2026-12-08T17:58:19Z [gpuwin W0_g1_20261208T175535Z] budget: this window 1.08 card-min (ok); used now 1.08 of 60
+2026-12-08T17:58:19Z [gpuwin W0_g1_20261208T175535Z] kernel Xid lines since 2026-12-08T17:55:35Z: 0
+2026-12-08T17:58:19Z [gpuwin W0_g1_20261208T175535Z] lock released /data/ep01/gpuwin.lock.g1
+2026-12-08T17:58:19Z [gpuwin W0_g1_20261208T175535Z] GPUWIN CLOSE wid=W0_g1_20261208T175535Z reason=ok rc=0 card_min=1.08
+
+=== ctl out
+2026-12-08T17:55:35Z [gpuwin W0_g1_20261208T175535Z] START pkg=W0 card=g1 maxmin=5 flagdir=/data/ep01 url=http://127.0.0.1:8189 mock=0 cvd='1' cmd: /home/lmserver/mf1207/ops4k/w0_smoke.sh 1
+2026-12-08T17:55:35Z [gpuwin W0_g1_20261208T175535Z] card g1 = GPU-ef311e27-7284-cf20-ef94-44991a9c83d3; prod comfyui@1 pid 1017946 has its CUDA context on it
+2026-12-08T17:55:35Z [gpuwin W0_g1_20261208T175535Z] lock taken /data/ep01/gpuwin.lock.g1
+2026-12-08T17:55:35Z [gpuwin W0_g1_20261208T175535Z] budget: used 0.00 + reserved 5 of 60 card-min
+2026-12-08T17:55:35Z [gpuwin W0_g1_20261208T175535Z] pause set /data/ep01/prod4k.pause.g1; waiting up to 480s for a fresh /data/ep01/prod4k.idle.g1
+2026-12-08T17:57:14Z [gpuwin W0_g1_20261208T175535Z] IDLE after 99s, window clock starts 2026-12-08T17:57:14Z; prod log: 17:57:12 g1 paused before 015
+2026-12-08T17:57:14Z [gpuwin W0_g1_20261208T175535Z] POST http://127.0.0.1:8189/free -> HTTP 200
+2026-12-08T17:57:14Z [gpuwin W0_g1_20261208T175535Z] card g1 free after 0s: used 847 MiB (limit 1024), only prod comfyui@1 pid 1017946 on it
+2026-12-08T17:57:14Z [gpuwin W0_g1_20261208T175535Z] RUN unit=gpuwin-g1-20261208T175535Z RuntimeMaxSec=300 CUDA_VISIBLE_DEVICES='1'
+2026-12-08T17:58:19Z [gpuwin W0_g1_20261208T175535Z] unit gpuwin-g1-20261208T175535Z ended, systemd-run rc=0;           Finished with result: success
+2026-12-08T17:58:19Z [gpuwin W0_g1_20261208T175535Z] unit gpuwin-g1-20261208T175535Z state at close: inactive
+2026-12-08T17:58:19Z [gpuwin W0_g1_20261208T175535Z] card g1 at close: used 257 MiB; processes other than prod comfyui@1 (pid 1017946): none
+2026-12-08T17:58:19Z [gpuwin W0_g1_20261208T175535Z] pause removed /data/ep01/prod4k.pause.g1
+2026-12-08T17:58:19Z [gpuwin W0_g1_20261208T175535Z] budget: this window 1.08 card-min (ok); used now 1.08 of 60
+2026-12-08T17:58:19Z [gpuwin W0_g1_20261208T175535Z] kernel Xid lines since 2026-12-08T17:55:35Z: 0
+2026-12-08T17:58:19Z [gpuwin W0_g1_20261208T175535Z] lock released /data/ep01/gpuwin.lock.g1
+2026-12-08T17:58:19Z [gpuwin W0_g1_20261208T175535Z] GPUWIN CLOSE wid=W0_g1_20261208T175535Z reason=ok rc=0 card_min=1.08
+=== budget.tsv
+wid	pkg	card	idle_start	end	minutes	status
+W0_g1_20261208T175535Z	W0	g1	-	-	5	open
+W0_g1_20261208T175535Z	W0	g1	2026-12-08T17:57:14Z	2026-12-08T17:58:19Z	1.08	ok
+=== devcomfy log (head/tail)
+file: /data/ep01/gpuwin/devcomfy_g1_20261208T175716Z.log
+[32m[INFO][0m setup plugin alembic.autogenerate.schemas
+[32m[INFO][0m setup plugin alembic.autogenerate.tables
+[32m[INFO][0m setup plugin alembic.autogenerate.types
+[32m[INFO][0m setup plugin alembic.autogenerate.constraints
+[32m[INFO][0m setup plugin alembic.autogenerate.defaults
+...
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m VAE load device: cuda:0, offload device: cpu, dtype: torch.float16
+[32m[INFO][0m Requested to load VideoAutoencoderKLWrapper
+[32m[INFO][0m loaded completely;  478.07 MB loaded, full load: True
+[1m[33m[WARNING][0m CMP50 TVE calls {'taps': 1, 'buf': 0, 'shape': 0, 'err': 0}
+[32m[INFO][0m SeedVR2TemporalChunk auto: free=18.56GiB, 3.69Mpx -> frames_per_chunk=9 (t_pixel=9).
+[32m[INFO][0m Found quantization metadata version 1
+[32m[INFO][0m Detected mixed precision quantization
+[32m[INFO][0m Using mixed precision operations
+[32m[INFO][0m Native ops: w6a8_int8, int8_tensorwise, convrot_w4a4, asym_w4a8_int8 , emulated ops: float8_e5m2, nvfp4, float8_e4m3fn, mxfp8
+[32m[INFO][0m model weight dtype torch.float16, manual cast: torch.float16
+[32m[INFO][0m model_type FLOW
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['/data/ai-models/hf/03_seedvr2/diffusion_models/seedvr2_7b_int8_convrot.safetensors']
+[32m[INFO][0m Requested to load SeedVR2
+[32m[INFO][0m Model SeedVR2 prepared for dynamic VRAM loading. 7944MB Staged. 0 patches attached. Force pre-loaded 576 weights: 3853 KB.
+  0%|          | 0/1 [00:00<?, ?it/s]  0%|          | 0/1 [00:00<?, ?it/s,   Model Initializing ...  ]  0%|          | 0/1 [00:08<?, ?it/s,  Model Initialization complete!  ]100%|██████████| 1/1 [00:08<00:00,  8.36s/it,  Model Initialization complete!  ]100%|██████████| 1/1 [00:08<00:00,  8.36s/it,  Model Initialization complete!  ]
+[32m[INFO][0m Requested to load VideoAutoencoderKLWrapper
+[32m[INFO][0m loaded completely;  478.07 MB loaded, full load: True
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['/data/ai-models/hf/02_rife/frame_interpolation/rife_v4.26.safetensors']
+[32m[INFO][0m Requested to load IFNet
+[32m[INFO][0m Model IFNet prepared for dynamic VRAM loading. 10MB Staged. 0 patches attached. Force pre-loaded 14 weights: 44 KB.
+Frame interpolation:   0%|          | 0/16 [00:00<?, ?it/s]Frame interpolation:  12%|█▎        | 2/16 [00:00<00:03,  4.14it/s]Frame interpolation:  25%|██▌       | 4/16 [00:00<00:01,  6.89it/s]Frame interpolation:  38%|███▊      | 6/16 [00:00<00:01,  8.67it/s]Frame interpolation:  50%|█████     | 8/16 [00:00<00:00,  9.77it/s]Frame interpolation:  62%|██████▎   | 10/16 [00:01<00:00, 10.58it/s]Frame interpolation:  75%|███████▌  | 12/16 [00:01<00:00, 10.87it/s]Frame interpolation:  88%|████████▊ | 14/16 [00:01<00:00, 11.27it/s]Frame interpolation: 100%|██████████| 16/16 [00:01<00:00, 11.64it/s]Frame interpolation: 100%|██████████| 16/16 [00:01<00:00,  9.84it/s]
+[32m[INFO][0m [32mPrompt executed in 45.33 seconds[0m
+[32m[INFO][0m ComfyUI is developed by Comfy Org. We also offer commercial products to deploy ComfyUI as scalable cloud endpoints. Visit platform.comfy.org/ascii-job for more information.
+=== flags now
+drwxr-xr-x   2 root root  12288 Dec  8 16:50 locks
+=== journalctl -k since 17:50 Xid/NVRM
+0
+=== comfyui@1 journal 17:55-18:05
+2026-12-08T17:55:21+00:00 lmserver bash[1017946]: [WARNING] CMP50 TVE calls {'taps': 48906, 'buf': 8926, 'shape': 2169, 'err': 0}
+2026-12-08T17:56:05+00:00 lmserver bash[1017946]: [INFO] Model IFNet prepared for dynamic VRAM loading. 10MB Staged. 0 patches attached. Force pre-loaded 14 weights: 44 KB.
+2026-12-08T17:57:12+00:00 lmserver bash[1017946]: [5.2K blob data]
+2026-12-08T17:57:12+00:00 lmserver bash[1017946]: [INFO] Prompt executed in 313.56 seconds
+2026-12-08T17:57:15+00:00 lmserver bash[1017946]: [INFO] Using RAM pressure cache.
+2026-12-08T17:58:23+00:00 lmserver bash[1017946]: [INFO] got prompt
+2026-12-08T17:58:30+00:00 lmserver bash[1017946]: [INFO] Model storage policy: fast_disk=False paths=['/data/ai-models/hf/03_seedvr2/vae/seedvr2_ema_vae_fp16.safetensors']
+2026-12-08T17:58:30+00:00 lmserver bash[1017946]: [INFO] Using pytorch attention in VAE
+2026-12-08T17:58:30+00:00 lmserver bash[1017946]: [INFO] Using pytorch attention in VAE
+2026-12-08T17:58:30+00:00 lmserver bash[1017946]: [INFO] VAE load device: cuda:0, offload device: cpu, dtype: torch.float16
+2026-12-08T17:58:31+00:00 lmserver bash[1017946]: [INFO] Requested to load VideoAutoencoderKLWrapper
+2026-12-08T17:58:31+00:00 lmserver bash[1017946]: [INFO] loaded completely;  478.07 MB loaded, full load: True
+2026-12-08T17:59:12+00:00 lmserver bash[1017946]: [WARNING] CMP50 TVE calls {'taps': 52911, 'buf': 9774, 'shape': 2316, 'err': 0}
+2026-12-08T17:59:25+00:00 lmserver bash[1017946]: [INFO] Found quantization metadata version 1
+2026-12-08T17:59:25+00:00 lmserver bash[1017946]: [INFO] Detected mixed precision quantization
+2026-12-08T17:59:25+00:00 lmserver bash[1017946]: [INFO] Using mixed precision operations
+2026-12-08T17:59:25+00:00 lmserver bash[1017946]: [INFO] Native ops: w6a8_int8, int8_tensorwise, asym_w4a8_int8, convrot_w4a4 , emulated ops: float8_e5m2, mxfp8, float8_e4m3fn, nvfp4
+2026-12-08T17:59:25+00:00 lmserver bash[1017946]: [INFO] model weight dtype torch.float16, manual cast: torch.float16
+2026-12-08T17:59:25+00:00 lmserver bash[1017946]: [INFO] model_type FLOW
+2026-12-08T17:59:25+00:00 lmserver bash[1017946]: [INFO] Model storage policy: fast_disk=False paths=['/data/ai-models/hf/03_seedvr2/diffusion_models/seedvr2_7b_int8_convrot.safetensors']
+2026-12-08T17:59:25+00:00 lmserver bash[1017946]: [INFO] Requested to load SeedVR2
+2026-12-08T17:59:25+00:00 lmserver bash[1017946]: [INFO] Model SeedVR2 prepared for dynamic VRAM loading. 7944MB Staged. 0 patches attached. Force pre-loaded 576 weights: 3853 KB.
+2026-12-08T17:59:39+00:00 lmserver bash[1017946]: [379B blob data]
+2026-12-08T17:59:39+00:00 lmserver bash[1017946]: [INFO] 0 models unloaded.
+2026-12-08T17:59:39+00:00 lmserver bash[1017946]: [INFO] Model SeedVR2 prepared for dynamic VRAM loading. 7944MB Staged. 0 patches attached. Force pre-loaded 576 weights: 3853 KB.
+2026-12-08T17:59:52+00:00 lmserver bash[1017946]: [379B blob data]
+2026-12-08T17:59:52+00:00 lmserver bash[1017946]: [INFO] 0 models unloaded.
+2026-12-08T17:59:52+00:00 lmserver bash[1017946]: [INFO] Model SeedVR2 prepared for dynamic VRAM loading. 7944MB Staged. 0 patches attached. Force pre-loaded 576 weights: 3853 KB.
+2026-12-08T18:00:04+00:00 lmserver bash[1017946]: [379B blob data]
+2026-12-08T18:00:04+00:00 lmserver bash[1017946]: [INFO] Requested to load VideoAutoencoderKLWrapper
+2026-12-08T18:00:04+00:00 lmserver bash[1017946]: [INFO] loaded completely;  478.07 MB loaded, full load: True
+2026-12-08T18:01:28+00:00 lmserver bash[1017946]: [WARNING] CMP50 TVE calls {'taps': 57040, 'buf': 10442, 'shape': 2519, 'err': 0}
+2026-12-08T18:02:28+00:00 lmserver bash[1017946]: [INFO] Model storage policy: fast_disk=False paths=['/data/ai-models/hf/02_rife/frame_interpolation/rife_v4.26.safetensors']
+2026-12-08T18:02:28+00:00 lmserver bash[1017946]: [INFO] Requested to load IFNet
+2026-12-08T18:02:28+00:00 lmserver bash[1017946]: [INFO] Model IFNet prepared for dynamic VRAM loading. 10MB Staged. 0 patches attached. Force pre-loaded 14 weights: 44 KB.
+2026-12-08T18:03:28+00:00 lmserver bash[1017946]: [5.2K blob data]
+2026-12-08T18:03:28+00:00 lmserver bash[1017946]: [INFO] Prompt executed in 305.63 seconds
+2026-12-08T18:03:29+00:00 lmserver bash[1017946]: [INFO] got prompt
+2026-12-08T18:03:59+00:00 lmserver bash[1017946]: [WARNING] CMP50 TVE calls {'taps': 61184, 'buf': 11087, 'shape': 2730, 'err': 0}
+2026-12-08T18:04:29+00:00 lmserver bash[1017946]: [INFO] Model SeedVR2 prepared for dynamic VRAM loading. 7944MB Staged. 0 patches attached. Force pre-loaded 576 weights: 3853 KB.
+2026-12-08T18:04:42+00:00 lmserver bash[1017946]: [379B blob data]
+2026-12-08T18:04:42+00:00 lmserver bash[1017946]: [INFO] 0 models unloaded.
+2026-12-08T18:04:42+00:00 lmserver bash[1017946]: [INFO] Model SeedVR2 prepared for dynamic VRAM loading. 7944MB Staged. 0 patches attached. Force pre-loaded 576 weights: 3853 KB.
+2026-12-08T18:04:55+00:00 lmserver bash[1017946]: [379B blob data]
+2026-12-08T18:04:55+00:00 lmserver bash[1017946]: [INFO] 0 models unloaded.
+2026-12-08T18:04:56+00:00 lmserver bash[1017946]: [INFO] Model SeedVR2 prepared for dynamic VRAM loading. 7944MB Staged. 0 patches attached. Force pre-loaded 576 weights: 3853 KB.
+2026-12-08T18:05:05+00:00 lmserver bash[1017946]: [379B blob data]
+2026-12-08T18:05:05+00:00 lmserver bash[1017946]: [INFO] Requested to load VideoAutoencoderKLWrapper
+2026-12-08T18:05:05+00:00 lmserver bash[1017946]: [INFO] loaded completely;  478.07 MB loaded, full load: True
+=== prod4k_g1.log tail
+SR4K 002 7b tile=1024 src[18,81) 63 frames in 295s
+SR4K_DONE
+CHUNKS 004 window 54 -> frames_per_chunk 21 overlap 1 latent chunks [6, 6, 5]
+SR4K 004 7b tile=1024 src[9,63) 54 frames in 256s
+SR4K_DONE
+CHUNKS 007 window 76 -> frames_per_chunk 21 overlap 1 latent chunks [6, 6, 6, 5]
+SR4K 007 7b tile=1024 src[0,76) 76 frames in 343s
+SR4K_DONE
+CHUNKS 008 window 51 -> frames_per_chunk 29 overlap 1 latent chunks [8, 7]
+SR4K 008 7b tile=1024 src[14,65) 51 frames in 238s
+SR4K_DONE
+CHUNKS 011 window 63 -> frames_per_chunk 25 overlap 1 latent chunks [7, 7, 5]
+SR4K 011 7b tile=1024 src[18,81) 63 frames in 298s
+SR4K_DONE
+CHUNKS 013 window 66 -> frames_per_chunk 25 overlap 1 latent chunks [7, 7, 6]
+SR4K 013 7b tile=1024 src[11,77) 66 frames in 314s
+SR4K_DONE
+CHUNKS 015 window 66 -> frames_per_chunk 25 overlap 1 latent chunks [7, 7, 6]
+SR4K 015 7b tile=1024 src[11,77) 66 frames in 306s
+SR4K_DONE
+CHUNKS 017 window 63 -> frames_per_chunk 25 overlap 1 latent chunks [7, 7, 5]
+SR4K 017 7b tile=1024 src[18,81) 63 frames in 289s
+SR4K_DONE
+CHUNKS 018 window 62 -> frames_per_chunk 25 overlap 1 latent chunks [7, 7, 5]
+SR4K 018 7b tile=1024 src[3,65) 62 frames in 288s
+SR4K_DONE
+CHUNKS 019 window 74 -> frames_per_chunk 21 overlap 1 latent chunks [6, 6, 6, 5]
+SR4K 019 7b tile=1024 src[23,97) 74 frames in 342s
+SR4K_DONE
+CHUNKS 022 window 51 -> frames_per_chunk 29 overlap 1 latent chunks [8, 7]
+=== win.json of 013 014 015 016
+013: {"plan": [15, 73], "src": [11, 77], "model": "7b", "tile": "1024", "master_mtime": 1796688948.4271655, "chunk": "21/1", "chunks": {"frames_per_chunk": 25, "overlap": 1, "latent_sizes": [7, 7, 6]}, "seconds": 313.9}
+014: {"plan": [22, 80], "src": [18, 81], "model": "7b", "tile": "1024", "master_mtime": 1796689329.6931756, "chunk": "21/1", "chunks": {"frames_per_chunk": 25, "overlap": 1, "latent_sizes": [7, 7, 5]}, "seconds": 296.8}
+015: {"plan": [15, 73], "src": [11, 77], "model": "7b", "tile": "1024", "master_mtime": 1796689427.3696668, "chunk": "21/1", "chunks": {"frames_per_chunk": 25, "overlap": 1, "latent_sizes": [7, 7, 6]}, "seconds": 306.0}
+016: {"plan": [20, 78], "src": [16, 81], "model": "7b", "tile": "1024", "master_mtime": 1796689826.455596, "chunk": "21/1", "chunks": {"frames_per_chunk": 25, "overlap": 1, "latent_sizes": [7, 7, 5]}, "seconds": 298.2}
+=== md5 of window scripts
+fea37771d88d3f8adec55ed177930619  /home/lmserver/mf1207/ops4k/devcomfy.sh
+b639bff661bd4c75a5195bf9c1aaadaa  /home/lmserver/mf1207/ops4k/gpuwin.sh
+3174f88836a92a3202bb8beeb9cce227  /home/lmserver/mf1207/ops4k/w0_controls.sh
+aa8c0be18ff4a9afb75df7cadc1ff01f  /home/lmserver/mf1207/ops4k/w0_smoke.sh
+750db7002a99d6ea1b2a812d3c38a976  /home/lmserver/mf1207/ops4k/w0_mockworker.py
+END-W0-AFTER
+
+[lm.py] RC=0

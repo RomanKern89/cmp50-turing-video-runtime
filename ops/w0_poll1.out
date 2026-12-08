@@ -1,0 +1,3 @@
+log /data/ep01/gpuwin/W0_20261208T175535Z.log
+
+17:55:52 | 0, 3791 MiB, 64 % 1, 16943 MiB, 100 % | 2026-12-08T17:55:35Z [gpuwin W0_g1_20261208T175535Z] pause set /data/ep01/prod4k.pause.g1; waiting up to 480s for a fresh /data/ep01/prod4k.idle.g1

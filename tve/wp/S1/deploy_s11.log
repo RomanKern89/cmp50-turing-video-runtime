@@ -1,0 +1,14 @@
+S1.1 deploy start 20261208T174904Z, python3 = /usr/bin/python3 Python 3.14.4
+backup: /data/ep01/ops4k/rollback_20261208T174904Z/cmp50_video.py
+
+py_compile OK
+loaded /data/ep01/ops4k/S1/cmp50_video.s11.py as cv_s11_pre (python 3.14.4): run_graph S1.1 names+consts = True, COMFY_OUT=/data/comfy-out/%d
+IMPORT_CHECK_OK s11
+loaded /data/studio-video/bin/cmp50_video.py as cv (python 3.14.4): run_graph S1.1 names+consts = True, COMFY_OUT=/data/comfy-out/%d
+IMPORT_CHECK_OK s11
+-rwxr-xr-x 1 root root 20575 2026-12-06 23:50:56.317392403 +0000 /data/ep01/ops4k/rollback_20261208T174904Z/cmp50_video.py
+-rwxr-xr-x 1 root root 21433 2026-12-08 17:49:05.140287578 +0000 /data/studio-video/bin/cmp50_video.py
+ROLLBACK (root): cp -p /data/ep01/ops4k/rollback_20261208T174904Z/cmp50_video.py /data/studio-video/bin/cmp50_video.py.rb && mv -f /data/studio-video/bin/cmp50_video.py.rb /data/studio-video/bin/cmp50_video.py
+DEPLOY_S11_OK 17:49:05
+
+[lm.py] RC=0

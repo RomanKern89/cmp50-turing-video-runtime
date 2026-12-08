@@ -1,0 +1,14 @@
+torch 2.15.0+cpu | python 3.13.12 | cpu threads 1 | calls 5000 x 7 rounds | K2 budget 0 B
+v4 wp/K1/v4_frozen/tve.py
+v5 tve.py
+HOST 128->128 kt1 37x101 +res   v4 22.05 us (1%) | v5c 29.33 us (2%) | v5auto 30.12 us (1%) | v5f 22.06 us (7%) | v5c-v4 +7.28, v5auto-v4 +8.06, v5f-v4 +0.01 us
+HOST 512->512 kt3 68x96         v4 28.59 us (3%) | v5c 36.62 us (5%) | v5auto 37.29 us (9%) | v5f 28.63 us (9%) | v5c-v4 +8.03, v5auto-v4 +8.70, v5f-v4 +0.04 us
+PART os.path.abspath(cubin)           0.707 us
+PART alignment list build             0.648 us
+PART _check_aligned(4 tensors)+bias   1.673 us
+PART OR of 7 ints                     0.050 us
+PART k2_score+_k2_lookup (off)        0.236 us
+PART bias.to(fp16).contiguous()       0.923 us
+PART tensor.data_ptr()                0.126 us
+NOT MEASURED (needs CUDA): torch.cuda.device guard enter/exit, current_stream(dev), the ctypes driver call
+HOSTCOST DONE launches 280008

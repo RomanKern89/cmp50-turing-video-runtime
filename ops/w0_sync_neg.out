@@ -1,0 +1,12 @@
+--- dry-run with planted changes (expected 2 items):
+>f.st...... README.md
+*deleting   comfy/zz_w0_planted.py
+
+items: 2
+--- re-sync:
+2026-12-08T17:54:37Z [devcomfy] verify: rsync dry-run against prod reports 0 differences
+2026-12-08T17:54:37Z [devcomfy] SYNC OK
+planted file present after re-sync: no (expected no)
+README.md identical to prod again
+
+[lm.py] RC=0

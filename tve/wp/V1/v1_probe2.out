@@ -1,0 +1,171 @@
+== seedvr references outside the vae module
+21:import comfy.ldm.seedvr.vae
+501:        is_seedvr2_vae = "decoder.up_blocks.2.upsamplers.0.upscale_conv.weight" in sd
+502:        if not is_seedvr2_vae and 'decoder.up_blocks.0.resnets.0.norm1.weight' in sd.keys(): #diffusers format
+607:            elif "decoder.up_blocks.2.upsamplers.0.upscale_conv.weight" in sd: # seedvr2
+608:                self.first_stage_model = comfy.ldm.seedvr.vae.VideoAutoencoderKLWrapper()
+609:                self.latent_channels = comfy.ldm.seedvr.vae.SEEDVR2_LATENT_CHANNELS
+/opt/ai/ComfyUI/comfy/sd.py
+/opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py.bak-tve-20261208-160602
+/opt/ai/ComfyUI/comfy/ldm/seedvr/color_fix.py
+/opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py
+/opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py.bak-20261208
+/opt/ai/ComfyUI/comfy/ldm/seedvr/model.py
+/opt/ai/ComfyUI/comfy_extras/nodes_seedvr.py
+== imports of the vae module elsewhere
+/opt/ai/ComfyUI/comfy/sd.py:21:import comfy.ldm.seedvr.vae
+/opt/ai/ComfyUI/comfy/sd.py:608:                self.first_stage_model = comfy.ldm.seedvr.vae.VideoAutoencoderKLWrapper()
+/opt/ai/ComfyUI/comfy/sd.py:609:                self.latent_channels = comfy.ldm.seedvr.vae.SEEDVR2_LATENT_CHANNELS
+== cudnn benchmark / deterministic settings
+/opt/ai/ComfyUI/comfy/model_management.py:109:    torch.use_deterministic_algorithms(True, warn_only=True)
+/opt/ai/ComfyUI/comfy/model_management.py:563:def set_cudnn_benchmark():
+/opt/ai/ComfyUI/comfy/model_management.py:565:        torch.backends.cudnn.benchmark = PerformanceFeature.AutoTune in args.fast
+/opt/ai/ComfyUI/main.py:620:    comfy.model_management.set_cudnn_benchmark()
+== shot 040 files
+total 240
+drwxr-xr-x 14 root root  4096 Dec  8 16:21 .
+drwxr-xr-x 15 root root  4096 Dec  8 17:37 ..
+drwxr-xr-x  3 root root  4096 Dec  8 15:40 A0
+-rw-r--r--  1 root root   498 Dec  8 15:41 A0.log
+-rw-r--r--  1 root root 17498 Dec  8 15:43 A0_B1.smi
+drwxr-xr-x  3 root root  4096 Dec  8 15:43 A1
+-rw-r--r--  1 root root    61 Dec  8 15:47 A1.log
+drwxr-xr-x  3 root root  4096 Dec  8 15:40 B1
+-rw-r--r--  1 root root    61 Dec  8 15:43 B1.log
+drwxr-xr-x  3 root root  4096 Dec  8 16:08 Bt1
+-rw-r--r--  1 root root    61 Dec  8 16:10 Bt1.log
+drwxr-xr-x  3 root root  4096 Dec  8 15:43 C0
+-rw-r--r--  1 root root    61 Dec  8 15:45 C0.log
+-rw-r--r--  1 root root 27318 Dec  8 15:47 C0_A1.smi
+drwxr-xr-x  3 root root  4096 Dec  8 16:06 Cx0
+-rw-r--r--  1 root root    61 Dec  8 16:08 Cx0.log
+-rw-r--r--  1 root root 16956 Dec  8 16:08 Cx0_Tx1.smi
+drwxr-xr-x  3 root root  4096 Dec  8 16:19 Cy0
+-rw-r--r--  1 root root    61 Dec  8 16:21 Cy0.log
+-rw-r--r--  1 root root 16930 Dec  8 16:21 Cy0_Uy1.smi
+drwxr-xr-x  3 root root  4096 Dec  8 16:21 Cy1
+-rw-r--r--  1 root root    61 Dec  8 16:23 Cy1.log
+drwxr-xr-x  3 root root  4096 Dec  8 16:08 Tx0
+-rw-r--r--  1 root root    61 Dec  8 16:10 Tx0.log
+-rw-r--r--  1 root root 16951 Dec  8 16:10 Tx0_Bt1.smi
+drwxr-xr-x  3 root root  4096 Dec  8 16:06 Tx1
+-rw-r--r--  1 root root    61 Dec  8 16:08 Tx1.log
+drwxr-xr-x  3 root root  4096 Dec  8 16:21 Uy0
+-rw-r--r--  1 root root    61 Dec  8 16:23 Uy0.log
+total 8
+drwxr-xr-x 2 root root 4096 Dec  8 15:40 .
+drwxr-xr-x 3 root root 4096 Dec  8 15:40 ..
+total 181560
+drwxr-xr-x 2 root root      4096 Dec  8 15:47 .
+drwxr-xr-x 3 root root      4096 Dec  8 15:43 ..
+-rw-r--r-- 1 root root 185901497 Dec  8 15:47 sr.mov
+-rw-r--r-- 1 root root       119 Dec  8 15:47 win.json
+total 181612
+drwxr-xr-x 2 root root      4096 Dec  8 15:43 .
+drwxr-xr-x 3 root root      4096 Dec  8 15:40 ..
+-rw-r--r-- 1 root root 185955140 Dec  8 15:43 sr.mov
+-rw-r--r-- 1 root root       119 Dec  8 15:43 win.json
+total 181580
+drwxr-xr-x 2 root root      4096 Dec  8 16:10 .
+drwxr-xr-x 3 root root      4096 Dec  8 16:08 ..
+-rw-r--r-- 1 root root 185922232 Dec  8 16:10 sr.mov
+-rw-r--r-- 1 root root       119 Dec  8 16:10 win.json
+total 181588
+drwxr-xr-x 2 root root      4096 Dec  8 15:45 .
+drwxr-xr-x 3 root root      4096 Dec  8 15:43 ..
+-rw-r--r-- 1 root root 185933686 Dec  8 15:45 sr.mov
+-rw-r--r-- 1 root root       119 Dec  8 15:45 win.json
+total 181588
+drwxr-xr-x 2 root root      4096 Dec  8 16:08 .
+drwxr-xr-x 3 root root      4096 Dec  8 16:06 ..
+-rw-r--r-- 1 root root 185933686 Dec  8 16:08 sr.mov
+-rw-r--r-- 1 root root       119 Dec  8 16:08 win.json
+total 181588
+drwxr-xr-x 2 root root      4096 Dec  8 16:21 .
+drwxr-xr-x 3 root root      4096 Dec  8 16:19 ..
+-rw-r--r-- 1 root root 185933686 Dec  8 16:21 sr.mov
+-rw-r--r-- 1 root root       119 Dec  8 16:21 win.json
+total 181588
+drwxr-xr-x 2 root root      4096 Dec  8 16:23 .
+drwxr-xr-x 3 root root      4096 Dec  8 16:21 ..
+-rw-r--r-- 1 root root 185933686 Dec  8 16:23 sr.mov
+-rw-r--r-- 1 root root       119 Dec  8 16:23 win.json
+total 181580
+drwxr-xr-x 2 root root      4096 Dec  8 16:10 .
+drwxr-xr-x 3 root root      4096 Dec  8 16:08 ..
+-rw-r--r-- 1 root root 185924664 Dec  8 16:10 sr.mov
+-rw-r--r-- 1 root root       119 Dec  8 16:10 win.json
+total 181580
+drwxr-xr-x 2 root root      4096 Dec  8 16:08 .
+drwxr-xr-x 3 root root      4096 Dec  8 16:06 ..
+-rw-r--r-- 1 root root 185924664 Dec  8 16:08 sr.mov
+-rw-r--r-- 1 root root       119 Dec  8 16:08 win.json
+total 181580
+drwxr-xr-x 2 root root      4096 Dec  8 16:23 .
+drwxr-xr-x 3 root root      4096 Dec  8 16:21 ..
+-rw-r--r-- 1 root root 185924664 Dec  8 16:23 sr.mov
+-rw-r--r-- 1 root root       119 Dec  8 16:23 win.json
+total 181580
+drwxr-xr-x 2 root root      4096 Dec  8 16:21 .
+drwxr-xr-x 3 root root      4096 Dec  8 16:19 ..
+-rw-r--r-- 1 root root 185924664 Dec  8 16:21 sr.mov
+-rw-r--r-- 1 root root       119 Dec  8 16:21 win.json
+total 8
+drwxr-xr-x 2 root root 4096 Dec  8 12:56 .
+drwxr-xr-x 9 root root 4096 Dec  8 17:37 ..
+total 59396
+drwxr-xr-x   2 root root     4096 Dec  8 02:41 .
+drwxr-xr-x 184 root root     4096 Dec  8 16:39 ..
+-rw-r--r--   1 root root  3405109 Dec  8 02:41 final.mp4
+-rw-r--r--   1 root root     1387 Dec  8 02:33 job.json
+-rw-rw-r--   1 root root  1432221 Dec  7 22:08 key.png
+-rw-r--r--   1 root root 55963714 Dec  8 02:41 master.mov
+total 1084680
+drwxr-xr-x  2 root root      4096 Dec  8 00:08 .
+drwxr-xr-x 15 root root      4096 Dec  8 17:37 ..
+-rw-r--r--  1 root root  55886442 Dec  8 00:08 001.mov
+-rw-r--r--  1 root root  55758651 Dec  8 00:08 002.mov
+-rw-r--r--  1 root root  44883498 Dec  8 00:08 003.mov
+-rw-r--r--  1 root root  45225419 Dec  8 00:08 004.mov
+-rw-r--r--  1 root root  43294338 Dec  8 00:08 005.mov
+-rw-r--r--  1 root root  55097332 Dec  8 00:08 006.mov
+-rw-r--r--  1 root root  56123588 Dec  8 00:08 007.mov
+-rw-r--r--  1 root root  43773244 Dec  8 00:08 008.mov
+-rw-r--r--  1 root root  45004155 Dec  8 00:08 009.mov
+total 40
+drwxr-xr-x  9 root root 4096 Dec  8 17:37 .
+drwxr-xr-x 15 root root 4096 Dec  8 17:37 ..
+drwxr-xr-x  2 root root 4096 Dec  8 17:33 001
+drwxr-xr-x  2 root root 4096 Dec  8 17:33 002
+drwxr-xr-x  2 root root 4096 Dec  8 17:37 003
+drwxr-xr-x  2 root root 4096 Dec  8 17:37 004
+drwxr-xr-x  2 root root 4096 Dec  8 17:37 005
+drwxr-xr-x  2 root root 4096 Dec  8 17:37 007
+drwxr-xr-x  2 root root 4096 Dec  8 12:56 040
+-rw-r--r--  1 root root  499 Dec  8 13:02 test_040.log
+== sr4k.py input handling
+5:Skips a shot when sr.mov exists and win.json matches the current plan window (re-plan -> redo).
+6:Does not unload models on the worker (Wan may still run on the same ComfyUI).
+18:spec.loader.exec_module(cv)
+20:    cv.free_worker = lambda srv: None  # keep Wan loaded unless asked
+25:PLAN = json.load(open("/data/ep01/edit_plan.json", encoding="utf-8"))
+29:def node_chunks(tl, c, ov):
+41:def even_chunks(n_frames, f0, ov):
+67:    m = "/data/ep01/wan/%s/master.mov" % key
+75:    if os.environ.get("SR4K_SHIFT"):  # bench: shift the window so ComfyUI cannot reuse cached node outputs
+76:        s0 += int(os.environ["SR4K_SHIFT"])
+77:    if os.environ.get("SR4K_LEN"):  # bench: first LEN frames of the window only
+78:        s1 = min(s1, s0 + int(os.environ["SR4K_LEN"]))
+79:    win = {"plan": [a, b], "src": [s0, s1], "model": model, "tile": tile, "master_mtime": os.path.getmtime(m),
+83:    if os.path.exists(d + "/sr.mov") and os.path.exists(wj):
+84:        old = json.load(open(wj))
+85:        if old.get("src") == [s0, s1] and old.get("master_mtime") == win["master_mtime"] and old.get("model") == model \
+91:    name = "cmp50v/ep01s_%s_g%d.mov" % (key, gpu)
+113:    src = [f for f in files if "_sr" in os.path.basename(f) and f.lower().endswith(".mov")]
+114:    if not src:
+116:    shutil.move(src[0], d + "/sr.mov")
+118:        os.remove(os.path.join(cv.COMFY_IN, name))
+123:    print("SR4K %s %s tile=%s src[%d,%d) %d frames in %.0fs" % (key, model, tile, s0, s1, s1 - s0, win["seconds"]),
+PROBE2_DONE
+
+[lm.py] RC=0

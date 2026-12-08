@@ -1,0 +1,21 @@
+{"plan": [13, 73], "src": [14, 39], "model": "7b", "tile": "1024", "master_mtime": 1796697694.228545, "seconds": 125.5}
+ffmpeg rc=0
+size OK 276480000
+d1cea688e4484a1ae63c8e69bf4e3e201c988babc410c26475c526147cedab98  /data/ep01/ops4k/V1/data/shot040_src14_25f_2560x1440.rgb24
+distinct frames: 25
+frame 12 mean 117.3 of 255
+total 1064
+drwxrwxr-x 2 lmserver lmserver   4096 Dec  8 17:50 .
+drwxr-xr-x 4 lmserver lmserver   4096 Dec  8 17:53 ..
+-rw-r--r-- 1 lmserver lmserver 668704 Dec  8 16:19 tve_conv.cubin
+-rw-r--r-- 1 lmserver lmserver   6893 Dec  8 16:19 tve_rt.py
+-rw-r--r-- 1 lmserver lmserver  77325 Dec  8 16:06 vae_a.py
+-rw-r--r-- 1 lmserver lmserver  77325 Dec  8 17:50 vae_base_check.py
+-rw-r--r-- 1 lmserver lmserver  78142 Dec  8 17:50 vae_v1.py
+-rw-r--r-- 1 lmserver lmserver  78241 Dec  8 17:50 vae_v1_neg_alias.py
+-rw-r--r-- 1 lmserver lmserver  78196 Dec  8 17:50 vae_v1_neg_expand.py
+358f20e543bd9461ac1ec6ee1cc8b95419c69d450aef488415343cbf28cdc298  /data/ep01/ops4k/V1/stage/vae_v1_neg_alias.py
+1
+PREP_DONE
+
+[lm.py] RC=0

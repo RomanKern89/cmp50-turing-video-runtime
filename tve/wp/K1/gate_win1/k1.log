@@ -1,0 +1,40 @@
+torch 2.11.0+cu130 NVIDIA CMP 50HX | v4 /home/lmserver/tve4/tve.py | v5 /home/lmserver/tve5/tve.py | v5 K2 budget 0
+GPU used at start 0.38 GiB of 19.47
+128->128 kt1 256x384 +res      D0 E1 E2 E3 P1 N1-4 ok
+GATE R1 512->512 kt3 96x160 fp32 ref rms v4 = v5, < 1e-3        PASS  rms 2.089e-04 / 2.089e-04
+512->512 kt3 96x160            D0 E1 E2 E3 P1 N1-4 ok
+256->256 kt1 720x1280 +res     D0 E1 E2 E3 P1 N1-4 ok
+128->128 kt1 1440x2560         D0 E1 E2 E3 P1 N1-4 ok
+128->128 kt1 1440x2560 +res    D0 E1 E2 E3 P1 N1-4 ok
+512->512 kt3 360x640 +res      D0 E1 E2 E3 P1 N1-4 ok
+512->512 kt1 360x640           D0 E1 E2 E3 P1 N1-4 ok
+256->128 kt1 1440x2560         D0 E1 E2 E3 P1 N1-4 ok
+GATE R1 128->128 kt1 37x101 +res fp32 ref rms v4 = v5, < 1e-3   PASS  rms 2.079e-04 / 2.079e-04
+128->128 kt1 37x101 +res       D0 E1 E2 E3 P1 N1-4 ok
+GATE R1 256->256 kt3 45x77 +res fp32 ref rms v4 = v5, < 1e-3    PASS  rms 2.082e-04 / 2.082e-04
+256->256 kt3 45x77 +res        D0 E1 E2 E3 P1 N1-4 ok
+GATE D0 v4 twice equal (determinism)                            PASS  80/80
+GATE E1 v5 tve5c == v4 (all variants, rasters)                  PASS  80/80
+GATE E2 v5 tve5 K-2 table == v4 (all variants, rasters)         PASS  80/80
+GATE E3 v5 auto path, cache on, cached table == v4              PASS  10/10
+GATE P1 order-0 cubin (v4 order) == v4, both families           PASS  80/80
+GATE N1 NEG kswap cubin != v4 (both families)                   PASS  10/10
+GATE N2 NEG swapped table slices != v4                          PASS  10/10
+GATE N3 NEG dropped tap != v4                                   PASS  10/10
+GATE N4 NEG one-pixel shift != v4                               PASS  10/10
+GATE N5 NEG 2-byte-offset frame/out/table -> ValueError, process alive PASS  frame: ValueError; out: ValueError; table: ValueError; next call == v4: True
+GATE N6 NEG v4 cubin in the v5 runtime -> RuntimeError          PASS  TVE cuModuleGetFunction tve5c_conv3x3_e failed: 500 b'CUDA_ERROR_NOT_FOUND'
+SPEED per shape (TF, default raster, variant e): median of 3 interleaved repeats, spread=(max-min)/med
+GATE S 128->128 kt1 256x384 +res                                PASS  x50 | v4 55.1 (19.1%) | v5c 54.7 (3.8%) | k2 53.4 (6.0%) x0.970 | k2+perm 53.2 (3.5%) x0.966
+GATE S 512->512 kt3 96x160                                      PASS  x37 | v4 58.1 (1.7%) | v5c 58.3 (0.4%) | k2 60.3 (0.5%) x1.037 | k2+perm 58.5 (0.4%) x1.007
+GATE S 256->256 kt1 720x1280 +res                               PASS  x7 | v4 60.8 (0.8%) | v5c 60.8 (0.2%) | k2 59.1 (0.5%) x0.972 | k2+perm 58.9 (0.5%) x0.970
+GATE S 128->128 kt1 1440x2560                                   PASS  x7 | v4 60.3 (2.5%) | v5c 59.7 (0.4%) | k2 58.6 (0.9%) x0.971 | k2+perm 59.2 (0.4%) x0.981
+GATE S 128->128 kt1 1440x2560 +res                              PASS  x7 | v4 56.0 (0.8%) | v5c 55.8 (0.7%) | k2 55.2 (0.1%) x0.987 | k2+perm 55.0 (0.5%) x0.983
+GATE S 512->512 kt3 360x640 +res                                PASS  x3 | v4 59.9 (4.0%) | v5c 60.3 (1.0%) | k2 61.1 (0.6%) x1.021 | k2+perm 60.9 (0.8%) x1.017
+GATE S 512->512 kt1 360x640                                     PASS  x7 | v4 62.5 (1.6%) | v5c 62.3 (0.7%) | k2 60.9 (0.4%) x0.974 | k2+perm 61.0 (0.4%) x0.975
+GATE S 256->128 kt1 1440x2560                                   PASS  x3 | v4 61.6 (6.6%) | v5c 61.5 (1.0%) | k2 60.0 (1.0%) x0.973 | k2+perm 60.4 (0.8%) x0.980
+GATE S 128->128 kt1 37x101 +res                                 FAIL  x50 | v4 16.9 (3.3%) | v5c 15.0 (0.7%) | k2 15.1 (0.9%) x0.893 | k2+perm 8.4 (1.1%) x0.498
+GATE S 256->256 kt3 45x77 +res                                  PASS  x50 | v4 49.7 (15.6%) | v5c 49.7 (14.8%) | k2 46.8 (2.0%) x0.942 | k2+perm 43.4 (4.0%) x0.873
+SPEED v5c/v4 ratios: 0.993 1.004 1.001 0.990 0.997 1.007 0.996 0.998 0.887 1.001
+peak alloc 10.40 GB, 28.0 s
+K1_GATE SOME_FAIL (24 checks, 1 failed)

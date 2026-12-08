@@ -1,0 +1,26 @@
+torch 2.15.0+cpu | python 3.13.12 | cpu threads 1 | calls 50 x 7 rounds | K2 budget 0 B
+v4 v4_frozen/tve.py
+v5 ../../tve.py
+HOST 128->128 kt1 37x101 +res   v4 22.24 us (3%) | v5c 29.27 us (7%) | v5auto 29.65 us (3%) | v5f 22.01 us (3%) | v5c-v4 +7.03, v5auto-v4 +7.41, v5f-v4 -0.23 us
+HOST 512->512 kt3 68x96         v4 28.19 us (3%) | v5c 35.54 us (176%) | v5auto 36.17 us (7%) | v5f 27.78 us (2%) | v5c-v4 +7.35, v5auto-v4 +7.98, v5f-v4 -0.41 us
+PART os.path.abspath(cubin)           0.667 us
+PART alignment list build             0.641 us
+PART _check_aligned(4 tensors)+bias   1.809 us
+PART OR of 7 ints                     0.035 us
+PART k2_score+_k2_lookup (off)        0.223 us
+PART bias.to(fp16).contiguous()       0.925 us
+PART tensor.data_ptr()                0.117 us
+NOT MEASURED (needs CUDA): torch.cuda.device guard enter/exit, current_stream(dev), the ctypes driver call
+HOSTCOST DONE launches 2808
+PASS E v5f launch == v5 launch (name, grid, block, stream, parameter bytes) 216 cases
+PASS E self-control: v5f with out_zstride+8 -> record differs 
+PASS N frame0   misaligned -> v5 and v5f raise the same ValueError, no launch ValueError: TVE: frame0 pointer not 16-byte aligned (data_ptr % 16 = 2)
+PASS N frame1   misaligned -> v5 and v5f raise the same ValueError, no launch ValueError: TVE: frame1 pointer not 16-byte aligned (data_ptr % 16 = 2)
+PASS N frame2   misaligned -> v5 and v5f raise the same ValueError, no launch ValueError: TVE: frame2 pointer not 16-byte aligned (data_ptr % 16 = 2)
+PASS N filter   misaligned -> v5 and v5f raise the same ValueError, no launch ValueError: TVE: filter pointer not 16-byte aligned (data_ptr % 16 = 2)
+PASS N out      misaligned -> v5 and v5f raise the same ValueError, no launch ValueError: TVE: out pointer not 16-byte aligned (data_ptr % 16 = 2)
+PASS N residual misaligned -> v5 and v5f raise the same ValueError, no launch ValueError: TVE: residual pointer not 16-byte aligned (data_ptr % 16 = 2)
+PASS N bias     misaligned -> v5 and v5f raise the same ValueError, no launch ValueError: TVE: bias pointer not 4-byte aligned (data_ptr % 4 = 2)
+PASS N control: aligned call after them launches once 
+PASS N self-control: v5f without the OR test does NOT raise (so N above can fail) 
+HOSTCOST_NEG ALL_PASS (0 failed)

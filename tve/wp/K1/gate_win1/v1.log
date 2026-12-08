@@ -1,0 +1,31 @@
+torch 2.11.0+cu130 NVIDIA CMP 50HX used at start 0.38 GiB
+v5 runtime /home/lmserver/tve5/tve.py sha256 a5fe0c65d0756e45, cubin sha256 1fb3054ead39f03e, K2 budget 0
+input (1, 25, 1440, 2560, 3) 0.000..1.000  setup 6.6 s
+G0 setup: sha256, prod env, free GPU, 4 modules + VAEs, input PASS  runtime /data/ep01/ops4k/V1/stage/tve_rt.py, comfy /opt/ai
+WARNING:root:CMP50 TVE calls {'taps': 1, 'buf': 0, 'shape': 0, 'err': 0}
+RUN A enc      20.66 s  peak alloc 7.220 GB  tve {'taps': 840, 'buf': 336, 'shape': 0, 'err': 0}  push {'copy': 1248}
+WARNING:root:CMP50 TVE calls {'taps': 1, 'buf': 0, 'shape': 0, 'err': 0}
+RUN B enc      20.38 s  peak alloc 7.220 GB  tve {'taps': 840, 'buf': 336, 'shape': 0, 'err': 0}  push {'own': 840, 'copy': 408}
+G1 encode 25 frames: B latent == A latent                PASS  
+RUN A dec      51.08 s  peak alloc 11.835 GB  tve {'taps': 2400, 'buf': 312, 'shape': 150, 'err': 0}  push {'copy': 4110}
+RUN B dec      50.14 s  peak alloc 11.296 GB  tve {'taps': 2400, 'buf': 312, 'shape': 150, 'err': 0}  push {'own': 3390, 'copy': 720}
+G2 decode 25 frames: B image == A image                  PASS  image (25, 1440, 2560, 3)
+G3 peak alloc B <= A                                     PASS  enc 7.220 vs 7.220 GB, dec 11.296 vs 11.835 GB
+G4 TVE counters B == A per pass, err 0, staged runtime   PASS  enc {'taps': 840, 'buf': 336, 'shape': 0, 'err': 0} dec {'taps': 2400, 'buf': 312, 'shape': 150, 'err': 0} | B enc {'taps': 840, 'buf': 336, 'shape': 0, 'err': 0} dec {'taps': 2400, 'buf': 312, 'shape': 150, 'err': 0}
+INFO counters A enc+dec {'taps': 3240, 'buf': 648, 'shape': 150, 'err': 0}; p_ab1024.log 2026-12-08 (2 enc + 2 dec, 25 f, tile 1024) / 2 = {'taps': 3240, 'buf': 648, 'shape': 150, 'err': 0} -> same
+G5 B ran the V1 path (own pushes), A has none            PASS  A {'copy': 4110} B {'own': 3390, 'copy': 720}
+TIME encode A 20.66 s B 20.38 s (B/A 0.9864) | decode A 51.08 s B 50.14 s (B/A 0.9817)
+RUN A dec2     10.04 s  peak alloc 10.454 GB  tve {'taps': 420, 'buf': 102, 'shape': 30, 'err': 0}  push {'copy': 4560}
+WARNING:root:CMP50 TVE calls {'taps': 3965, 'buf': 835, 'shape': 201, 'err': 0}
+RUN A dec2'    10.04 s  peak alloc 10.454 GB  tve {'taps': 420, 'buf': 102, 'shape': 30, 'err': 0}  push {'copy': 5010}
+WARNING:root:CMP50 TVE calls {'taps': 0, 'buf': 1, 'shape': 0, 'err': 0}
+RUN X dec2      9.78 s  peak alloc 9.915 GB  tve {'taps': 420, 'buf': 102, 'shape': 30, 'err': 0}  push {'own': 450}
+C1 A decode twice (2 latent frames) -> equal, both computed PASS  counters {'taps': 420, 'buf': 102, 'shape': 30, 'err': 0} / {'taps': 420, 'buf': 102, 'shape': 30, 'err': 0}
+N1 NEG kept buffer written after the push -> differs     PASS  max abs 0.238, 19528968 of 55296000 elements differ
+V1_AB_CORE ALL_PASS (G0-G5, C1, N1: 8 checks, 0 failed, 180.5 s)
+WARNING:root:CMP50 TVE calls {'taps': 1, 'buf': 0, 'shape': 0, 'err': 0}
+RUN C enc      20.42 s  peak alloc 7.220 GB  tve {'taps': 840, 'buf': 336, 'shape': 0, 'err': 0}  push {'own': 840, 'copy': 408}
+RUN C dec      50.06 s  peak alloc 11.296 GB  tve {'taps': 2400, 'buf': 312, 'shape': 150, 'err': 0}  push {'own': 3390, 'copy': 720}
+G6 D1 pre-check: V1 + v5 runtime == A (enc, dec), counters, v5 kernels PASS  enc True dec True | counters enc {'taps': 840, 'buf': 336, 'shape': 0, 'err': 0} dec {'taps': 2400, 'buf': 312, 'shape': 150, 'err': 0} | kernels {'tve5c_conv3x3_e': 3888} | time enc 20.42 dec 50.06 s (vs A 20.66 / 51.08) | peak enc 7.220 dec 11.296 GB
+total 251.6 s, peak alloc overall 11.30 GB
+V1_AB ALL_PASS (9 checks, 0 failed)

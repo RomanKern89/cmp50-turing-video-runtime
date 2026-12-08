@@ -1,0 +1,179 @@
+== live seedvr dir
+total 1192
+drwxr-xr-x  3 root root   4096 Dec  8 16:19 .
+drwxr-xr-x 55 root root   4096 Nov  2 10:37 ..
+drwxr-xr-x  2 root root   4096 Dec  8 16:19 __pycache__
+-rw-r--r--  1 root root   2885 Nov  2 10:32 attention.py
+-rw-r--r--  1 root root   9044 Nov  2 10:32 color_fix.py
+-rw-r--r--  1 root root   4115 Dec  8 15:40 constants.py
+-rw-r--r--  1 root root   4051 Nov  2 10:32 constants.py.bak-20261208
+-rw-r--r--  1 root root  49263 Nov  2 10:32 model.py
+-rw-r--r--  1 root root 668704 Dec  8 16:19 tve_conv.cubin
+-rw-r--r--  1 root root 211872 Dec  8 15:50 tve_conv.cubin.bak-v3-20261208-161906
+-rw-r--r--  1 root root   6893 Dec  8 16:19 tve_rt.py
+-rw-rw-r--  1 root root   6180 Dec  8 15:57 tve_rt.py.bak-v3-20261208-161906
+-rw-r--r--  1 root root  77325 Dec  8 16:06 vae.py
+-rw-r--r--  1 root root  73024 Nov  2 10:32 vae.py.bak-20261208
+-rw-r--r--  1 root root  73153 Dec  8 15:40 vae.py.bak-tve-20261208-160602
+== sha256 live vae.py / tve_rt.py / cubin
+ca1f7fdb1c843b33877977b11dc33f8af0b2f6268f07e2e7d88803a5d5949ae8  /opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py
+a4eaafb1aeca4fae2ce69fbdd247d9e36b1ebd9e423f582c0b3eab4c5db212bf  /opt/ai/ComfyUI/comfy/ldm/seedvr/tve_rt.py
+8df0d9b1e9ffe434dff8ba23874c613c49be0925c07a88cc6eef5e5b3d2f5c37  /opt/ai/ComfyUI/comfy/ldm/seedvr/tve_conv.cubin
+== backups of vae.py
+-rw-r--r-- 1 root root 73024 Nov  2 10:32 /opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py.bak-20261208
+-rw-r--r-- 1 root root 73153 Dec  8 15:40 /opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py.bak-tve-20261208-160602
+e01dd80282d357e183e1c3b732f26747e5caf8f5778cf9eca1f26ab015132532  /opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py.bak-20261208
+0
+c1233aef0a86c96f8ee7961aaeb15ca5f9e143ce129847d4a6c9651b720d7a39  /opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py.bak-tve-20261208-160602
+0
+== TVE markers in live vae.py
+289:    def push_frames(self, key, frames, keep):
+298:                frame = frame.clone(memory_format=_CL)   # held or sent to the host: not as a view of the caller's buffer
+529:# ---- CMP50 TVE (Turing VAE Engine) - env-gated: CMP50_TVE=1 -------------------------------------------------------
+538:        __import__("logging").warning("CMP50 TVE fallback: %s", msg)
+540:        __import__("logging").warning("CMP50 TVE calls %s", _tve_n)
+556:def _tve_buffered(buf, weight_cl, bias, stride, residual):
+616:# ---- end CMP50 TVE --------------------------------------------------------------------------------------------------
+762:            tve_out, tve_fused = _tve_buffered(buf, weight_cl, bias, stride, residual)
+807:            tve_out = _tve_taps(self, buf, weight, bias, residual, memory_state, memory_cache, has_memory)
+== server copies of tve_patch.py / tve.py
+-- /home/lmserver/tve
+total 412
+drwxrwxr-x  3 lmserver lmserver   4096 Dec  8 16:18 .
+drwxr-x--- 42 lmserver lmserver  36864 Dec  8 16:01 ..
+drwxr-xr-x  2 lmserver root       4096 Dec  8 16:05 __pycache__
+-rw-rw-r--  1 lmserver lmserver     14 Dec  8 15:49 args.txt
+-rw-rw-r--  1 lmserver lmserver   2144 Dec  8 15:23 cudnn_base.py
+-rw-rw-r--  1 lmserver lmserver    884 Dec  8 15:30 diag0.py
+-rw-r--r--  1 lmserver root       1830 Dec  8 16:06 gate_graph.log
+-rw-r--r--  1 lmserver root       1835 Dec  8 15:51 out.log
+-rw-r--r--  1 lmserver root        899 Dec  8 16:17 p_ab1024.log
+-rw-r--r--  1 lmserver root       6818 Dec  8 16:13 p_base1536.log
+-rw-r--r--  1 lmserver root       7116 Dec  8 16:17 p_tve1536.log
+-rw-r--r--  1 lmserver root       5636 Dec  8 16:18 p_tve2048.log
+-rw-r--r--  1 lmserver root       6044 Dec  8 16:18 p_tvefull.log
+-rw-rw-r--  1 lmserver lmserver   7793 Dec  8 16:12 prof0.py
+-rw-r--r--  1 lmserver root        266 Dec  8 15:51 prof81.log
+-rw-r--r--  1 lmserver root        758 Dec  8 15:52 session.log
+-rw-r--r--  1 lmserver root       3288 Dec  8 16:18 session2.log
+-rw-r--r--  1 lmserver root       1501 Dec  8 15:47 test.log
+-rw-rw-r--  1 lmserver lmserver   6180 Dec  8 15:57 tve.py
+-rw-rw-r--  1 lmserver lmserver   8227 Dec  8 15:50 tve_conv.cu
+-rw-r--r--  1 lmserver root     211872 Dec  8 15:50 tve_conv.cubin
+-rwxrwxr-x  1 lmserver lmserver   7631 Dec  8 15:57 tve_graph.sh
+-rwxrwxr-x  1 lmserver lmserver   4675 Dec  8 16:18 tve_graph3.sh
+-rw-rw-r--  1 lmserver lmserver    334 Dec  8 16:18 tve_graph3_start.sh
+-rw-rw-r--  1 lmserver lmserver    744 Dec  8 15:57 tve_graph_check.sh
+-rw-rw-r--  1 lmserver lmserver    250 Dec  8 15:57 tve_graph_start.sh
+-rwxrwxr-x  1 lmserver lmserver   1396 Dec  8 16:18 tve_install4.sh
+-rw-rw-r--  1 lmserver lmserver   6673 Dec  8 15:57 tve_patch.py
+-rwxrwxr-x  1 lmserver lmserver   2607 Dec  8 15:45 tve_session.sh
+-rwxrwxr-x  1 lmserver lmserver   3084 Dec  8 16:03 tve_session2.sh
+-rw-rw-r--  1 lmserver lmserver    308 Dec  8 16:03 tve_session2_start.sh
+-rw-rw-r--  1 lmserver lmserver   4957 Dec  8 15:49 tve_test.py
+96041e7691a2234dce673ca4ac8299a89f8c9e928b7c42a58ecf527f586c4893  /home/lmserver/tve/tve_patch.py
+c61116cf799134eb47a195e378ca9d8ccbf03784a6ba9ecab560c969f748dc29  /home/lmserver/tve/tve.py
+-- /home/lmserver/tve4
+total 740
+drwxrwxr-x  3 lmserver lmserver   4096 Dec  8 16:12 .
+drwxr-x--- 42 lmserver lmserver  36864 Dec  8 16:01 ..
+drwxr-xr-x  2 lmserver root       4096 Dec  8 16:12 __pycache__
+-rw-r--r--  1 lmserver root       1805 Dec  8 16:12 bench4.log
+-rw-rw-r--  1 lmserver lmserver    642 Dec  8 16:01 build4.sh
+-rw-rw-r--  1 lmserver lmserver   6893 Dec  8 16:13 tve.py
+-rw-rw-r--  1 lmserver lmserver   4716 Dec  8 16:01 tve_bench4.py
+-rw-rw-r--  1 lmserver lmserver  12841 Dec  8 16:01 tve_conv.cu
+-rw-r--r--  1 lmserver root     668704 Dec  8 16:01 tve_conv.cubin
+a4eaafb1aeca4fae2ce69fbdd247d9e36b1ebd9e423f582c0b3eab4c5db212bf  /home/lmserver/tve4/tve.py
+== CMP50_TVE users in ComfyUI tree (custom_nodes + comfy), env of workers
+/opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py
+/opt/ai/ComfyUI/comfy/ldm/seedvr/__pycache__/vae.cpython-312.pyc
+/etc/systemd/system/comfyui@1.service.d/40-vaetest.conf
+/etc/systemd/system/comfyui@0.service.d/40-vaetest.conf
+10:Environment=CUDA_VISIBLE_DEVICES=%i
+11:Environment=PYTHONUNBUFFERED=1
+12:Environment=PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+13:ExecStart=/bin/bash -c 'mkdir -p /data/comfy-out/%i && exec /data/ai-venv-cu130/bin/python main.py --listen 127.0.0.1 --port $((8188+%i)) --preview-method none --output-directory /data/comfy-out/%i'
+26:Environment=LD_LIBRARY_PATH=/data/ai-venv-cu130/lib/python3.12/site-packages/nvidia/cu13/lib
+30:Environment=SEEDVR2_RESIDENT=1
+31:Environment=SEEDVR2_CACHE_QUANT_BYTES=4611686018427387904
+32:Environment=CMP50_TVE=1
+== dev tree
+ls: cannot access '/opt/ai/ComfyUI-dev': No such file or directory
+ls: cannot access '/opt/ai/ComfyUI-dev/comfy/ldm/seedvr': No such file or directory
+== gpuwin and ops4k
+ls: cannot access '/data/ep01/gpuwin': No such file or directory
+/data/ep01/ops4k:
+total 12
+drwxr-xr-x  3 root     root     4096 Dec  8 17:37 .
+drwxr-xr-x 15 root     root     4096 Dec  8 17:37 ..
+drwxr-xr-x  2 lmserver lmserver 4096 Dec  8 17:37 S2
+ls: cannot access '/home/lmserver/mf1207/gpuwin.sh': No such file or directory
+ls: cannot access '/data/ep01/ops4k/W0': No such file or directory
+== prod4k state
+17:28:08 pass C start: g0 91 shots, g1 91 shots
+17:33:03 g1 002 ok SR4K 002 7b tile=1024 src[18,81) 63 frames in 295s
+17:33:27 g0 001 ok SR4K 001 7b tile=1024 src[11,77) 66 frames in 319s
+17:37:19 g1 004 ok SR4K 004 7b tile=1024 src[9,63) 54 frames in 256s
+17:37:31 g0 003 ok SR4K 003 7b tile=1024 src[13,65) 52 frames in 244s
+ls: cannot access '/data/ep01/prod4k.pause.g*': No such file or directory
+ls: cannot access '/data/ep01/prod4k.idle.g*': No such file or directory
+ls: cannot access '/data/ep01/gpuwin.lock.g*': No such file or directory
+== venv
+lrwxrwxrwx 1 root root 73 Nov  2 10:30 /data/ai-venv-cu130/bin/python -> /root/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12
+== latents/frames of shot 040 candidates
+total 584
+drwxr-xr-x  15 root root   4096 Dec  8 17:37 .
+drwxr-xr-x  25 root root   4096 Dec  7 21:34 ..
+drwxr-xr-x   2 root root   4096 Dec  7 23:56 __pycache__
+-rw-r--r--   1 root root   2265 Dec  8 14:50 after_p3.log
+drwxr-xr-x  46 root root   4096 Dec  8 16:39 bad
+-rw-r--r--   1 root root   2120 Dec  8 17:22 chunktest.log
+-rw-r--r--   1 root root   1149 Dec  8 17:09 chunktest.log.1
+-rw-r--r--   1 root root    871 Dec  8 17:22 chunktest_g0.log
+-rw-r--r--   1 root root    871 Dec  8 17:22 chunktest_g1.log
+drwxr-xr-x   2 root root   4096 Dec  8 00:08 cut
+-rw-r--r--   1 root root   4163 Dec  8 16:59 edit_plan.json
+-rw-r--r--   1 root root   4100 Dec  8 13:14 edit_plan.json.bak-1700
+-rwxr-xr-x   1 root root   1242 Dec  7 22:45 ep01_sup.sh
+-rwxr-xr-x   1 root root   9867 Dec  7 23:56 ep01_wan.py
+-rw-r--r--   1 root root   1438 Dec  7 23:32 latfix.py
+drwxr-xr-x   2 root root  12288 Dec  8 16:50 locks
+-rw-r--r--   1 root root   1133 Dec  7 23:56 nancheck.py
+drwxr-xr-x   3 root root   4096 Dec  8 17:37 ops4k
+-rw-r--r--   1 root root   1131 Dec  8 16:58 pan182.log
+-rw-r--r--   1 root root    258 Dec  8 16:57 pan182.log.py
+-rw-r--r--   1 root root    824 Dec  8 17:37 prod4k.log
+-rw-r--r--   1 root root    653 Dec  8 17:05 prod4k.log.run1
+-rw-r--r--   1 root root    350 Dec  8 17:37 prod4k_g0.log
+-rw-r--r--   1 root root     61 Dec  8 17:05 prod4k_g0.log.run1
+-rw-r--r--   1 root root    358 Dec  8 17:37 prod4k_g1.log
+-rw-r--r--   1 root root     61 Dec  8 17:05 prod4k_g1.log.run1
+-rw-r--r--   1 root root      0 Dec  7 23:57 queue.final
+-rw-r--r--   1 root root 221023 Dec  8 16:39 queue.json
+drwxr-xr-x   6 root root   4096 Dec  8 09:19 rife
+-rw-r--r--   1 root root   1424 Dec  8 17:26 seam.log
+-rw-r--r--   1 root root    712 Dec  8 17:26 seam_g0.log
+-rw-r--r--   1 root root    712 Dec  8 17:26 seam_g1.log
+-rw-r--r--   1 root root    435 Dec  8 17:23 sharp.log
+-rw-r--r--   1 root root    219 Dec  8 17:23 sharp_g0.log
+-rw-r--r--   1 root root    216 Dec  8 17:23 sharp_g1.log
+drwxr-xr-x   9 root root   4096 Dec  8 17:37 sr4k
+-rw-r--r--   1 root root  77411 Dec  8 14:26 sr4k_ab.smi
+-rw-r--r--   1 root root   2710 Dec  8 14:49 sr4k_phase.log
+drwxr-xr-x   3 root root   4096 Dec  8 14:16 sr4k_t3b
+drwxr-xr-x   3 root root   4096 Dec  8 14:16 sr4k_t7b
+-rw-r--r--   1 root root   4490 Dec  8 16:51 sup.log
+drwxr-xr-x   3 root root   4096 Dec  7 23:32 test
+-rw-r--r--   1 root root   3386 Dec  8 16:12 tve_graph.log
+-rw-r--r--   1 root root   2147 Dec  8 16:24 tve_graph3.log
+-rw-r--r--   1 root root   1419 Dec  8 15:47 vae_rt.log
+drwxr-xr-x  10 root root   4096 Dec  8 14:47 vfb
+drwxr-xr-x  14 root root   4096 Dec  8 16:21 vrt
+drwxr-xr-x 184 root root   4096 Dec  8 16:39 wan
+-rw-r--r--   1 root root   2944 Dec  8 16:52 wan182.log
+-rw-r--r--   1 root root  32736 Dec  8 16:39 wan_g0.log
+-rw-r--r--   1 root root  34842 Dec  8 16:50 wan_g1.log
+PROBE_DONE
+
+[lm.py] RC=0

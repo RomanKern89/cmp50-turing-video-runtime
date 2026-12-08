@@ -1,0 +1,19 @@
+[lm.py] got /data/ep01/sr4k/001/sr.mov -> G:/Multfilm/_analysis/rife/sr4k/001.mov (500398451 bytes)
+GET sr 001 rc=0
+[lm.py] got /data/ep01/sr4k/002/sr.mov -> G:/Multfilm/_analysis/rife/sr4k/002.mov (478179531 bytes)
+GET sr 002 rc=0
+[lm.py] got /data/ep01/sr4k/003/sr.mov -> G:/Multfilm/_analysis/rife/sr4k/003.mov (393161782 bytes)
+GET sr 003 rc=0
+[lm.py] got /data/ep01/sr4k/004/sr.mov -> G:/Multfilm/_analysis/rife/sr4k/004.mov (409442231 bytes)
+GET sr 004 rc=0
+[lm.py] got /data/ep01/sr4k/005/sr.mov -> G:/Multfilm/_analysis/rife/sr4k/005.mov (384372765 bytes)
+GET sr 005 rc=0
+[lm.py] got /data/ep01/wan/029/master.mov -> G:/Multfilm/_analysis/rife/wan/029.mov (55488712 bytes)
+GET wan 029 rc=0
+[lm.py] got /data/ep01/wan/037/master.mov -> G:/Multfilm/_analysis/rife/wan/037.mov (45384345 bytes)
+GET wan 037 rc=0
+[lm.py] got /data/ep01/wan/040/master.mov -> G:/Multfilm/_analysis/rife/wan/040.mov (55963714 bytes)
+GET wan 040 rc=0
+[lm.py] got /data/ep01/wan/084/master.mov -> G:/Multfilm/_analysis/rife/wan/084.mov (57055781 bytes)
+GET wan 084 rc=0
+FETCH_DONE

@@ -1,0 +1,89 @@
+== ComfyUI git
+== quant files
+-rw-r--r-- 1 root root 91864 Nov  2 10:32 /opt/ai/ComfyUI/comfy/ops.py
+-rw-r--r-- 1 root root 10149 Nov  2 10:32 /opt/ai/ComfyUI/comfy/quant_ops.py
+== grep messages
+/opt/ai/ComfyUI/comfy/model_base.py:194:            logging.info("model weight dtype {}, manual cast: {}".format(self.get_dtype(), self.manual_cast_dtype))
+/opt/ai/ComfyUI/comfy/model_detection.py:1385:        logging.info("Detected mixed precision quantization")
+/opt/ai/ComfyUI/comfy/model_management.py:1188:# None means no manual cast
+/opt/ai/ComfyUI/comfy/ops.py:1907:        logging.info("Native ops: {} {}".format(", ".join(QUANT_ALGOS.keys() - disabled), ", emulated ops: {}".format(", ".join(disabled)) if len(disabled) > 0 else ""))
+/opt/ai/ComfyUI/comfy/utils.py:1470:            logging.info("Found quantization metadata version 1")
+== comfy_kitchen
+comfy_kitchen
+comfy_kitchen-0.2.40.dist-info
+
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/gated_delta.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/int8_decode.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/_rope_utils.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/exceptions.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/eager/na.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/eager/sol_attn.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/eager/quantization.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/eager/adaln.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/eager/convrot_w4a4.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/eager/svdquant.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/eager/__init__.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/eager/w4a8_int8.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/eager/rope.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/eager/residual.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/eager/conv3d.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/eager/awq.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/eager/group_norm_pad3d.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/hip/__init__.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/ascend/__init__.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/ascend/rope.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/_activations.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/_modulation.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/cuda/__init__.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/triton/na.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/triton/quantization.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/triton/adaln.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/triton/__init__.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/triton/w4a8_int8.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/triton/rope.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/triton/rms_rope.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/scaled_mm_v2.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/flash_attention.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/__init__.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/constraints.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/sage_attention.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/registry.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/allocation.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/tensor/mxfp8.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/tensor/awq_w4a16.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/tensor/fp8.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/tensor/convrot_w4a4.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/tensor/nvfp4.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/tensor/__init__.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/tensor/w4a8_int8.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/tensor/int8.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/tensor/svdquant_w4a4.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/tensor/w4a8_packed.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/tensor/int8_utils.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/tensor/base.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/float_utils.py
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/hip/_C.abi3.so
+/data/ai-venv-cu130/lib/python3.12/site-packages/comfy_kitchen/backends/cuda/_C.abi3.so
+== nvidia-smi query
+mkdir: Permission denied
+0, 1500 MHz, 2295 MHz, 216.93 W, 225.00 W, 100 %, 15665 MiB
+1, 1695 MHz, 2295 MHz, 214.82 W, 225.00 W, 100 %, 14479 MiB
+== nvcc
+/usr/local/cuda-12.8/bin/nvcc
+/usr/local/cuda/bin/nvcc
+== model
+total 11516776
+drwxr-xr-x 2 root root       4096 Dec  6 21:53 .
+drwxr-xr-x 4 root root       4096 Dec  6 21:54 ..
+-rw-r--r-- 1 root root 3458259704 Dec  6 21:47 seedvr2_3b_int8_convrot.safetensors
+-rw-r--r-- 1 root root 8334897976 Dec  6 21:53 seedvr2_7b_int8_convrot.safetensors
+== prior bench outputs
+-rw-rw-r--  1 lmserver lmserver    1046 Dec  6 21:22 bench_k.gpu0.log
+-rw-rw-r--  1 lmserver lmserver    4760 Dec  6 21:22 bench_k.py
+-rw-r--r--  1 root     root         576 Dec  6 21:23 bench_k2.gpu0.log
+-rw-rw-r--  1 lmserver lmserver    2606 Dec  6 21:23 bench_k2.py
+-rw-r--r--  1 root     root        6255 Dec  6 22:34 bench_vae.log
+-rw-rw-r--  1 lmserver lmserver    2443 Dec  6 22:33 bench_vae.py
+RECON1_DONE
+
+[lm.py] RC=0

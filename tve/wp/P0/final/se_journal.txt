@@ -1,0 +1,13 @@
+journal rows parsed: 27
+executed-in, no disk load: n=23 frames 51..91: a=3.18 s (SE 5.93), b=4.6271 s/frame (SE 0.0919), rms 4.60 s; 95% CI a [-9.1, 15.5]
+   at 51 frames: fit 239.2 s vs lead model 13 + 4.5 x f = 242.5 s
+   at 66 frames: fit 308.6 s vs lead model 13 + 4.5 x f = 310.0 s
+   at 91 frames: fit 424.2 s vs lead model 13 + 4.5 x f = 422.5 s
+executed-in, all: n=27 frames 51..91: a=2.63 s (SE 6.06), b=4.6336 s/frame (SE 0.0938), rms 4.71 s; 95% CI a [-9.9, 15.2]
+   at 51 frames: fit 238.9 s vs lead model 13 + 4.5 x f = 242.5 s
+   at 66 frames: fit 308.4 s vs lead model 13 + 4.5 x f = 310.0 s
+   at 91 frames: fit 424.3 s vs lead model 13 + 4.5 x f = 422.5 s
+prod4k.log win s, no disk load: n=23 frames 51..91: a=5.84 s (SE 6.23), b=4.5998 s/frame (SE 0.0966), rms 4.83 s; 95% CI a [-7.1, 18.7]
+   at 51 frames: fit 240.4 s vs lead model 13 + 4.5 x f = 242.5 s
+   at 66 frames: fit 309.4 s vs lead model 13 + 4.5 x f = 310.0 s
+   at 91 frames: fit 424.4 s vs lead model 13 + 4.5 x f = 422.5 s

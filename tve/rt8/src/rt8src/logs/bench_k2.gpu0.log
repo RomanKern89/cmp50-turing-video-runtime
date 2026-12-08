@@ -1,0 +1,6 @@
+M16384 K5120 N5120 | fp16 13.17 ms 65.2 TF e3.6e-04 | ck-int8 9.08 ms 94.7 TOPS e1.5e-02 | ck-int8+cr 9.67 ms 88.8 TOPS enan
+M16384 K5120 N13824 | fp16 36.09 ms 64.3 TF e3.6e-04 | ck-int8 21.08 ms 110.0 TOPS e1.6e-02 | ck-int8+cr 21.73 ms 106.7 TOPS enan
+M16384 K13824 N5120 | fp16 34.90 ms 66.5 TF e3.6e-04 | ck-int8 27.34 ms 84.8 TOPS e1.6e-02 | ck-int8+cr 30.27 ms 76.6 TOPS enan
+M32768 K3072 N3072 | fp16 9.42 ms 65.6 TF e3.6e-04 | ck-int8 7.64 ms 80.9 TOPS e1.5e-02 | ck-int8+cr 8.33 ms 74.2 TOPS enan
+registry priority: ['ascend', 'cuda', 'triton', 'eager']
+BENCH2_DONE

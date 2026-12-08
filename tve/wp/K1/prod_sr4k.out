@@ -1,0 +1,84 @@
+== /data/ep01/prod4k_g0.log
+SR4K 006 7b tile=1024 src[15,81) 66 frames in 316s
+SR4K_DONE
+SR4K 009 7b tile=1024 src[14,65) 51 frames in 244s
+SR4K_DONE
+SR4K 010 7b tile=1024 src[0,81) 81 frames in 382s
+SR4K_DONE
+SR4K 012 7b tile=1024 src[18,81) 63 frames in 298s
+SR4K_DONE
+SR4K 014 7b tile=1024 src[18,81) 63 frames in 297s
+SR4K_DONE
+SR4K 016 7b tile=1024 src[16,81) 65 frames in 298s
+SR4K_DONE
+SR4K 020 7b tile=1024 src[18,81) 63 frames in 296s
+SR4K_DONE
+SR4K 021 7b tile=1024 src[11,81) 70 frames in 337s
+SR4K_DONE
+SR4K 023 7b tile=1024 src[0,91) 91 frames in 426s
+SR4K_DONE
+SR4K 025 7b tile=1024 src[17,81) 64 frames in 297s
+SR4K_DONE
+SR4K 027 7b tile=1024 src[14,65) 51 frames in 240s
+SR4K_DONE
+SR4K 028 7b tile=1024 src[23,97) 74 frames in 349s
+SR4K_DONE
+SR4K 030 7b tile=1024 src[18,81) 63 frames in 294s
+SR4K_DONE
+SR4K 032 7b tile=1024 src[10,65) 55 frames in 262s
+SR4K_DONE
+SR4K 034 7b tile=1024 src[17,81) 64 frames in 298s
+SR4K_DONE
+SR4K 036 7b tile=1024 src[12,78) 66 frames in 321s
+SR4K_DONE
+SR4K 041 7b tile=1024 src[18,81) 63 frames in 300s
+SR4K_DONE
+SR4K 042 7b tile=1024 src[13,65) 52 frames in 243s
+SR4K_DONE
+SR4K 043 7b tile=1024 src[21,97) 76 frames in 355s
+SR4K_DONE
+SR4K 045 7b tile=1024 src[3,81) 78 frames in 375s
+SR4K_DONE
+== /data/ep01/prod4k_g1.log
+SR4K 004 7b tile=1024 src[9,63) 54 frames in 256s
+SR4K_DONE
+SR4K 007 7b tile=1024 src[0,76) 76 frames in 343s
+SR4K_DONE
+SR4K 008 7b tile=1024 src[14,65) 51 frames in 238s
+SR4K_DONE
+SR4K 011 7b tile=1024 src[18,81) 63 frames in 298s
+SR4K_DONE
+SR4K 013 7b tile=1024 src[11,77) 66 frames in 314s
+SR4K_DONE
+SR4K 015 7b tile=1024 src[11,77) 66 frames in 306s
+SR4K_DONE
+SR4K 017 7b tile=1024 src[18,81) 63 frames in 289s
+SR4K_DONE
+SR4K 018 7b tile=1024 src[3,65) 62 frames in 288s
+SR4K_DONE
+SR4K 019 7b tile=1024 src[23,97) 74 frames in 342s
+SR4K_DONE
+SR4K 022 7b tile=1024 src[14,65) 51 frames in 240s
+SR4K_DONE
+SR4K 024 7b tile=1024 src[18,81) 63 frames in 288s
+SR4K_DONE
+SR4K 026 7b tile=1024 src[18,81) 63 frames in 287s
+SR4K_DONE
+SR4K 029 7b tile=1024 src[0,81) 81 frames in 359s
+SR4K_DONE
+SR4K 031 7b tile=1024 src[17,81) 64 frames in 295s
+SR4K_DONE
+SR4K 033 7b tile=1024 src[0,97) 97 frames in 446s
+SR4K_DONE
+SR4K 035 7b tile=1024 src[18,81) 63 frames in 292s
+SR4K_DONE
+SR4K 037 7b tile=1024 src[14,65) 51 frames in 236s
+SR4K_DONE
+SR4K 038 7b tile=1024 src[23,97) 74 frames in 339s
+SR4K_DONE
+SR4K 039 7b tile=1024 src[18,81) 63 frames in 288s
+SR4K_DONE
+SR4K 040 7b tile=1024 src[9,77) 68 frames in 316s
+SR4K_DONE
+
+[lm.py] RC=0

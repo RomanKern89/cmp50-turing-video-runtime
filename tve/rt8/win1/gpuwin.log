@@ -1,0 +1,184 @@
+2026-12-08T19:06:03Z [gpuwin RT8_g0_20261208T190603Z] START pkg=RT8 card=g0 maxmin=5 flagdir=/data/ep01 url=http://127.0.0.1:8188 mock=0 cvd='0' cmd: /data/ep01/ops4k/RT8/rt8_gate.sh
+2026-12-08T19:06:03Z [gpuwin RT8_g0_20261208T190603Z] card g0 = GPU-5b03d096-b16f-e842-eaf2-4322ef9a2f7a; prod comfyui@0 pid 1017943 has its CUDA context on it
+2026-12-08T19:06:03Z [gpuwin RT8_g0_20261208T190603Z] lock taken /data/ep01/gpuwin.lock.g0
+2026-12-08T19:06:03Z [gpuwin RT8_g0_20261208T190603Z] budget: used 14.91 + reserved 5 of 60 card-min
+2026-12-08T19:06:04Z [gpuwin RT8_g0_20261208T190603Z] pause set /data/ep01/prod4k.pause.g0; waiting up to 480s for a fresh /data/ep01/prod4k.idle.g0
+2026-12-08T19:09:10Z [gpuwin RT8_g0_20261208T190603Z] IDLE after 187s, window clock starts 2026-12-08T19:09:10Z; prod log: 19:09:10 g0 paused before 042
+2026-12-08T19:09:11Z [gpuwin RT8_g0_20261208T190603Z] POST http://127.0.0.1:8188/free -> HTTP 200
+2026-12-08T19:09:11Z [gpuwin RT8_g0_20261208T190603Z] card g0 free after 0s: used 879 MiB (limit 1024), only prod comfyui@0 pid 1017943 on it
+2026-12-08T19:09:11Z [gpuwin RT8_g0_20261208T190603Z] RUN unit=gpuwin-g0-20261208T190603Z RuntimeMaxSec=300 CUDA_VISIBLE_DEVICES='0'
+Running as unit: gpuwin-g0-20261208T190603Z.service
+RT8 gate start 20261208T190911Z card=0 CUDA_VISIBLE_DEVICES=0 out=/data/ep01/ops4k/RT8/run_20261208T190911Z
+RT8 md5 fa24aad5c4d6eeb24abd57550e9a5cce  /data/ep01/ops4k/RT8/rt8_bench.py
+RT8 md5 3d2164096f55907b0ea5a9494ab209cc  /data/ep01/ops4k/RT8/rt8_peak.cubin
+RT8 smi before 0, GPU-5b03d096-b16f-e842-eaf2-4322ef9a2f7a, 875 MiB, 1965 MHz, 7000 MHz, 86.04 W, 225.00 W, Not Active, 54, 0 %
+RT8 GPU {"start": "2026-12-08T19:09:11Z", "name": "NVIDIA CMP 50HX", "cc": "7.5", "sms": 56, "uuid": "GPU-5b03d096-b16f-e842-eaf2-4322ef9a2f7a", "torch": "2.11.0+cu130", "cuda_visible": "0", "card": "0"}
+RT8 TELEM first rows [(1796756952.9864402, 1965.0, 7000.0, 90.9, 0.0, 0.0, 54.0, 0.0)] err None
+RT8 weights blocks 0,1 loaded: 94 tensors in 0.0 s
+RT8 PEAK imma selfcheck ones iters=1000 expect 16000: PASS (first [16000, 16000, 16000, 16000])
+RT8 PEAK imma negative control iters=999 vs expect(1000): mismatches 917504 of 917504 -> PASS
+RT8 PEAK imma hashed 195.87 T(OP)S steady (first 201.69, max 201.69) at 1755 MHz 223.2 W pwrcap 1.00 -> 1993 ops/clk/SM
+RT8 PEAK imma ones   225.20 T(OP)S steady (first 213.76, max 225.24) at 1965 MHz 187.6 W pwrcap 0.00 -> 2047 ops/clk/SM
+RT8 PEAK hmma selfcheck ones iters=1000 expect 8000: PASS (first [8000.0, 8000.0, 8000.0, 8000.0])
+RT8 PEAK hmma negative control iters=999 vs expect(1000): mismatches 1835008 of 1835008 -> PASS
+RT8 PEAK hmma hashed 98.89 T(OP)S steady (first 99.11, max 99.15) at 1750 MHz 221.7 W pwrcap 1.00 -> 1009 ops/clk/SM
+RT8 PEAK hmma ones   112.21 T(OP)S steady (first 106.88, max 112.23) at 1965 MHz 195.5 W pwrcap 0.00 -> 1020 ops/clk/SM
+RT8 PEAK ops/clk/SM imma 1993.0 (spec 2048), hmma 1009.1 (spec 1024 full-rate fp32 acc / 512 half-rate)
+RT8 PHASE peak done in 9.4 s
+RT8 PCIE h2d_pinned   6.78 GB/s (512 MiB x10)
+RT8 PCIE d2h_pinned   6.77 GB/s (512 MiB x10)
+RT8 PCIE h2d_pageable 6.65 GB/s (512 MiB x9)
+RT8 PCIE floor for re-streaming DiT weights: 6.6 GB per chunk (P0 490 MB/s x 13.4 s) / 6.78 GB/s = 0.97 s per chunk if not overlapped; all 8.33 GB = 1.23 s
+RT8 PHASE pcie done in 3.1 s
+RT8 CK backend: cublaslt=True ext=True turing=True turing_kernels=True has_turing_int8=True
+RT8 GEMM qkv      fp16         70.267 ms   69.62 T(OP)S  sm 1500 MHz 220.8 W cap 1.00
+RT8 GEMM qkv      act_quant     3.992 ms 1225.39 T(OP)S  sm 1965 MHz 224.7 W cap 1.00
+RT8 GEMM qkv      int_mm       41.681 ms  117.37 T(OP)S  sm 1522 MHz 218.1 W cap 1.00
+RT8 GEMM qkv      ck_gemm      40.846 ms  119.77 T(OP)S  sm 1522 MHz 222.0 W cap 1.00
+RT8 GEMM qkv      ck_full      45.155 ms  108.34 T(OP)S  sm 1552 MHz 218.4 W cap 1.00
+RT8 GEMM attn_out fp16         23.192 ms   70.31 T(OP)S  sm 1496 MHz 221.9 W cap 1.00
+RT8 GEMM attn_out act_quant     4.039 ms  403.72 T(OP)S  sm 1905 MHz 207.9 W cap 1.00
+RT8 GEMM attn_out int_mm       14.018 ms  116.34 T(OP)S  sm 1509 MHz 226.5 W cap 1.00
+RT8 GEMM attn_out ck_gemm      13.911 ms  117.23 T(OP)S  sm 1530 MHz 220.9 W cap 1.00
+RT8 GEMM attn_out ck_dequant    3.477 ms  469.06 T(OP)S  sm 1852 MHz 209.2 W cap 1.00
+RT8 GEMM attn_out ck_full      21.664 ms   75.27 T(OP)S  sm 1650 MHz 216.8 W cap 1.00
+RT8 GEMM mlp_in   fp16          8.776 ms   70.48 T(OP)S  sm 1526 MHz 217.2 W cap 1.00
+RT8 GEMM mlp_in   act_quant     0.406 ms 1522.77 T(OP)S  sm None MHz None W cap -1.00
+RT8 GEMM mlp_in   int_mm        5.178 ms  119.45 T(OP)S  sm 1596 MHz 229.6 W cap 1.00
+RT8 GEMM mlp_in   ck_gemm       5.236 ms  118.11 T(OP)S  sm 1526 MHz 223.4 W cap 1.00
+RT8 GEMM mlp_in   ck_full       5.614 ms  110.16 T(OP)S  sm 1556 MHz 220.2 W cap 1.00
+RT8 GEMM mlp_out  fp16          8.565 ms   72.21 T(OP)S  sm 1494 MHz 228.3 W cap 1.00
+RT8 GEMM mlp_out  act_quant     2.032 ms  304.41 T(OP)S  sm 1800 MHz 210.9 W cap 1.00
+RT8 GEMM mlp_out  int_mm        5.025 ms  123.08 T(OP)S  sm 1509 MHz 222.7 W cap 1.00
+RT8 GEMM mlp_out  ck_gemm       5.016 ms  123.29 T(OP)S  sm 1504 MHz 224.1 W cap 1.00
+RT8 GEMM mlp_out  ck_dequant    0.344 ms 1798.25 T(OP)S  sm 1860 MHz 194.8 W cap 1.00
+RT8 GEMM mlp_out  ck_full       7.342 ms   84.23 T(OP)S  sm 1594 MHz 220.5 W cap 1.00
+RT8 GEMM txt_qkv  fp16          0.186 ms   17.68 T(OP)S  sm None MHz None W cap -1.00
+RT8 GEMM txt_qkv  act_quant     0.056 ms   58.30 T(OP)S  sm None MHz None W cap -1.00
+RT8 GEMM txt_qkv  int_mm        0.094 ms   35.05 T(OP)S  sm None MHz None W cap -1.00
+RT8 GEMM txt_qkv  ck_gemm       0.091 ms   35.93 T(OP)S  sm None MHz None W cap -1.00
+RT8 GEMM txt_qkv  ck_full       0.240 ms   13.67 T(OP)S  sm None MHz None W cap -1.00
+RT8 PHASE gemm done in 21.9 s
+RT8 EPI activation quantizer deterministic (two calls bit-equal): True
+RT8 EPI fused int32: cuBLASLt == torch._int_mm True; == fp64 (rows 0-255) True
+RT8 EPI fused  (acc*xs)*ws                bit-equal 1.000000  max 0 ulp
+RT8 EPI fused  (acc*ws)*xs                bit-equal 0.999957  max 1 ulp
+RT8 EPI fused  acc*(xs*ws)                bit-equal 0.999958  max 1 ulp
+RT8 EPI fused negative control (w[7,100] +-37): changed columns [7], rows in col 7: 4040 -> PASS
+RT8 EPI fused_bias int32: cuBLASLt == torch._int_mm True; == fp64 (rows 0-255) True
+RT8 EPI fused_bias (acc*xs)*ws+b              bit-equal 0.999992  max 1 ulp
+RT8 EPI fused_bias (acc*ws)*xs+b              bit-equal 0.999953  max 1 ulp
+RT8 EPI fused_bias acc*(xs*ws)+b              bit-equal 0.999952  max 1 ulp
+RT8 EPI fused_bias addcmul(b,acc*xs,ws)       bit-equal 1.000000  max 0 ulp
+RT8 EPI fused_bias addcmul(b,acc,xs*ws)       bit-equal 0.999954  max 1 ulp
+RT8 EPI fused_bias (acc*xs)*ws+b f64          bit-equal 0.999966  max 1 ulp
+RT8 EPI fused_bias negative control (w[7,100] +-37): changed columns [7], rows in col 7: 4052 -> PASS
+RT8 EPI cublas int32: cuBLASLt == torch._int_mm True; == fp64 (rows 0-255) True
+RT8 EPI cublas (acc*xs)*ws+b              bit-equal 1.000000  max 0 ulp
+RT8 EPI cublas (acc*ws)*xs+b              bit-equal 0.999957  max 1 ulp
+RT8 EPI cublas acc*(xs*ws)+b              bit-equal 0.999954  max 1 ulp
+RT8 EPI cublas addcmul(b,acc*xs,ws)       bit-equal 0.999994  max 1 ulp
+RT8 EPI cublas addcmul(b,acc,xs*ws)       bit-equal 0.999952  max 1 ulp
+RT8 EPI cublas (acc*xs)*ws+b f64          bit-equal 0.999964  max 1 ulp
+RT8 EPI cublas negative control (w[7,100] +-37): changed columns [7], rows in col 7: 4044 -> PASS
+RT8 PHASE epi done in 0.4 s
+RT8 BLOCK disabled quant formats on this device: ['float8_e4m3fn', 'float8_e5m2', 'mxfp8', 'nvfp4']
+RT8 BLOCK window copy == ComfyUI window functions: {'720pwin_by_size_bysize_copy_equal_real': True, '720pswin_by_size_bysize_copy_equal_real': True}
+RT8 BLOCK 0 (720pwin_by_size_bysize): linears 8, quantized weights 8, full_precision_mm [], missing [], unexpected [], not on cuda ['attn.rope.rope.freqs']
+RT8 BLOCK 1 (720pswin_by_size_bysize): linears 8, quantized weights 8, full_precision_mm [], missing [], unexpected [], not on cuda ['attn.rope.rope.freqs']
+/opt/ai/ComfyUI/comfy/ldm/seedvr/model.py:818: UserWarning: No PYTORCH_KERNEL_CACHE_PATH or HOME environment variable set! This disables kernel caching. (Triggered internally at /pytorch/aten/src/ATen/native/cuda/jit_utils.cpp:1489.)
+  cache("vid_len", lambda: vid_shape.prod(-1)),
+RT8 BLOCK 0 forward 319.3 ms (x3) finite=True  sm 1710 MHz 217.5 W cap 1.00
+RT8 BLOCK 0 hooks: total 319.6 ms, linear layers 199.1 ms = 62.3 %  (mlp.vid.proj_out 76.3, mlp.vid.proj_in 57.7, attn.proj_qkv.vid 43.9, attn.proj_out.vid 20.7, mlp.txt.proj_out 0.2)
+/data/ai-venv-cu130/lib/python3.12/site-packages/torch/profiler/profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+RT8 BLOCK 0 profiler: kernels 318.7 ms; by category: int8_gemm 153.3 (48.1%), data_move 43.6 (13.7%), attention 35.8 (11.2%), act_quant 26.4 (8.3%), elementwise 24.0 (7.5%), norm_ada 17.3 (5.4%), fp16_gemm 10.2 (3.2%), dequant 8.1 (2.5%)
+RT8 BLOCK 0      62.38 ms x12   int8_gemm   void cutlass::Kernel2<cutlass_75_tensorop_i8816gemm_s8_128x128_tn_align16>(cutlass_75_tensorop_i8816gemm_s8_128x128_tn_align16::Params)
+RT8 BLOCK 0      53.21 ms x11   int8_gemm   void cutlass::Kernel2<cutlass::gemm::kernel::DefaultGemmWithVisitor<signed char, cutlass::layout::RowMajor, (cutlass::ComplexTransform)0, 16, signed c
+RT8 BLOCK 0      37.30 ms x1    int8_gemm   void cutlass::Kernel2<cutlass::gemm::kernel::DefaultGemmWithVisitor<signed char, cutlass::layout::RowMajor, (cutlass::ComplexTransform)0, 16, signed c
+RT8 BLOCK 0      35.82 ms x2    attention   fmha_cutlassF_f16_aligned_32x128_rf_sm75(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm75, true, 32, 128, 128, true, true>
+RT8 BLOCK 0      18.01 ms x6    data_move   void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)
+RT8 BLOCK 0      13.37 ms x16   act_quant   void comfy::(anonymous namespace)::quantize_int8_rowwise_convrot64_kernel<__half, 128, false, 0>(__half const*, signed char*, float*, int, unsigned lo
+RT8 BLOCK 0      13.05 ms x12   act_quant   void comfy::(anonymous namespace)::quantize_int8_rowwise_kernel<__half, 512, false>(__half const*, signed char*, float*, int, unsigned long)
+RT8 BLOCK 0      13.01 ms x4    norm_ada    void at::native::(anonymous namespace)::vectorized_layer_norm_kernel<c10::Half, float, true>(int, float, c10::Half const*, c10::Half const*, c10::Half
+RT8 BLOCK 0      10.19 ms x12   fp16_gemm   turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_nn
+RT8 BLOCK 0       8.40 ms x12   elementwise void at::native::vectorized_elementwise_kernel<4, at::native::GeluCUDAKernelImpl(at::TensorIteratorBase&, at::native::GeluType)::{lambda()#1}::operato
+RT8 BLOCK 0       8.12 ms x12   dequant     void comfy::(anonymous namespace)::dequantize_int8_linear_kernel<__half, __half>(int const*, float const*, float const*, __half const*, __half*, long,
+RT8 BLOCK 0       6.21 ms x1    data_move   Memcpy HtoD (Pageable -> Device)
+RT8 BLOCK 0       6.17 ms x4    elementwise void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<c1
+RT8 BLOCK 0       5.76 ms x4    elementwise void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::Half, c10::Half, c10::Half, at::native::
+RT8 BLOCK 1 forward 311.9 ms (x3) finite=True  sm 1755 MHz 209.6 W cap 1.00
+RT8 BLOCK 1 hooks: total 311.8 ms, linear layers 198.9 ms = 63.8 %  (mlp.vid.proj_out 76.5, mlp.vid.proj_in 57.8, attn.proj_qkv.vid 44.0, attn.proj_out.vid 20.2, mlp.txt.proj_out 0.2)
+RT8 BLOCK 1 profiler: kernels 311.5 ms; by category: int8_gemm 154.1 (49.5%), data_move 43.9 (14.1%), attention 27.6 (8.9%), act_quant 26.9 (8.6%), elementwise 24.0 (7.7%), norm_ada 16.8 (5.4%), fp16_gemm 10.1 (3.3%), dequant 8.1 (2.6%)
+RT8 BLOCK 1      61.89 ms x12   int8_gemm   void cutlass::Kernel2<cutlass_75_tensorop_i8816gemm_s8_128x128_tn_align16>(cutlass_75_tensorop_i8816gemm_s8_128x128_tn_align16::Params)
+RT8 BLOCK 1      52.75 ms x11   int8_gemm   void cutlass::Kernel2<cutlass::gemm::kernel::DefaultGemmWithVisitor<signed char, cutlass::layout::RowMajor, (cutlass::ComplexTransform)0, 16, signed c
+RT8 BLOCK 1      39.00 ms x1    int8_gemm   void cutlass::Kernel2<cutlass::gemm::kernel::DefaultGemmWithVisitor<signed char, cutlass::layout::RowMajor, (cutlass::ComplexTransform)0, 16, signed c
+RT8 BLOCK 1      27.57 ms x18   attention   fmha_cutlassF_f16_aligned_32x128_rf_sm75(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm75, true, 32, 128, 128, true, true>
+RT8 BLOCK 1      18.32 ms x6    data_move   void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)
+RT8 BLOCK 1      13.90 ms x16   act_quant   void comfy::(anonymous namespace)::quantize_int8_rowwise_convrot64_kernel<__half, 128, false, 0>(__half const*, signed char*, float*, int, unsigned lo
+RT8 BLOCK 1      13.01 ms x12   act_quant   void comfy::(anonymous namespace)::quantize_int8_rowwise_kernel<__half, 512, false>(__half const*, signed char*, float*, int, unsigned long)
+RT8 BLOCK 1      12.57 ms x4    norm_ada    void at::native::(anonymous namespace)::vectorized_layer_norm_kernel<c10::Half, float, true>(int, float, c10::Half const*, c10::Half const*, c10::Half
+RT8 BLOCK 1      10.14 ms x12   fp16_gemm   turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_nn
+RT8 BLOCK 1       8.40 ms x12   elementwise void at::native::vectorized_elementwise_kernel<4, at::native::GeluCUDAKernelImpl(at::TensorIteratorBase&, at::native::GeluType)::{lambda()#1}::operato
+RT8 BLOCK 1       8.11 ms x12   dequant     void comfy::(anonymous namespace)::dequantize_int8_linear_kernel<__half, __half>(int const*, float const*, float const*, __half const*, __half*, long,
+RT8 BLOCK 1       6.25 ms x1    data_move   Memcpy HtoD (Pageable -> Device)
+RT8 BLOCK 1       6.17 ms x4    elementwise void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<c1
+RT8 BLOCK 1       5.77 ms x4    elementwise void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::Half, c10::Half, c10::Half, at::native::
+RT8 BLOCK estimate: 36 blocks at the prod chunk = 18*(319.3+311.9) ms = 11.36 s compute (journal: 13.35-13.53 s per 6-latent chunk incl. everything)
+RT8 PHASE block done in 6.3 s
+RT8 SUM qkv      ck_gemm    119.77 T(OP)S   61.1 % of IMMA peak (raw),  70.5 % at equal clock
+RT8 SUM qkv      ck_gemm_path  119.77 T(OP)S   61.1 % of IMMA peak (raw),  70.5 % at equal clock
+RT8 SUM qkv      ck_full    108.34 T(OP)S   55.3 % of IMMA peak (raw),  62.5 % at equal clock
+RT8 SUM qkv      int_mm     117.37 T(OP)S   59.9 % of IMMA peak (raw),  69.1 % at equal clock
+RT8 SUM qkv      fp16        69.62 T(OP)S   35.5 % of IMMA peak (raw),  41.6 % at equal clock
+RT8 SUM attn_out ck_gemm    117.23 T(OP)S   59.9 % of IMMA peak (raw),  68.7 % at equal clock
+RT8 SUM attn_out ck_gemm_path   93.79 T(OP)S   47.9 % of IMMA peak (raw),  54.9 % at equal clock
+RT8 SUM attn_out ck_full     75.27 T(OP)S   38.4 % of IMMA peak (raw),  40.9 % at equal clock
+RT8 SUM attn_out int_mm     116.34 T(OP)S   59.4 % of IMMA peak (raw),  69.1 % at equal clock
+RT8 SUM attn_out fp16        70.31 T(OP)S   35.9 % of IMMA peak (raw),  42.1 % at equal clock
+RT8 SUM mlp_in   ck_gemm    118.11 T(OP)S   60.3 % of IMMA peak (raw),  69.3 % at equal clock
+RT8 SUM mlp_in   ck_gemm_path  118.11 T(OP)S   60.3 % of IMMA peak (raw),  69.3 % at equal clock
+RT8 SUM mlp_in   ck_full    110.16 T(OP)S   56.2 % of IMMA peak (raw),  63.4 % at equal clock
+RT8 SUM mlp_in   int_mm     119.45 T(OP)S   61.0 % of IMMA peak (raw),  67.1 % at equal clock
+RT8 SUM mlp_in   fp16        70.48 T(OP)S   36.0 % of IMMA peak (raw),  41.4 % at equal clock
+RT8 SUM mlp_out  ck_gemm    123.29 T(OP)S   62.9 % of IMMA peak (raw),  73.4 % at equal clock
+RT8 SUM mlp_out  ck_gemm_path  115.38 T(OP)S   58.9 % of IMMA peak (raw),  68.7 % at equal clock
+RT8 SUM mlp_out  ck_full     84.23 T(OP)S   43.0 % of IMMA peak (raw),  47.3 % at equal clock
+RT8 SUM mlp_out  int_mm     123.08 T(OP)S   62.8 % of IMMA peak (raw),  73.1 % at equal clock
+RT8 SUM mlp_out  fp16        72.21 T(OP)S   36.9 % of IMMA peak (raw),  43.3 % at equal clock
+RT8 SUM per block (vid, 4 GEMMs at prod shapes): 19.569 TOP; GEMM path 170.0 ms (115.1 TOPS weighted = 58.8 % of IMMA peak 195.9 TOPS at 1755 MHz); act quant 33.7 ms; full ck call 203.5 ms (96.2 TOPS)
+RT8 GATE TELEM_rows                       PASS
+RT8 GATE R0_selfcheck_imma                PASS
+RT8 GATE R0_selfcheck_neg_imma            PASS
+RT8 GATE R0_selfcheck_hmma                PASS
+RT8 GATE R0_selfcheck_neg_hmma            PASS
+RT8 GATE PCIE_copy_content                PASS
+RT8 GATE INT_exact_fused                  PASS
+RT8 GATE NEG_corrupt_weight_fused         PASS
+RT8 GATE INT_exact_fused_bias             PASS
+RT8 GATE NEG_corrupt_weight_fused_bias    PASS
+RT8 GATE INT_exact_cublas                 PASS
+RT8 GATE NEG_corrupt_weight_cublas        PASS
+RT8 GATE LOAD_block0                      FAIL lin 8 q 8 fpmm [] off ['attn.rope.rope.freqs'] unexp []
+RT8 GATE LOAD_block1                      FAIL lin 8 q 8 fpmm [] off ['attn.rope.rope.freqs'] unexp []
+RT8 GATE NO_HTOD_block0                   FAIL HtoD 6.21 ms
+RT8 GATE PATH_int8_block0                 FAIL int8 153.3 ms fp16 10.2 ms
+RT8 GATE NO_HTOD_block1                   FAIL HtoD 6.25 ms
+RT8 GATE PATH_int8_block1                 FAIL int8 154.1 ms fp16 10.1 ms
+RT8 GATE DECISION_rule60                  INFO gemm path 58.8 % of IMMA peak (raw): BELOW 60 % -> own kernel allowed by rule
+RT8 DONE rc=0 gates=19 fails=['LOAD_block0', 'LOAD_block1', 'NO_HTOD_block0', 'PATH_int8_block0', 'NO_HTOD_block1', 'PATH_int8_block1']
+RT8 smi after 0, GPU-5b03d096-b16f-e842-eaf2-4322ef9a2f7a, 257 MiB, 1965 MHz, 7000 MHz, 99.35 W, 225.00 W, Not Active, 59, 99 %
+RT8 gate end rc=4 (0 ok | 2 phase error | 3 budget | 4 gate FAIL | 124 timeout) out=/data/ep01/ops4k/RT8/run_20261208T190911Z
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=4/NOPERMISSION
+               Service runtime: 44.775s
+             CPU time consumed: 51.338s
+                   Memory peak: 1.9G (swap: 0B)
+2026-12-08T19:09:55Z [gpuwin RT8_g0_20261208T190603Z] unit gpuwin-g0-20261208T190603Z ended, systemd-run rc=4;           Finished with result: exit-code
+2026-12-08T19:09:55Z [gpuwin RT8_g0_20261208T190603Z] unit gpuwin-g0-20261208T190603Z state at close: inactive
+2026-12-08T19:09:56Z [gpuwin RT8_g0_20261208T190603Z] card g0 at close: used 257 MiB; processes other than prod comfyui@0 (pid 1017943): none
+2026-12-08T19:09:56Z [gpuwin RT8_g0_20261208T190603Z] pause removed /data/ep01/prod4k.pause.g0
+2026-12-08T19:09:56Z [gpuwin RT8_g0_20261208T190603Z] budget: this window 0.77 card-min (cmd_rc=4); used now 15.68 of 60
+2026-12-08T19:09:56Z [gpuwin RT8_g0_20261208T190603Z] kernel Xid lines since 2026-12-08T19:06:03Z: 0
+2026-12-08T19:09:56Z [gpuwin RT8_g0_20261208T190603Z] lock released /data/ep01/gpuwin.lock.g0
+2026-12-08T19:09:56Z [gpuwin RT8_g0_20261208T190603Z] GPUWIN CLOSE wid=RT8_g0_20261208T190603Z reason=cmd_rc=4 rc=8 card_min=0.77

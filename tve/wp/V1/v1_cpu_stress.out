@@ -1,0 +1,22 @@
+
+P0 taps 32->128 10x14 kt3 +res determinism                     PASS  
+P1 taps 32->128 10x14 kt3 +res lifetime x200                   PASS  mismatches 0, junk landed in a freed input block in 200/200 reps, 0.1 s
+P3 taps 32->128 10x14 kt3 +res side stream waits               SKIP  needs CUDA
+N1 taps 32->128 10x14 kt3 +res NEG side stream overwrites before sync SKIP  needs CUDA
+P0 head 32->128 12x9 kt1 determinism                           PASS  
+P1 head 32->128 12x9 kt1 lifetime x200                         PASS  mismatches 0, junk landed in a freed input block in 200/200 reps, 0.1 s
+P3 head 32->128 12x9 kt1 side stream waits                     SKIP  needs CUDA
+N1 head 32->128 12x9 kt1 NEG side stream overwrites before sync SKIP  needs CUDA
+P0 buf 32->128 8x8 kt3 z4 +res determinism                     PASS  
+P1 buf 32->128 8x8 kt3 z4 +res lifetime x200                   PASS  mismatches 0, junk landed in a freed input block in 200/200 reps, 0.2 s
+P3 buf 32->128 8x8 kt3 z4 +res side stream waits               SKIP  needs CUDA
+N1 buf 32->128 8x8 kt3 z4 +res NEG side stream overwrites before sync SKIP  needs CUDA
+P2 ring as V1 keeps it (own, head [buf, buf]) 10x14            PASS  mismatches 0/24
+P2b ring with copies (pre-V1)                                  PASS  mismatches 0/24
+N2 NEG ring keeps buf but the owner writes it after the push   PASS  mismatches 23/24 (must be > 0)
+N3 NEG comparator: one ulp in one element                      PASS  
+TVE_STRESS ALL_PASS (16 checks, 0 failed, 0.5 s)
+stress_cpu rc=0
+CPU_STRESS_DONE
+
+[lm.py] RC=0

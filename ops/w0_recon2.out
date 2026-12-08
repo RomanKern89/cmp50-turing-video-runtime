@@ -1,0 +1,207 @@
+=== vae.py 405-440
+    def __contains__(self, key):
+        return key in self.plain or key in self.packed or key in self._rings
+
+
+def _eager_factor(dtype, factor):
+    """The memory figures are fitted on the fp16 channels-last path; other dtypes take the eager path."""
+    return 1 if dtype == torch.float16 else factor * dtype.itemsize / 2
+
+
+def _offload_caches_for(frame_pixels):
+    """Whether a pass over this frame area keeps its packed caches in host memory: when there is
+    room for them, reclaiming RAM from inactive models if needed."""
+    if __import__('os').environ.get('SEEDVR2_RESIDENT') == '1':  # cmp50 2026-12-08: 20 GB cards, PCIe Gen2
+        return False
+    return comfy.model_management.ensure_pin_budget(frame_pixels * SEEDVR2_CACHE_BYTES_PER_FRAME_PIXEL, evict_active=False)
+
+
+class MemoryState(Enum):
+    DISABLED = 0
+    INITIALIZING = 1
+    ACTIVE = 2
+    UNSET = 3
+
+
+def _frame_chunked(owner, run, source, chunk, memory_state, memory_cache, frame_pixels):
+    """``run(source, memory_state, memory_cache)`` over a causal, spatial-only stage ``chunk`` frames at
+    a time, the cache carrying state between chunks: exact, and only a chunk's activations are live.
+    ``source`` is a 1-list the stage pops, so no caller keeps its input alive (the input of a module
+    call is held until that module returns)."""
+    if not chunk or source[0].size(2) <= chunk:
+        return run(source, memory_state, memory_cache)
+    local_cache = memory_state == MemoryState.DISABLED or memory_cache is None
+    if local_cache:
+        # under the same host-memory policy as a sliced pass
+        memory_cache = CausalMemoryCache(offload=_offload_caches_for(frame_pixels))
+        memory_state = MemoryState.INITIALIZING
+=== vae.py TVE loader paths
+530:_TVE_ON = __import__("os").environ.get("CMP50_TVE") == "1"
+558:    if not _TVE_ON or buf.size(0) != 1 or tuple(stride) != (1, 1, 1) or tuple(weight_cl.shape[3:]) != (3, 3):
+580:    if not _TVE_ON or buf.size(0) != 1:
+=== server.py /free
+1294:        @routes.post("/free")
+1295-        async def post_free(request):
+1296-            json_data = await request.json()
+1297-            unload_models = json_data.get("unload_models", False)
+1298-            free_memory = json_data.get("free_memory", False)
+1299-            if unload_models:
+1300-                self.prompt_queue.set_flag("unload_models", unload_models)
+1301-            if free_memory:
+1302-                self.prompt_queue.set_flag("free_memory", free_memory)
+1303-            return web.Response(status=200)
+1304-
+1305-        @routes.post("/history")
+1306-        async def post_history(request):
+1307-            json_data =  await request.json()
+1308-            if "clear" in json_data:
+=== main.py prompt_worker flags
+365:            timeout = 1000.0
+367:                timeout = max(gc_collect_interval - (current_time - last_gc_collect), 0.0)
+416:            flags = q.get_flags()
+417:            free_memory = flags.get("free_memory", False)
+419:            if flags.get("unload_models", free_memory):
+424:            if free_memory:
+425:                e.reset()
+433:                    comfy.model_management.soft_empty_cache()
+=== user dir
+/opt/ai/ComfyUI/user:
+total 12
+drwxr-xr-x  2 root root 4096 Dec  6 22:18 .
+drwxr-xr-x 27 root root 4096 Dec  8 17:28 ..
+-rw-r--r--  1 root root  580 Dec  6 22:18 cmp50_turing_scales.json
+-rw-r--r--  1 root root    0 Dec  6 21:26 used_headlessly
+=== temp dir
+total 8
+drwxr-xr-x  2 root root 4096 Dec  8 17:28 .
+drwxr-xr-x 27 root root 4096 Dec  8 17:28 ..
+=== main.py temp cleanup
+30:from app.assets.lifecycle import cleanup_temp_filesystem
+588:    if args.temp_directory:
+589:        temp_dir = os.path.join(os.path.abspath(args.temp_directory), "temp")
+590:        logging.info(f"Setting temp directory to: {temp_dir}")
+591:        folder_paths.set_temp_directory(temp_dir)
+600:        cleanup_temp_filesystem()
+635:    os.makedirs(folder_paths.get_temp_directory(), exist_ok=True)
+=== absolute /opt/ai/ComfyUI refs in py
+
+=== custom_nodes listing
+/opt/ai/ComfyUI/custom_nodes:
+total 36
+drwxr-xr-x  6 root root 4096 Dec  6 21:32 .
+drwxr-xr-x 27 root root 4096 Dec  8 17:28 ..
+drwxr-xr-x  5 root root 4096 Nov  2 10:37 ComfyUI-GGUF
+drwxr-xr-x  2 root root 4096 Nov  2 10:37 __pycache__
+drwxr-xr-x  3 root root 4096 Nov 16 19:40 cmp50_studio
+drwxr-xr-x  3 root root 4096 Dec  6 21:32 cmp50_turing
+-rw-r--r--  1 root root 5151 Nov  2 10:32 example_node.py.example
+-rw-r--r--  1 root root 1301 Nov  2 10:32 websocket_image_save.py
+
+/opt/ai/ComfyUI/custom_nodes/cmp50_studio:
+total 28
+drwxr-xr-x 3 root root  4096 Nov 16 19:40 .
+drwxr-xr-x 6 root root  4096 Dec  6 21:32 ..
+-rw-r--r-- 1 root root 13937 Nov 16 19:40 __init__.py
+drwxr-xr-x 2 root root  4096 Nov 16 19:41 __pycache__
+
+/opt/ai/ComfyUI/custom_nodes/cmp50_turing:
+total 28
+drwxr-xr-x 3 root root  4096 Dec  6 21:32 .
+drwxr-xr-x 6 root root  4096 Dec  6 21:32 ..
+-rw-r--r-- 1 root root 16128 Dec  6 23:21 __init__.py
+drwxr-xr-x 2 root root  4096 Dec  6 23:21 __pycache__
+=== cmp50_turing refs to paths
+=== .git size
+100M	/opt/ai/ComfyUI/.git
+=== input/cmp50v sample
+-rw-r--r-- 1 root root 56826914 Dec  7 23:22 ep01s_007_g1.mov
+-rw-r--r-- 1 root root 55963714 Dec  8 02:41 ep01s_040.mov
+-rw-r--r-- 1 root root  4591975 Dec  6 21:50 h3test.mp4
+-rw-r--r-- 1 root root  3255384 Dec  6 22:15 wan720.mp4
+-rw-r--r-- 1 root root  1436397 Dec  6 22:36 wan720_21.mp4
+=== studio-cards head
+#!/bin/bash
+# studio-cards take|release|status — hand both CMP 50HX cards to the media workers
+# (ComfyUI) and give them back to mining. Run as root.
+#
+# take:    stop gate, LLM (llama-server) and miner, stop the idle governor, reset
+#          clocks, raise the power limit (as cmp50-mode _ai-up does), wait until
+#          the VRAM is really free. A deadman timer gives the cards back to
+#          mining after DEADMAN minutes unless `take` is called again. Then the media clock profile
+#          (cmp50-gpu-vf video: efficiency undervolt, 2026-12-08).
+# release: unload the ComfyUI models, reset the clock profile (the miner keeps its own), start the gate (its startup runs _ai-down:
+#          miner + governor back), cancel the deadman.
+set -u
+DEADMAN_MIN=${DEADMAN_MIN:-40}
+PL=${STUDIO_POWER_LIMIT:-225}
+WORKERS="http://127.0.0.1:8188 http://127.0.0.1:8189"
+SELF=$(readlink -f "$0")
+
+vram_used() { nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | tr '\n' ' '; }
+
+arm_deadman() {
+  systemctl stop studio-deadman.timer studio-deadman.service >/dev/null 2>&1
+  systemctl reset-failed studio-deadman.timer studio-deadman.service >/dev/null 2>&1
+  systemd-run --quiet --unit=studio-deadman --on-active="${DEADMAN_MIN}m" \
+    --timer-property=AccuracySec=5s "$SELF" release >/dev/null 2>&1 \
+    && echo "deadman: release in ${DEADMAN_MIN} min" || echo "deadman: FAILED to arm"
+}
+
+case "${1:-status}" in
+  take)
+    arm_deadman
+    systemctl stop cmp50-gate.service 2>/dev/null
+    systemctl stop cmp50-ai.service 2>/dev/null
+    pkill -x llama-server 2>/dev/null
+    systemctl stop cmp50-miner.service 2>/dev/null
+    pkill -x SRBMiner-MULTI 2>/dev/null
+    systemctl stop cmp-idle-governor.service 2>/dev/null
+    nvidia-smi -rgc >/dev/null 2>&1 || true
+    nvidia-smi -pl "$PL" >/dev/null 2>&1 || true
+    /usr/local/sbin/cmp50-gpu-vf reset >/dev/null 2>&1   # drop any leftover (miner) offset first
+    /usr/local/sbin/cmp50-gpu-vf video || echo "take: video clock profile FAILED (stock clocks)"
+    for i in $(seq 1 60); do
+      busy=0
+      for u in $(vram_used); do [ "$u" -gt 1500 ] && busy=1; done
+      pgrep -x llama-server >/dev/null && busy=1
+      pgrep -x SRBMiner-MULTI >/dev/null && busy=1
+      [ $busy -eq 0 ] && break
+      sleep 1
+    done
+    echo "take: vram used MiB = $(vram_used)| pl=$(nvidia-smi --query-gpu=power.limit --format=csv,noheader | tr '\n' ' ')"
+    ;;
+  release)
+    for w in $WORKERS; do
+      curl -s -m 30 -X POST "$w/free" -H 'Content-Type: application/json' \
+        -d '{"unload_models": true, "free_memory": true}' >/dev/null 2>&1
+    done
+    sleep 2
+    /usr/local/sbin/cmp50-gpu-vf reset >/dev/null 2>&1 || echo "release: V/F reset FAILED"
+    systemctl start cmp50-gate.service
+    for i in $(seq 1 60); do
+      st=$(curl -s -m 2 http://127.0.0.1:8080/health 2>/dev/null)
+      case "$st" in *MINING*) break;; esac
+      sleep 2
+    done
+    systemctl stop studio-deadman.timer >/dev/null 2>&1
+    sleep 5
+    echo "release: gate=$(curl -s -m 2 http://127.0.0.1:8080/health) miner=$(systemctl is-active cmp50-miner) governor=$(systemctl is-active cmp-idle-governor) vram=$(vram_used)"
+    ;;
+  status)
+    echo "gate=$(curl -s -m 2 http://127.0.0.1:8080/health) miner=$(systemctl is-active cmp50-miner) ai=$(systemctl is-active cmp50-ai) governor=$(systemctl is-active cmp-idle-governor) deadman=$(systemctl is-active studio-deadman.timer) vram=$(vram_used)"
+    ;;
+  *) echo "usage: studio-cards take|release|status"; exit 2;;
+esac
+=== gpu now
+0, 15567 MiB, 100 %
+1, 10351 MiB, 100 %
+=== prod4k.log tail
+GPU1 offsets core/mem (200, 0) sm 1965 mem 7000
+17:28:08 pass C start: g0 91 shots, g1 91 shots
+17:33:03 g1 002 ok SR4K 002 7b tile=1024 src[18,81) 63 frames in 295s
+17:33:27 g0 001 ok SR4K 001 7b tile=1024 src[11,77) 66 frames in 319s
+17:37:19 g1 004 ok SR4K 004 7b tile=1024 src[9,63) 54 frames in 256s
+17:37:31 g0 003 ok SR4K 003 7b tile=1024 src[13,65) 52 frames in 244s
+RECON2_END
+
+[lm.py] RC=0

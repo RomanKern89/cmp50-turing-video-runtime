@@ -1,0 +1,72 @@
+latent_channels 16 latent_dim 3 dtype torch.float16 comp 8 4
+Traceback (most recent call last):
+  File "/home/lmserver/vid1206/bench_vae.py", line 56, in <module>
+    dt, out = dec(tp, ov, bench)
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/lmserver/vid1206/bench_vae.py", line 39, in dec
+    out = vae.decode_tiled(lat, tile_x=tile_px // comp, tile_y=tile_px // comp, overlap=ov_px // comp,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ai/ComfyUI/comfy/sd.py", line 1470, in decode_tiled
+    output = self._decode_tiled_owned(samples, **self._owned_tiled_args(tile_x, tile_y, overlap, tile_t, overlap_t))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ai/ComfyUI/comfy/sd.py", line 1276, in _decode_tiled_owned
+    out = self.first_stage_model.decode_tiled(samples.to(self.vae_dtype).to(self.device), **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py", line 1395, in decode_tiled
+    return tiled_vae(latent, self, tile_size=(tile_h, tile_w),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py", line 141, in tiled_vae
+    tile_out = run(x[:, :, :, y_idx:y_end, x_idx:x_end])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py", line 110, in run
+    out = vae_model.encode(tile) if encode else vae_model.slicing_decode(tile)
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py", line 1330, in slicing_decode
+    emit(self._decode(z_slice, memory_state=MemoryState.ACTIVE, memory_cache=memory_cache))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py", line 1281, in _decode
+    output = self.decoder(z.to(self.device), memory_state=memory_state, memory_cache=memory_cache)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/ai-venv-cu130/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/ai-venv-cu130/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py", line 1253, in forward
+    return _frame_chunked(last, upsample_and_tail, source, self.tail_frames and max(1, self.tail_frames // up.temporal_ratio),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py", line 452, in _frame_chunked
+    outs.append(run(take(i), memory_state if i == 0 else MemoryState.ACTIVE, memory_cache))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py", line 1246, in upsample_and_tail
+    outs = [self._tail(box, state if n == 0 else MemoryState.ACTIVE, cache)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py", line 1218, in _tail
+    source = [up_block.run(source, memory_state, memory_cache)]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py", line 1126, in run
+    return _run_block(self.resnets, self.upsamplers, source, memory_state, memory_cache)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py", line 1093, in _run_block
+    sample = resnet(sample, memory_state, memory_cache)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/ai-venv-cu130/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/ai-venv-cu130/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py", line 1065, in forward
+    hidden_states = self.conv1.fused_norm_conv([input_tensor], self.norm1, memory_state, memory_cache)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py", line 764, in fused_norm_conv
+    return self._ck_buffered(like, shape, memory_state, memory_cache, write_body, residual=residual)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py", line 640, in _ck_buffered
+    return self._ck_taps(like, x_shape, memory_state, memory_cache, write_body, residual, has_memory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py", line 701, in _ck_taps
+    buf = torch.empty((b, c, 1, h + 2 * ph, w + 2 * pw), dtype=like.dtype, device=like.device, memory_format=_CL)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 86.00 MiB. GPU 0 has a total capacity of 19.47 GiB of which 36.31 MiB is free. Process 65714 has 318.00 MiB memory in use. Including non-PyTorch memory, this process has 19.12 GiB memory in use. Of the allocated memory 18.33 GiB is allocated by PyTorch, and 625.72 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

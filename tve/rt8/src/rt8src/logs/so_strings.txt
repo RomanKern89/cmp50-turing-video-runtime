@@ -1,0 +1,80 @@
+allow_sm80_cutlass
+-arch sm_75 -m 64 
+benchmark_cutlass_int8_dequant_config
+benchmark_cutlass_int8_dequant_config: D shape mismatch
+benchmark_cutlass_int8_dequant_config: iterations must be positive
+benchmark_cutlass_int8_dequant_config: K mismatch
+Benchmark one fused CUTLASS INT8 kernel configuration
+cuBLASLt 13.x library not found (requires CUDA 13+): 
+cublasLtCreate
+cublasLtDestroy
+cublasLtMatmul
+cublasLtMatmulAlgoGetHeuristic
+cublasLtMatmulDescCreate
+cublasLtMatmulDescDestroy
+cublasLtMatmulDescSetAttribute
+cublasLtMatmulPreferenceCreate
+cublasLtMatmulPreferenceDestroy
+cublasLtMatmulPreferenceSetAttribute
+cublasLtMatrixLayoutCreate
+cublasLtMatrixLayoutDestroy
+cuBLASLt not available: 
+CUDA kernel laun launch failed: Failed to load symbol: cublasLtCymbol: cublasLtDymbol: cublasLtMatmulDescCreate:atmulDescDestroyatmulDescSetAttratrixLayoutCreatatrixLayoutDestratmulPreferenceCatmulPreferenceDatmulPreferenceSceSetAttribute: atmulAlgoGetHeurcuBLASLt 13.x library not found (requires CUDA 1
+cutlass_fp16_conv3d
+cutlass_fp16_conv3d: input smaller than the filter
+cutlass_fp16_conv3d: stride out of range
+cutlass_fp16_conv3d: strides must be positive
+cutlass_fp16_conv3d: tensor sizes do not match the given shape
+cutlass_fp16_linear
+cutlass_fp16_linear_residual
+cutlass_fp16_linear_residual: residual must be [M, N] fp16
+cutlass_fp16_linear_residual: rscale must be a length-N fp16 vector
+cutlass_int4_dequant
+cutlass_int4_dequant: bias must be empty or a length-N vector in the output dtype
+cutlass_int4_dequant: D shape mismatch
+cutlass_int4_dequant: K mismatch
+cutlass_int4_dequant: K must be divisible by 64
+cutlass_int4_dequant: output dtype does not match out_dtype_code (0=fp32, 1=fp16, 2=bf16)
+cutlass_int4_dequant: ws shape mismatch
+cutlass_int4_dequant: xs shape mismatch
+cutlass_int8_dequant
+cutlass_int8_dequant_residual
+cutlass_int8_dequant_residual: residual must be [M, N] in the output dtype
+cutlass_int8_dequant_residual: rscale must be a length-N vector in the output dtype
+cutlass_int8_selected_config
+cutlass_turing_int4_dequant
+cutlass_turing_int4_dequant: D shape mismatch
+cutlass_turing_int4_dequant: K mismatch
+cutlass_turing_int4_dequant: ws shape mismatch
+cutlass_turing_int4_dequant: xs shape mismatch
+cutlass_turing_int8_dequant
+cutlass_turing_int8_dequant: D shape mismatch
+cutlass_turing_int8_dequant: K mismatch
+cutlass_turing_int8_dequant: ws shape mismatch
+cutlass_turing_int8_dequant: xs shape mismatch
+dequantize_int8_linear
+dequantize_int8_linear only supports N <= INT_MAX
+FP16 GEMM with FP16 accumulators via CUTLASS (D = A @ B^T + bias); false -> caller falls back to cuBLAS.
+HAS_CUBLASLT
+INT4 GEMM + fused rowwise x colwise dequant + bias via CUTLASS; false -> fall back to hand kernel
+INT8 GEMM + fused dequant + bias + per-channel-scaled residual add (D = resid + rscale * (acc * xs * ws + bias)) via CUTLASS; false -> caller falls back
+INT8 GEMM + fused rowwise x colwise dequant + bias via CUTLASS; false -> fall back to cuBLAS
+INT8 GEMM using cuBLASLt IMMA tensor cores (SM >= 7.5)
+int8_linear_m1
+launch_cutlass_fp16_conv3d
+launch_cutlass_fp16_linear
+launch_cutlass_fp16_linear_residual
+launch_cutlass_int4_dequant
+launch_cutlass_int8_dequant
+launch_cutlass_int8_dequant_config
+launch_cutlass_int8_dequant_residual
+launch_cutlass_int8_dequant_strided
+launch_cutlass_turing_int4_dequant
+launch_cutlass_turing_int8_dequant
+launch_dequantize_int8_linear_kernel
+libcublasLt.so
+libcublasLt.so.13
+- sm_75 -m 64 
+The fused INT8 GEMM tile config the shape heuristic picks for (M, N, K); -1 without CUTLASS
+Time a tight loop of one fused CUTLASS INT8 kernel configuration
+_ZN13comfy_cutlass16launch_universalIN7cutlass4gemm6device20GemmUniversalAdapterINS2_6kernel22DefaultGemmWithVisitorIaNS1_6layout8RowMajorELNS1_16ComplexTransformE0ELi16EaNS7_11ColumnMajorELS9_0ELi16EfS8_Li4EifNS1_4arch15OpClassTensorOpENSB_4Sm80ENS2_9GemmShapeILi128ELi128ELi64EEENSE_ILi64ELi64ELi64EEENSE_ILi16ELi8ELi32EEENS1_8epilogue11threadblock13TreeVisitor2xINSJ_15VisitorAuxStoreINSJ_22OutputTileThreadLayoutISF_SG_fLi4ELi1EEEfLNS1_15FloatRoundStyleE2EN4cute5tupleIJlNSP_1CILi1EEElEEEEEJNSK_INSJ_14VisitorComputeINS1_4plusEffLSO_2EvEEJNSK_INSV_INS1_10multipliesEffLSO_2EvEEJNSK_ISX_JNSK_ISZ_JNSK_ISZ_JNSJ_15VisitorAccFetchENSJ_19VisitorColBroadcastISN_fNSQ_IJSS_NSR_ILi0EEEiEEELb1EEEEEENSJ_19VisitorRowBroadcastISN_fNSQ_IJS12_SS_iEEELb1EEEEEES18_EEES18_EEENSJ_14VisitorAuxLoadISN_fST_EEEEEEEENS2_11threadblock30GemmIdentityThreadblockSwizzleILi1EEELi4ENSB_21OpMultiplyAddSaturateELi1EE10SelectBaseIS1I_vEEvEENSI_6fusion6detail19Sm90VisitorImplBaseIJS1E_SU_EE9ArgumentsEaaEEbPKT1_PKT2_RKT0_iiiP11CUstream_st

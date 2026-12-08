@@ -1,0 +1,5 @@
+try:  # S2 (2026-12-08): raw master dump for the ProRes finalizer; never fatal for the nodes above
+    from .prores_async import register as _s2_register
+    _s2_register(NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS)
+except Exception:  # noqa: BLE001
+    LOG.exception("cmp50_turing: S2 node Cmp50ProResRaw not registered")

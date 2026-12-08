@@ -1,0 +1,1 @@
+RESULT down 2.0 outcome=down wall=184.41 latency= queue_calls=1 history_calls=3 files=None msg=GPU1112 worker has not answered for 180 s (crashed?); prompt 3afbb16b-4c69-4542-8c5c-858a43140819 lost. See: journalctl -u comfyui@1112

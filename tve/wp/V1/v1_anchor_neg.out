@@ -1,0 +1,8 @@
+V1 anchor negative controls, reproduced by k1v1-kernel 2026-12-08 ~19:08Z on the PC (tve_patch.py md5 8f6c9c40eb8e24f6870df5857440966d,
+input ref/vae_live_now.py sha256 ca1f7fdb1c843b33... = prod vae.py md5 22b1da26). Inputs and outputs in the session scratchpad (not kept).
+POS  tve_patch.py --in vae_live_now.py --out pos.py -> "TRANSFORM v1 ... sha256 ca1f7fdb... -> 139ab4ead47a1e45..." (= stage/vae_v1.py)
+NEG0 push_frames anchor renamed (def push_framez) -> rc=1, no output file: "V1 anchor found 0 times: '    def push_frames(self, key, frames, keep):..."
+NEG2 V1 edit (2) anchor block present twice      -> rc=1, no output file: "V1 anchor found 2 times: '    if memory_state in (MemoryState.INITIALIZING, MemoryState.ACTIVE):..."
+     (first attempt duplicated only ONE line of that 6-line anchor: rc=0, the anchor was still unique - a test mistake, not a patch defect)
+Server re-check (v1_recheck.sh, /data/ep01/ops4k/V1/recheck_20261208T190857Z): transform of stage/vae_a.py reproducible (cmp identical to
+stage/vae_v1.py, sha256 139ab4ea...); v1_cpu.py against /opt/ai/ComfyUI-dev: V1_CPU ALL_PASS (25 checks, 0 failed), rc 0.

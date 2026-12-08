@@ -1,0 +1,397 @@
+== ops.py 125-260
+    return comfy.model_management.cast_to(weight, input.dtype, input.device, non_blocking=non_blocking, copy=copy)
+
+
+def materialize_meta_param(s, param_keys):
+    for param_key in param_keys:
+        param = getattr(s, param_key, None)
+        if param is not None and getattr(param, "is_meta", False) and not hasattr(param.untyped_storage(), "_comfy_tensor_file_slice"):
+            setattr(s, param_key, torch.nn.Parameter(torch.zeros(param.shape, dtype=param.dtype), requires_grad=param.requires_grad))
+
+
+def vbar_above_watermark(s):
+    # prefetch ring manages residency itself, hands off
+    if getattr(s, "_prefetch", None) is not None:
+        return False
+    vbar, alloc, size = s._v
+    return alloc - vbar.base_addr + size > vbar.get_watermark() * (32 << 20)  # watermark is in VBAR pages
+
+
+# FIXME: add n=1 cache hit fast path
+def cast_modules_with_vbar(comfy_modules, dtype, device, bias_dtype, non_blocking, return_faulted=False):
+    offload_stream = None
+    cast_buffer = None
+    cast_buffer_offset = 0
+    if return_faulted:
+        fully_faulted = all(not getattr(s, param_key + "_function", []) for s in comfy_modules for param_key in ("weight", "bias"))
+
+    def ensure_offload_stream(module, required_size, check_largest):
+        nonlocal offload_stream
+        nonlocal cast_buffer
+
+        if offload_stream is None:
+            offload_stream = comfy.model_management.get_offload_stream(device)
+        if offload_stream is None or not check_largest or len(comfy_modules) != 1:
+            return
+
+        current_size = 0 if cast_buffer is None else cast_buffer.size()
+        if current_size < required_size and module is comfy.model_management.LARGEST_AIMDO_CASTED_WEIGHT[0]:
+            offload_stream = comfy.model_management.get_offload_stream(device)
+            cast_buffer = None
+        if required_size > comfy.model_management.LARGEST_AIMDO_CASTED_WEIGHT[1]:
+            comfy.model_management.LARGEST_AIMDO_CASTED_WEIGHT = (module, required_size)
+
+    def get_cast_buffer(buffer_size):
+        nonlocal offload_stream
+        nonlocal cast_buffer
+        nonlocal cast_buffer_offset
+
+        if buffer_size == 0:
+            return None
+
+        if offload_stream is None:
+            return torch.empty((buffer_size,), dtype=torch.uint8, device=device)
+
+        cast_buffer = comfy.model_management.get_aimdo_cast_buffer(offload_stream, device)
+        buffer = comfy_aimdo.torch.aimdo_to_tensor(cast_buffer.get(buffer_size, cast_buffer_offset), device)
+        cast_buffer_offset += buffer_size
+        return buffer
+
+    for s in comfy_modules:
+        signature = comfy_aimdo.model_vbar.vbar_fault(s._v)
+        resident = comfy_aimdo.model_vbar.vbar_signature_compare(signature, s._v_signature)
+        if return_faulted and (signature is None or not resident):
+            fully_faulted = False
+        prefetch = {
+            "signature": signature,
+            "resident": resident,
+        }
+
+        if resident:
+            s._prefetch = prefetch
+            continue
+
+        materialize_meta_param(s, ["weight", "bias"])
+        xfer_dest = comfy_aimdo.torch.aimdo_to_tensor(s._v, device) if signature is not None else None
+        cast_geometry = comfy.memory_management.tensors_to_geometries([ s.weight, s.bias ])
+        cast_dest = None
+        needs_cast = False
+
+        xfer_source = [ s.weight, s.bias ]
+        fast_disk = s._pin_state["fast_disk"]
+        subset = "weights-fast" if fast_disk else "weights"
+        pin = comfy.pinned_memory.get_pin(s, subset=subset)
+        if pin is None and not fast_disk:
+            loaded_pin = comfy.pinned_memory.get_pin(s, subset="weights-loaded")
+            if loaded_pin is not None or signature is not None:
+                subset = "weights-loaded"
+                pin = loaded_pin
+        if pin is not None:
+            xfer_source = [ pin ]
+
+        for data, geometry in zip([ s.weight, s.bias ], cast_geometry):
+            if data is None:
+                continue
+            if data.dtype != geometry.dtype:
+                needs_cast = True
+                cast_dest = xfer_dest
+                xfer_dest = None
+                break
+
+        dest_size = comfy.memory_management.vram_aligned_size(xfer_source)
+        ensure_offload_stream(s, dest_size if xfer_dest is None else 0, True)
+        if xfer_dest is None:
+            xfer_dest = get_cast_buffer(dest_size)
+
+        def cast_maybe_lowvram_patch(xfer_source, xfer_dest, stream, xfer_dest2=None):
+            if xfer_source is not None:
+                if getattr(xfer_source, "is_lowvram_patch", False):
+                    if xfer_dest is not None:
+                        xfer_source.prepare(xfer_dest, stream, copy=True, commit=False)
+                        xfer_source = [ xfer_dest ]
+                        xfer_dest = xfer_dest2
+                        xfer_dest2 = None
+                    elif xfer_dest2 is not None:
+                        xfer_source.prepare(xfer_dest2, stream, copy=True, commit=False)
+                        return
+                    else:
+                        return
+                comfy.model_management.cast_to_gathered(xfer_source, xfer_dest, non_blocking=non_blocking, stream=stream, r2=xfer_dest2)
+
+        def handle_pin(m, pin, source, dest, subset="weights", size=None):
+            if pin is not None:
+                cast_maybe_lowvram_patch([pin], dest, offload_stream)
+                return
+            if signature is None or not fast_disk or args.high_ram:
+                comfy.pinned_memory.pin_memory(m, subset=subset, size=size)
+                pin = comfy.pinned_memory.get_pin(m, subset=subset)
+            cast_maybe_lowvram_patch(source, pin, offload_stream, xfer_dest2=dest)
+
+        if not isinstance(s, WritableWeight) or s.read_before_write:
+            handle_pin(s, pin, xfer_source, xfer_dest, subset=subset, size=dest_size)
+
+        for param_key in ("weight", "bias"):
+            lowvram_source = getattr(s, param_key + "_lowvram_function", None)
+            if lowvram_source is not None:
+                ensure_offload_stream(s, cast_buffer_offset, False)
+                lowvram_size = lowvram_source.memory_required()
+== model_vbar.py
+import ctypes
+import logging
+
+from . import control
+
+lib = control.lib
+PageoutCallback = ctypes.CFUNCTYPE(ctypes.c_bool, ctypes.c_uint64, ctypes.c_uint64)
+
+# Bindings
+if lib is not None:
+    lib.vbar_allocate.argtypes = [ctypes.c_void_p, ctypes.c_uint64, ctypes.c_int, PageoutCallback]
+    lib.vbar_allocate.restype = ctypes.c_void_p
+
+    lib.vbar_set_watermark_limit.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint64]
+
+    lib.vbar_set_watermark.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint64]
+    lib.vbar_set_watermark.restype = ctypes.c_bool
+
+    lib.vbars_reset_watermark_limits.argtypes = [ctypes.c_void_p]
+
+    lib.vbar_prioritize.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint64]
+
+    lib.vbar_deprioritize.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+
+    lib.vbar_get.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+    lib.vbar_get.restype = ctypes.c_uint64
+
+    lib.vbar_free.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+
+    lib.vbar_fault.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint64, ctypes.c_uint64, ctypes.POINTER(ctypes.c_uint32)]
+    lib.vbar_fault.restype = ctypes.c_int
+
+    lib.vbar_unpin.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint64, ctypes.c_uint64]
+    lib.vbar_unpin.restype = ctypes.c_bool
+
+    lib.vbar_loaded_size.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+    lib.vbar_loaded_size.restype = ctypes.c_size_t
+
+    lib.vbar_free_memory.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint64]
+    lib.vbar_free_memory.restype = ctypes.c_int64
+
+    lib.vbars_analyze.argtypes = [ctypes.c_void_p, ctypes.c_bool]
+    lib.vbars_analyze.restype = ctypes.c_uint64
+
+    lib.vbar_get_nr_pages.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+    lib.vbar_get_nr_pages.restype = ctypes.c_size_t
+
+    lib.vbar_get_watermark.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+    lib.vbar_get_watermark.restype = ctypes.c_size_t
+
+    lib.vbar_get_residency.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint8), ctypes.c_size_t]
+
+class ModelVBAR:
+    def __init__(self, size, device, pageout_callback=None):
+        """The optional callback completes writeback before returning, without reentering VBAR APIs."""
+        def invoke(offset, size):
+            try:
+                pageout_callback(offset, size)
+                return True
+            except BaseException:
+                # ctypes cannot unwind a Python exception through the native caller.
+                logging.exception("VBAR pageout callback failed")
+                return False
+
+        self._pageout_callback = PageoutCallback(invoke) if pageout_callback is not None else PageoutCallback()
+        self._devctx = control.get_devctx(device)
+        self._ptr = lib.vbar_allocate(self._devctx, int(size), device, self._pageout_callback)
+        if not self._ptr:
+            raise MemoryError("VBAR allocation failed")
+        self.device = device
+        self.max_size = size
+        self.offset = 0
+        self.base_addr = lib.vbar_get(self._devctx, self._ptr)
+
+    def prioritize(self, malloc_async_clamp=None):
+        if malloc_async_clamp is None:
+            malloc_async_clamp = ctypes.c_uint64(-1).value
+        lib.vbar_prioritize(self._devctx, self._ptr, malloc_async_clamp)
+
+    def deprioritize(self):
+        lib.vbar_deprioritize(self._devctx, self._ptr)
+
+    def alloc(self, num_bytes):
+        self.offset = (self.offset + 511) & ~511
+
+        if self.offset + num_bytes > self.max_size:
+            raise MemoryError("VBAR OOM")
+
+        alloc = self.base_addr + self.offset
+        self.offset += num_bytes
+        return (self, alloc, num_bytes)
+
+    #define VBAR_PAGE_SIZE (32 << 20)
+
+    #define VBAR_FAULT_SUCCESS      0
+    #define VBAR_FAULT_OOM          1
+    #define VBAR_FAULT_ERROR        2
+
+    def fault(self, alloc, size):
+        offset = alloc - self.base_addr
+        # +2, one for misalignment and one for rounding
+        signature = (ctypes.c_uint32 * (size // (32 * 1024 ** 2) + 2))()
+        res = lib.vbar_fault(self._devctx, self._ptr, offset, size, signature)
+        if res == 0:
+            return signature
+        elif res == 1:
+            return None
+        else:
+            raise RuntimeError(f"Fault failed: {res}")
+
+    def unpin(self, alloc, size):
+        offset = alloc - self.base_addr
+        if not lib.vbar_unpin(self._devctx, self._ptr, offset, size):
+            raise RuntimeError("VBAR unpin failed")
+
+    def loaded_size(self):
+        return lib.vbar_loaded_size(self._devctx, self._ptr)
+
+    def set_watermark_limit(self, size_bytes):
+        lib.vbar_set_watermark_limit(self._devctx, self._ptr, size_bytes)
+
+    def set_watermark(self, size_bytes):
+        if not lib.vbar_set_watermark(self._devctx, self._ptr, size_bytes):
+            raise RuntimeError("VBAR set_watermark failed")
+
+    def free_memory(self, size_bytes):
+        freed = lib.vbar_free_memory(self._devctx, self._ptr, int(size_bytes))
+        if freed < 0:
+            raise RuntimeError("VBAR free_memory failed")
+        return freed
+
+    def get_nr_pages(self):
+        return lib.vbar_get_nr_pages(self._devctx, self._ptr)
+
+    def get_watermark(self):
+        return lib.vbar_get_watermark(self._devctx, self._ptr)
+
+    def get_residency(self):
+        """Returns a list of per-page status flags.
+        Bit 0 (& 1): resident in VRAM
+        Bit 1 (& 2): pinned
+        """
+        nr_pages = self.get_nr_pages()
+        buf = (ctypes.c_uint8 * nr_pages)()
+        lib.vbar_get_residency(self._devctx, self._ptr, buf, nr_pages)
+        return list(buf)
+
+    def close(self):
+        ptr = getattr(self, "_ptr", None)
+        aimdo_lib = getattr(control, "lib", None)
+        if aimdo_lib is not None and ptr:
+            aimdo_lib.vbar_free(self._devctx, ptr)
+            self._ptr = None
+            self._pageout_callback = None
+
+    def __del__(self):
+        self.close()
+
+def vbar_fault(alloc):
+    vbar, offset, size = alloc
+    return vbar.fault(offset, size)
+
+def vbar_unpin(alloc):
+    if alloc is not None:
+        vbar, offset, size = alloc
+        vbar.unpin(offset, size)
+
+def vbar_signature_compare(a, b):
+    if a is None or b is None:
+        return False
+    if len(a) != len(b):
+        raise ValueError(f"Signatures of mismatched length {len(a)} != {len(b)}")
+    return memoryview(a) == memoryview(b)
+
+def vbars_reset_watermark_limits():
+    for devctx in control.devctxs:
+        lib.vbars_reset_watermark_limits(devctx)
+
+def vbars_analyze(device=None):
+    if lib is None or not control.devctxs:
+        return 0
+
+    devctx = control.devctxs[0] if device is None else control.get_devctx(device)
+
+    return lib.vbars_analyze(devctx, False)
+== offload stream / prefetch in ops.py
+124:def cast_to_input(weight, input, non_blocking=False, copy=True):
+125:    return comfy.model_management.cast_to(weight, input.dtype, input.device, non_blocking=non_blocking, copy=copy)
+136:    # prefetch ring manages residency itself, hands off
+137:    if getattr(s, "_prefetch", None) is not None:
+144:def cast_modules_with_vbar(comfy_modules, dtype, device, bias_dtype, non_blocking, return_faulted=False):
+145:    offload_stream = None
+151:    def ensure_offload_stream(module, required_size, check_largest):
+152:        nonlocal offload_stream
+155:        if offload_stream is None:
+156:            offload_stream = comfy.model_management.get_offload_stream(device)
+157:        if offload_stream is None or not check_largest or len(comfy_modules) != 1:
+162:            offload_stream = comfy.model_management.get_offload_stream(device)
+168:        nonlocal offload_stream
+175:        if offload_stream is None:
+178:        cast_buffer = comfy.model_management.get_aimdo_cast_buffer(offload_stream, device)
+188:        prefetch = {
+194:            s._prefetch = prefetch
+225:        ensure_offload_stream(s, dest_size if xfer_dest is None else 0, True)
+242:                comfy.model_management.cast_to_gathered(xfer_source, xfer_dest, non_blocking=non_blocking, stream=stream, r2=xfer_dest2)
+246:                cast_maybe_lowvram_patch([pin], dest, offload_stream)
+251:            cast_maybe_lowvram_patch(source, pin, offload_stream, xfer_dest2=dest)
+259:                ensure_offload_stream(s, cast_buffer_offset, False)
+276:        prefetch["xfer_dest"] = xfer_dest
+277:        prefetch["cast_dest"] = cast_dest
+278:        prefetch["cast_geometry"] = cast_geometry
+279:        prefetch["needs_cast"] = needs_cast
+280:        s._prefetch = prefetch
+283:        return offload_stream, fully_faulted
+284:    return offload_stream
+289:    prefetch = getattr(s, "_prefetch", None)
+291:    if prefetch["resident"]:
+295:        xfer_dest = prefetch["xfer_dest"]
+296:        if prefetch["needs_cast"]:
+297:            cast_dest = prefetch["cast_dest"] if prefetch["cast_dest"] is not None else torch.empty((comfy.memory_management.vram_aligned_size(prefetch["cast_geometry"]),), dtype=torch.uint8, device=device)
+299:                                           comfy.memory_management.interpret_gathered_like(prefetch["cast_geometry"], cast_dest)):
+304:        params = comfy.memory_management.interpret_gathered_like(prefetch["cast_geometry"], xfer_dest)
+307:        if prefetch["signature"] is not None:
+314:        s._v_signature = prefetch["signature"]
+350:    update_weight = prefetch["signature"] is not None
+351:    weight = post_cast(s, "weight", weight, dtype, prefetch["resident"], update_weight)
+== DEFAULT_AIMDO / watermark / reserve in model_management
+877:EXTRA_RESERVED_VRAM = 400 * 1024 * 1024
+879:    EXTRA_RESERVED_VRAM = 600 * 1024 * 1024 #Windows is higher because of the shared vram issue
+881:        EXTRA_RESERVED_VRAM += 100 * 1024 * 1024
+884:    EXTRA_RESERVED_VRAM = args.reserve_vram * 1024 * 1024 * 1024
+885:    logging.debug("Reserving {}MB vram for other applications.".format(EXTRA_RESERVED_VRAM / (1024 * 1024)))
+888:    return EXTRA_RESERVED_VRAM
+1373:NUM_STREAMS = 0
+1375:    NUM_STREAMS = args.async_offload
+1379:        NUM_STREAMS = 2
+1382:    NUM_STREAMS = 0
+1384:if NUM_STREAMS > 0:
+1385:    logging.info("Using async weight offloading with {} streams".format(NUM_STREAMS))
+1403:STREAM_AIMDO_CAST_BUFFERS = {}
+1404:LARGEST_AIMDO_CASTED_WEIGHT = (None, 0)
+1407:DEFAULT_AIMDO_CAST_BUFFER_RESERVATION_SIZE = 16 * 1024 ** 3
+1446:    cast_buffer = STREAM_AIMDO_CAST_BUFFERS.get(offload_stream, None)
+1448:        cast_buffer = comfy_aimdo.vram_buffer.VRAMBuffer(DEFAULT_AIMDO_CAST_BUFFER_RESERVATION_SIZE, device.index)
+1449:        STREAM_AIMDO_CAST_BUFFERS[offload_stream] = cast_buffer
+1454:    global LARGEST_AIMDO_CASTED_WEIGHT
+1457:    LARGEST_AIMDO_CASTED_WEIGHT = (None, 0)
+1458:    for offload_stream in set(STREAM_CAST_BUFFERS) | set(STREAM_AIMDO_CAST_BUFFERS):
+1490:    STREAM_AIMDO_CAST_BUFFERS.clear()
+1493:def get_offload_stream(device):
+1495:    if NUM_STREAMS == 0:
+1510:        for k in range(NUM_STREAMS):
+1520:        for k in range(NUM_STREAMS):
+1532:        for k in range(NUM_STREAMS):
+1543:    if NUM_STREAMS == 0:
+1656:def pinned_hostbuf_size(size):
+R7_DONE
+
+[lm.py] RC=0

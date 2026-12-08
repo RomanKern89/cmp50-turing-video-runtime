@@ -1,0 +1,140 @@
+BUILD tve_conv_v5.cubin rc=0 defines: 
+Compiling entry function 'tve5c_conv3x3_we' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 236 registers, used 1 barriers, 49152 bytes smem, 456 bytes cmem[0]
+Compiling entry function 'tve5c_conv3x3_w' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 236 registers, used 1 barriers, 49152 bytes smem, 456 bytes cmem[0]
+Compiling entry function 'tve5c_conv3x3_e' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 248 registers, used 1 barriers, 32768 bytes smem, 456 bytes cmem[0]
+Compiling entry function 'tve5c_conv3x3' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 250 registers, used 1 barriers, 32768 bytes smem, 456 bytes cmem[0]
+Compiling entry function 'tve5_conv3x3_we' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 234 registers, used 1 barriers, 49152 bytes smem, 456 bytes cmem[0]
+Compiling entry function 'tve5_conv3x3_w' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 234 registers, used 1 barriers, 49152 bytes smem, 456 bytes cmem[0]
+Compiling entry function 'tve5_conv3x3_e' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 250 registers, used 1 barriers, 32768 bytes smem, 456 bytes cmem[0]
+Compiling entry function 'tve5_conv3x3' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 252 registers, used 1 barriers, 32768 bytes smem, 456 bytes cmem[0]
+BUILD v4_rebuild.cubin rc=0 defines: 
+Compiling entry function 'tve_conv3x3_we' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 236 registers, used 1 barriers, 49152 bytes smem, 456 bytes cmem[0]
+Compiling entry function 'tve_conv3x3_w' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 236 registers, used 1 barriers, 49152 bytes smem, 456 bytes cmem[0]
+Compiling entry function 'tve_conv3x3_e' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 248 registers, used 1 barriers, 32768 bytes smem, 456 bytes cmem[0]
+Compiling entry function 'tve_conv3x3' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 250 registers, used 1 barriers, 32768 bytes smem, 456 bytes cmem[0]
+BUILD v5_order0.cubin rc=0 defines: -DTVE_MMA_ORDER=0
+Compiling entry function 'tve5c_conv3x3_we' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 236 registers, used 1 barriers, 49152 bytes smem, 456 bytes cmem[0]
+Compiling entry function 'tve5c_conv3x3_w' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 236 registers, used 1 barriers, 49152 bytes smem, 456 bytes cmem[0]
+Compiling entry function 'tve5c_conv3x3_e' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 248 registers, used 1 barriers, 32768 bytes smem, 456 bytes cmem[0]
+Compiling entry function 'tve5c_conv3x3' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 250 registers, used 1 barriers, 32768 bytes smem, 456 bytes cmem[0]
+Compiling entry function 'tve5_conv3x3_we' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 234 registers, used 1 barriers, 49152 bytes smem, 456 bytes cmem[0]
+Compiling entry function 'tve5_conv3x3_w' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 234 registers, used 1 barriers, 49152 bytes smem, 456 bytes cmem[0]
+Compiling entry function 'tve5_conv3x3_e' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 250 registers, used 1 barriers, 32768 bytes smem, 456 bytes cmem[0]
+Compiling entry function 'tve5_conv3x3' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 252 registers, used 1 barriers, 32768 bytes smem, 456 bytes cmem[0]
+BUILD v5_kswap.cubin rc=0 defines: -DTVE_MMA_ORDER=2
+Compiling entry function 'tve5c_conv3x3_we' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 236 registers, used 1 barriers, 49152 bytes smem, 456 bytes cmem[0]
+Compiling entry function 'tve5c_conv3x3_w' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 236 registers, used 1 barriers, 49152 bytes smem, 456 bytes cmem[0]
+Compiling entry function 'tve5c_conv3x3_e' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 248 registers, used 1 barriers, 32768 bytes smem, 456 bytes cmem[0]
+Compiling entry function 'tve5c_conv3x3' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 250 registers, used 1 barriers, 32768 bytes smem, 456 bytes cmem[0]
+Compiling entry function 'tve5_conv3x3_we' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 234 registers, used 1 barriers, 49152 bytes smem, 456 bytes cmem[0]
+Compiling entry function 'tve5_conv3x3_w' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 234 registers, used 1 barriers, 49152 bytes smem, 456 bytes cmem[0]
+Compiling entry function 'tve5_conv3x3_e' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 250 registers, used 1 barriers, 32768 bytes smem, 456 bytes cmem[0]
+Compiling entry function 'tve5_conv3x3' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 252 registers, used 1 barriers, 32768 bytes smem, 456 bytes cmem[0]
+BUILD tve_ladder.cubin rc=0 defines: 
+Compiling entry function 'ladder_r5' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 252 registers, used 1 barriers, 32768 bytes smem, 464 bytes cmem[0]
+Compiling entry function 'ladder_r4b' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 250 registers, used 1 barriers, 32768 bytes smem, 464 bytes cmem[0]
+Compiling entry function 'ladder_r4a' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 247 registers, used 1 barriers, 32768 bytes smem, 464 bytes cmem[0]
+Compiling entry function 'ladder_r3' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 242 registers, used 1 barriers, 32768 bytes smem, 464 bytes cmem[0]
+Compiling entry function 'ladder_r2' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 235 registers, used 1 barriers, 32768 bytes smem, 464 bytes cmem[0]
+Compiling entry function 'ladder_r1' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 201 registers, used 1 barriers, 32768 bytes smem, 464 bytes cmem[0]
+Compiling entry function 'ladder_r0b' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 162 registers, used 1 barriers, 32768 bytes smem, 464 bytes cmem[0]
+Compiling entry function 'ladder_r0' for 'sm_75'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+Used 162 registers, used 1 barriers, 32768 bytes smem, 464 bytes cmem[0]
+== kernels per cubin
+tve_conv_v5.cubin: tve5c_conv3x3 tve5c_conv3x3_e tve5c_conv3x3_w tve5c_conv3x3_we tve5_conv3x3 tve5_conv3x3_e tve5_conv3x3_w tve5_conv3x3_we 
+v4_rebuild.cubin: tve_conv3x3 tve_conv3x3_e tve_conv3x3_w tve_conv3x3_we 
+v5.cubin: tve5c_conv3x3 tve5c_conv3x3_e tve5c_conv3x3_w tve5c_conv3x3_we tve5_conv3x3 tve5_conv3x3_e tve5_conv3x3_w tve5_conv3x3_we 
+v5_kswap.cubin: tve5c_conv3x3 tve5c_conv3x3_e tve5c_conv3x3_w tve5c_conv3x3_we tve5_conv3x3 tve5_conv3x3_e tve5_conv3x3_w tve5_conv3x3_we 
+v5_order0.cubin: tve5c_conv3x3 tve5c_conv3x3_e tve5c_conv3x3_w tve5c_conv3x3_we tve5_conv3x3 tve5_conv3x3_e tve5_conv3x3_w tve5_conv3x3_we 
+tve_ladder.cubin: ladder_r0 ladder_r0b ladder_r1 ladder_r2 ladder_r3 ladder_r4a ladder_r4b ladder_r5 
+== v4 rebuild vs installed v4 cubin (same toolchain and flags -> same bytes expected)
+8c72467bbda48650ce80243f6e7149ef  /home/lmserver/tve4/tve_conv.cubin
+8c72467bbda48650ce80243f6e7149ef  /data/ep01/ops4k/K1/cubin/v4_rebuild.cubin
+8c72467bbda48650ce80243f6e7149ef  /opt/ai/ComfyUI/comfy/ldm/seedvr/tve_conv.cubin
+V4_REBUILD_IDENTICAL
+== md5
+b901ce8ab344710644e5cab7f3141cc1  /home/lmserver/tve5/tve_conv_v5.cu
+384df187a481c690ce9065772d4ed628  /home/lmserver/tve5/tve_ladder.cu
+187b01dc3aee520f679a2d9863302ab3  /home/lmserver/tve5/tve.py
+md5sum: /home/lmserver/tve5/tve_bench5.py: No such file or directory
+c7561fb5a04b71d93af4d883262f79d0  /home/lmserver/tve5/build5.sh
+2e4a84a164a2ba94ca1b4cbb9e9a509b  /home/lmserver/tve5/tve_conv_v5.cubin
+ce9945e578ce76e5366f82f7db70e9e9  /home/lmserver/tve5/tve_ladder.cubin
+8c72467bbda48650ce80243f6e7149ef  /data/ep01/ops4k/K1/cubin/v4_rebuild.cubin
+2e4a84a164a2ba94ca1b4cbb9e9a509b  /data/ep01/ops4k/K1/cubin/v5.cubin
+5c646a005ebbb2e1b6f97bda50a5b9e3  /data/ep01/ops4k/K1/cubin/v5_kswap.cubin
+17ced3d981ac0a8da0c84235d7b0e6c7  /data/ep01/ops4k/K1/cubin/v5_order0.cubin
+BUILD5_OK
+
+[lm.py] RC=0

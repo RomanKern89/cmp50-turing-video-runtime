@@ -1,0 +1,14 @@
+WARNING:root:CMP50 TVE UPFOLD on: upfold-1 round=sum kernel=False
+video (1, 3, 5, 256, 448) from /data/ep01/ops4k/RT6/real_still.png (471, 264)
+latent (1, 16, 2, 32, 56) encode 22s
+decode 53s, out (1, 3, 5, 256, 448), round-trip PSNR 32.6 dB (sanity: real content survives the VAE)
+up_blocks.0 input (512, 2, 32, 56) state DISABLED via run, std 0.506, crop (512, 2, 24, 40)
+FP16  REAL-ACT up_blocks.0               floor 2.07e-04 | out: unfolded 2.168e-04 folded 2.258e-04 (x1.042) | int: unfolded 6.340e-05 folded 8.942e-05 (x1.410) | pat: unfolded 1.2e-06 folded 2.6e-05 | max: 9.09e-03 / 9.37e-03 | psnr 97.7 / 97.3 dB | |Wc|max 0.743 sub 3.7e-03 ftz 2.2e-06
+FP16s REAL-ACT up_blocks.0               sum-preserving rounding: out 2.201e-04 (x1.015 vs unfolded) int 7.373e-05 (x1.163) pat 1.1e-05 max 8.45e-03
+up_blocks.1 input (512, 1, 64, 112) state ACTIVE via run, std 1.777, crop (512, 1, 24, 40)
+FP16  REAL-ACT up_blocks.1               floor 2.08e-04 | out: unfolded 2.215e-04 folded 2.360e-04 (x1.066) | int: unfolded 7.742e-05 folded 1.121e-04 (x1.448) | pat: unfolded 2.0e-06 folded 7.4e-05 | max: 1.72e-02 / 2.15e-02 | psnr 90.5 / 90.0 dB | |Wc|max 0.41 sub 1.5e-03 ftz 4.8e-07
+FP16s REAL-ACT up_blocks.1               sum-preserving rounding: out 2.205e-04 (x0.996 vs unfolded) int 7.469e-05 (x0.965) pat 2.8e-05 max 1.74e-02
+up_blocks.2 input (256, 1, 128, 224) state ACTIVE via run, std 3.537, crop (256, 1, 24, 40)
+FP16  REAL-ACT up_blocks.2               floor 2.08e-04 | out: unfolded 2.220e-04 folded 2.407e-04 (x1.085) | int: unfolded 7.691e-05 folded 1.211e-04 (x1.575) | pat: unfolded 1.8e-06 folded 8.4e-05 | max: 2.93e-02 / 3.64e-02 | psnr 91.3 / 90.6 dB | |Wc|max 0.792 sub 1.2e-03 ftz 1.9e-06
+FP16s REAL-ACT up_blocks.2               sum-preserving rounding: out 2.199e-04 (x0.991 vs unfolded) int 7.079e-05 (x0.920) pat 3.1e-05 max 2.93e-02
+FOLD_REAL_DONE

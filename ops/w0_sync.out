@@ -1,0 +1,71 @@
+
+prod tree before: 0 entries newer than gpuwin.sh (excl. temp/input/output)
+22b1da260ebdfb472168c807a8c14116  /opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py
+87b268ec56e084b399d4b3d7a8976807  /opt/ai/ComfyUI/main.py
+2026-12-08T17:54:20Z [devcomfy] sync /opt/ai/ComfyUI -> /opt/ai/ComfyUI-dev: 171222730 B to copy (models/input/output/temp excluded), 186125148160 B free on /opt/ai
+2026-12-08T17:54:21Z [devcomfy] verify: rsync dry-run against prod reports 0 differences
+2026-12-08T17:54:21Z [devcomfy] models -> /opt/ai/ComfyUI/models; input -> /opt/ai/ComfyUI/input; output, temp: own dirs
+87b268ec56e084b399d4b3d7a8976807  /opt/ai/ComfyUI/main.py
+87b268ec56e084b399d4b3d7a8976807  /opt/ai/ComfyUI-dev/main.py
+22b1da260ebdfb472168c807a8c14116  /opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py
+22b1da260ebdfb472168c807a8c14116  /opt/ai/ComfyUI-dev/comfy/ldm/seedvr/vae.py
+2026-12-08T17:54:21Z [devcomfy] dev tree size (symlinks not followed): 170M, 2101 files
+2026-12-08T17:54:21Z [devcomfy] SYNC OK
+sync rc=0
+total 872
+drwxr-xr-x 25 root root   4096 Dec  8 17:54 .
+drwxr-xr-x 15 root root   4096 Dec  8 17:54 ..
+drwxr-xr-x  7 root root   4096 Nov  2 10:32 .ci
+-rw-r--r--  1 root root   6169 Nov  2 10:32 .coderabbit.yaml
+drwxr-xr-x  7 root root   4096 Dec  6 21:20 .git
+-rw-r--r--  1 root root    112 Nov  2 10:32 .gitattributes
+drwxr-xr-x  6 root root   4096 Nov  2 10:32 .github
+-rw-r--r--  1 root root    400 Nov  2 10:32 .gitignore
+-rw-r--r--  1 root root   3440 Nov  2 10:32 .spectral.yaml
+-rw-r--r--  1 root root  25622 Nov  2 10:32 AGENTS.md
+-rw-r--r--  1 root root    162 Nov  2 10:32 CODEOWNERS
+-rw-r--r--  1 root root   1882 Nov  2 10:32 CONTRIBUTING.md
+-rw-r--r--  1 root root    139 Dec  8 17:54 DEV_COPY.txt
+-rw-r--r--  1 root root  35149 Nov  2 10:32 LICENSE
+-rw-r--r--  1 root root   7792 Nov  2 10:32 QUANTIZATION.md
+-rw-r--r--  1 root root  29314 Nov  2 10:32 README.md
+-rw-r--r--  1 root root   3522 Nov  2 10:32 SECURITY.md
+drwxr-xr-x  2 root root   4096 Nov  2 10:37 __pycache__
+-rw-r--r--  1 root root     24 Nov  2 10:32 agent_requirements.txt
+-rw-r--r--  1 root root   3230 Nov  2 10:32 alembic.ini
+drwxr-xr-x  3 root root   4096 Nov  2 10:32 alembic_db
+drwxr-xr-x  6 root root   4096 Nov  2 10:37 api_server
+drwxr-xr-x  5 root root   4096 Nov  2 10:37 app
+drwxr-xr-x  3 root root  12288 Nov  2 10:32 blueprints
+drwxr-xr-x 16 root root   4096 Nov  2 10:32 comfy
+drwxr-xr-x 11 root root   4096 Nov  2 10:37 comfy_api
+drwxr-xr-x  5 root root   4096 Nov  2 10:37 comfy_api_nodes
+drwxr-xr-x  3 root root   4096 Nov  2 10:37 comfy_config
+drwxr-xr-x  3 root root   4096 Nov  2 10:37 comfy_execution
+drwxr-xr-x  9 root root  12288 Nov  2 10:37 comfy_extras
+-rw-r--r--  1 root root    128 Nov  2 10:32 comfyui_version.py
+-rw-r--r--  1 root root   4182 Nov  2 10:32 cuda_malloc.py
+drwxr-xr-x  6 root root   4096 Dec  6 21:32 custom_nodes
+-rw-r--r--  1 root root  10184 Nov  2 10:32 default_workflow.json
+-rw-r--r--  1 root root  64710 Nov  2 10:32 execution.py
+-rw-r--r--  1 root root    329 Nov 12 20:29 extra_model_paths.yaml
+-rw-r--r--  1 root root   2418 Nov  2 10:32 extra_model_paths.yaml.example
+-rw-r--r--  1 root root  23492 Nov  2 10:32 folder_paths.py
+-rw-r--r--  1 root root    366 Nov  2 10:32 hook_breaker_ac10a0.py
+lrwxrwxrwx  1 root root     21 Dec  8 17:54 input -> /opt/ai/ComfyUI/input
+-rw-r--r--  1 root root   6330 Nov  2 10:32 latent_preview.py
+-rw-r--r--  1 root root  30770 Nov  2 10:32 main.py
+-rw-r--r--  1 root root     23 Nov  2 10:32 manager_requirements.txt
+drwxr-xr-x  3 root root   4096 Nov  2 10:37 middleware
+lrwxrwxrwx  1 root root     22 Dec  8 17:54 models -> /opt/ai/ComfyUI/models
+-rw-r--r--  1 root root   3188 Nov  2 10:32 node_helpers.py
+-rw-r--r--  1 root root 109650 Nov  2 10:32 nodes.py
+-rw-r--r--  1 root root 245491 Nov  2 10:32 openapi.yaml
+drwxr-xr-x  2 root root   4096 Dec  8 17:54 output
+prod tree after: 0 entries newer than gpuwin.sh (excl. temp/input/output)
+22b1da260ebdfb472168c807a8c14116  /opt/ai/ComfyUI/comfy/ldm/seedvr/vae.py
+87b268ec56e084b399d4b3d7a8976807  /opt/ai/ComfyUI/main.py
+Filesystem             Size  Used Avail Use% Mounted on
+/dev/mapper/lmvg-root  393G  212G  174G  55% /
+
+[lm.py] RC=0

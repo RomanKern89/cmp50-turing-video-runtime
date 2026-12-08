@@ -1,0 +1,14 @@
+RT6 gate 20261208-192554: torch 2.5.1+cu121, NVIDIA GeForce RTX 3070 (46 SMs), CUDA_VISIBLE_DEVICES=0, nvidia-smi id 0, parts ['kernel', 'fold'] SMALL; v5 ../wp/RT6/data/v5_sm86.cubin; v6 ../wp/RT6/data/tve_conv_v6_sm86.cubin
+K 128->128 kt=1   37x 101 res=1 r0 | equal ALL | neg {'tap_swap_equal': False, 'shift_equal': False} | v5 19.3 TF v6 18.3 TF (x0.946) @ 2025/2035 MHz 87/113 W cap 100% | v6 9.0 TF/GHz 19% peak | PASS
+K 256->256 kt=3   45x  77 res=1 r1 | equal ALL | neg - | v5 22.7 TF v6 23.3 TF (x1.023) @ 1911/1920 MHz 124/124 W cap 100% | v6 12.1 TF/GHz 26% peak | PASS
+K 128->128 kt=3   64x  96 res=0 r0 | equal ALL | neg {'tap_swap_equal': False, 'shift_equal': False} | v5 21.0 TF v6 21.2 TF (x1.009) @ 1966/1990 MHz 124/124 W cap 100% | v6 10.6 TF/GHz 23% peak | PASS
+== part kernel PASS in 17 s
+Traceback (most recent call last):
+  File "G:\PearlCoin\cmp50-studio\tve\rt6\rt6_gate.py", line 548, in <module>
+    ok, data = fn()
+  File "G:\PearlCoin\cmp50-studio\tve\rt6\rt6_gate.py", line 318, in part_fold
+    from safetensors.torch import load_file
+ModuleNotFoundError: No module named 'safetensors'
+== part fold FAIL in 0 s
+json ../wp/RT6/smoke\gate_20261208-192554_small.json
+RT6_SMOKE_ONLY (small; not a gate) RT6_GATE_FAIL fold

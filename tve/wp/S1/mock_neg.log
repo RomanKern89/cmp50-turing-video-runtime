@@ -1,0 +1,8 @@
+== NEG1 naive: /queue every poll, lost after ~3 polls (must give false lost on gap 2.0)
+RESULT gap 3.2 2.0 outcome=lost wall=4.57 latency= queue_calls=9 history_calls=9 files=None msg=GPU1112 worker lost prompt d3dfe634-6f84-4c1b-ab22-6807d9d7d32f (not queued, no history): the worker crashed or was restarted. See: journalctl -u comfyui@1112
+RESULT ok 30 outcome=ok wall=30.28 latency=0.260 queue_calls=59 history_calls=60 files=['/data/comfy-out/1112\\ep01sr\\001_sr7b_g0_00001_.mov'] msg=
+== NEG2 lost detection disabled -> must be timeout, not lost
+RESULT lost 3.2 outcome=timeout wall=20.11 latency= queue_calls=7 history_calls=40 files=None msg=timeout after 20s (prompt c87cb6d5-65a9-458c-ae68-6f4b58a878a9 still queued/running on GPU1112)
+== NEG3 patch text absent must abort
+patch text not found: 'no_such_text'
+rc=1

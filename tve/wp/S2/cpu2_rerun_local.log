@@ -1,0 +1,55 @@
+
+start 2026-12-08T19:25:01Z load 4.25 3.89 4.75 18/782 1125394
+md5 node 68578a4929952b039487726b903534d5 sr4k 44ba49a5cc653791e37e5f0d2cbd8c63 verify 45f553a88a9e34ef4f63df7004c799bf
+CHECK C1 (u+0.5)/65535 -> stock quantizer == u for all 65536 u               PASS  mismatches 0
+CHECK C1 NEG (u-0.5)/65535 must lose values (the check can fail)             PASS  mismatches 65535
+CHECK C2 node interface images/fps/path + hidden prompt/extra_pnginfo, output node PASS  {'required': {'images': ('IMAGE',), 'fps': ('FLOAT', {'default': 60.0, 'min': 1.0, 'max': 240.0, 'step': 1.0}), 'path': ('STRING', {'default': '/dev/shm/cmp50sr/master', 'tooltip': 'Raw base path in /dev/shm/cmp50sr; <path>.json is written last.'})}, 'hidden': {'prompt': 'PROMPT', 'extra_pnginfo': 'EXTRA_PNGIN
+CHECK C2 NEG dump refuses relative path                                      PASS  Cmp50ProResRaw: path must be absolute, got 'rel/x'
+CHECK C2 NEG dump refuses outside roots path                                 PASS  Cmp50ProResRaw: '/tmp/x' is not inside CMP50_RAW_ROOTS ['/dev/shm/cmp50sr_t2']
+CHECK C2 NEG dump refuses bad name path                                      PASS  Cmp50ProResRaw: bad file name 'a b' (allowed [A-Za-z0-9_.-])
+CHECK C2 NEG dump refuses 4-channel images                                   PASS  Cmp50ProResRaw: images must be [N,H,W,3] with N >= 1 (alpha is not supported), got (2, 16, 32, 4)
+CHECK C3 real19 node.run -> sidecar frames 19, metadata as SaveVideo         PASS  {'frames': 19, 'dump_seconds': 0.632, 'dump_s_per_frame': 0.0333, 'bytes': 420249600}
+CHECK C3 real19 finalizer rc 0: sr.mov, win.json last, raw + job removed     PASS  rc=0 win={'test': True, 'encode_seconds': 12.1, 'dump_seconds': 0.632, 'finalized_utc': '2026-12-08T19:25:25Z', 'finalizer': 's2-raw-2'} log=
+CHECK C3 real19 job_state after success = none                               PASS  ('none', None, '')
+CHECK C3 real19 bitstream identical (packet md5, 19 packets)                 PASS  [19, 19, 0]
+CHECK C3 real19 ffprobe fields identical (pix_fmt, profile, tags, rate)      PASS  {'codec_name': 'prores', 'profile': '4444', 'codec_tag_string': 'ap4h', 'width': 2560, 'height': 1440, 'pix_fmt': 'yuv444p12le', 'color_space': 'bt709', 'color_transfer': 'iec61966-2-1', 'color_primaries': 'bt709', 'r_frame_rate': '60/1', 'bits_per_raw_sample': '12', 'nb_read_packets': '19'}
+CHECK C3 real19 decoded frames identical (framemd5)                          PASS  [19, 19]
+CHECK C3 real19 whole file md5 identical (same metadata too)                 PASS  ['2e29e426ab22', '2e29e426ab22', 'stock encode 9.4s, finalizer encode 12.1s']
+CHECK C3 rand6 node.run -> sidecar frames 6, metadata as SaveVideo           PASS  {'frames': 6, 'dump_seconds': 0.231, 'dump_s_per_frame': 0.0385, 'bytes': 132710400}
+CHECK C3 rand6 finalizer rc 0: sr.mov, win.json last, raw + job removed      PASS  rc=0 win={'test': True, 'encode_seconds': 34.3, 'dump_seconds': 0.231, 'finalized_utc': '2026-12-08T19:26:35Z', 'finalizer': 's2-raw-2'} log=
+CHECK C3 rand6 job_state after success = none                                PASS  ('none', None, '')
+CHECK C3 rand6 bitstream identical (packet md5, 6 packets)                   PASS  [6, 6, 0]
+CHECK C3 rand6 ffprobe fields identical (pix_fmt, profile, tags, rate)       PASS  {'codec_name': 'prores', 'profile': '4444', 'codec_tag_string': 'ap4h', 'width': 2560, 'height': 1440, 'pix_fmt': 'yuv444p12le', 'color_space': 'bt709', 'color_transfer': 'iec61966-2-1', 'color_primaries': 'bt709', 'r_frame_rate': '60/1', 'bits_per_raw_sample': '12', 'nb_read_packets': '6'}
+CHECK C3 rand6 decoded frames identical (framemd5)                           PASS  [6, 6]
+CHECK C3 rand6 whole file md5 identical (same metadata too)                  PASS  ['616fa080908f', '616fa080908f', 'stock encode 31.6s, finalizer encode 34.3s']
+CHECK C3 NEG altered frame 3 -> exactly that packet differs                  PASS  [0, 6]
+CHECK C4 dump 72 frames 2560x1440: s/frame <= 0.08                           PASS  dump 2.24s = 0.0311 s/frame (sidecar 0.0311), 711 MB/s
+CHECK C5 NEG raw one frame short -> rc 4, ENCODE_FAILED, raw kept, no sr.mov/.part, job kept PASS  rc=4 reason=RuntimeError: raw file does not hold the expected master: 110592000 bytes (= 5.000 frames of 2560x1440), sidecar 6 frames, expected 6
+CHECK C5 job_state = failed                                                  PASS  ('failed', {'version': 1, 'key': 'short', 'gpu': 9, 'raw': '/dev/shm/cmp50sr_t2/t2_short.rgb48', 'raw_json': '/dev/shm/cmp50sr_t2/t2_short.json', 'out': '/data/ep01/ops4k/S2/cpu2/root/short/sr.mov', 'expect_frames': 6, 'unit': 'inline', 'launched_utc': '2026-12-08T19:27:15Z', 'launched_ts': 1796758035.9794862, 'comf
+CHECK C6 NEG SIGTERM mid-encode -> ENCODE_FAILED rc 143 by the finalizer, raw kept, no sr.mov/.part PASS  running state active; grown=True gone=True marker=_Terminated: signal 15
+CHECK C6 job_state while running = active, after = failed                    PASS  ['active', 'failed']
+CHECK C7 NEG SIGKILL mid-encode -> no marker, job_state dead, raw kept, no sr.mov (.part left) PASS  running active; after ('dead',); part True
+CHECK C7 sr4k.async_state on the dead job: render (None), warned, marker+job+raw cleaned PASS  ['SR4K_WARN 901 ENCODE_FAILED (finalizer gone without a result): rendering again', 'SR4K_CLEAN 901 removed old raw /dev/shm/cmp50sr_t2/t2_kill_SIGKILL.rgb48', 'SR4K_CLEAN 901 removed old raw /dev/shm/cmp50sr_t2/t2_kill_SIGKILL.json', 'SR4K_CLEAN 901 removed sr.mov.part']
+CHECK C8 async_state with the lock held -> in progress                       PASS  finalizer active (lock held)
+CHECK C8 sr4k.py async on a shot with a live finalizer -> 'SKIP 040 in progress', no graph PASS  SR4K_ASYNC_FALLBACK all: worker :8190 has no Cmp50ProResRaw (not restarted?) -> sync
+CHECK C8 sr4k.py sync on a shot with a live finalizer -> 'SKIP 040 in progress', no graph PASS  SKIP 040 in progress: finalizer active (lock held)
+CHECK C8 NEG same shot after the holder died (old launch, no unit) -> dead   PASS  ('dead', {'unit': 'sr4kfin-nonexistent-1', 'launched_ts': 1796757143.4416885}, 'job file without a live finalizer (unit sr4kfin-nonexistent-1: inactive)')
+CHECK C9 verify_masters on a complete shot -> PASS rc 0                      PASS  VERIFY PASS: 1 shots, 0 with problems, 0 global problems (root /data/ep01/ops4k/S2/cpu2/vroot, chunk 21/1, model 7b)
+CHECK C9 NEG master with one frame dropped -> FAIL                           PASS  SHOT 901: sr.mov has 18 frames, window [0, 7] needs 19
+CHECK C9 NEG ENCODE_FAILED marker -> FAIL                                    PASS  SHOT 901: async master failed: test
+CHECK C9 NEG live finalizer (lock held) -> FAIL                              PASS  SHOT 901: async master active: lock held
+CHECK C9 NEG dead job (no marker) -> FAIL (reported dead)                    PASS  SHOT 901: async master dead: job file without a live finalizer (unit x: inactive)
+CHECK C9 --mark-dead writes ENCODE_FAILED for the dead job                   PASS  : async master failed: marked: job file without a live finalizer (unit x: inactive)
+CHECK C9 NEG leftover raw file in the raw dir -> FAIL (global)               PASS  GLOBAL: raw dir /dev/shm/cmp50sr_t2 not empty: orphan.rgb48
+CHECK C9 clean again -> PASS                                                 PASS  VERIFY PASS: 1 shots, 0 with problems, 0 global problems (root /data/ep01/ops4k/S2/cpu2/vroot, chunk 21/1, model 7b)
+CHECK C10 over the byte limit, no finalizer active -> sync fallback at once  PASS  [[], 'raw 1.5 GB (max 1.0), /dev/shm free 65.2 GB (need 2 x 0.0), no active finalizer']
+CHECK C10 over the limit with a finalizer active -> waits WAIT_MAX then sync PASS  ['raw 1.5 GB (max 1.0), /dev/shm free 65.2 GB (need 2 x 0.0), waited 6s', 6.0]
+CHECK C10 raw freed while waiting -> goes on async (None) after ~3 s         PASS  [None, 4.0]
+CHECK C10 free /dev/shm < 2 x shot dump -> waits (finalizer active) then sync PASS  ['raw 0.0 GB (max 1.0), /dev/shm free 65.2 GB (need 2 x 40.0), no active finalizer', 30.2]
+CHECK C11 NEG lock held by another finalizer -> rc 75 after ~15 s, no marker, job + raw untouched PASS  rc=75 15.1s
+CHECK C11 same job after the holder is gone -> rc 0                          PASS  0
+CHECK C12 raw test dir empty at the end (no leaks from finalizers)           PASS  []
+S2_CPU2 PASS 48/48
+rc=0
+
+[lm.py] RC=0

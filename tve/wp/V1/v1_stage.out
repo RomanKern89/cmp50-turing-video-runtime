@@ -1,0 +1,47 @@
+sha OK   /data/ep01/ops4k/V1/stage/vae_a.py
+sha OK   /data/ep01/ops4k/V1/stage/tve_rt.py
+sha OK   /data/ep01/ops4k/V1/stage/tve_conv.cubin
+
+TRANSFORM v1: /data/ep01/ops4k/V1/stage/vae_a.py -> /data/ep01/ops4k/V1/stage/vae_v1.py  sha256 ca1f7fdb1c843b33877977b11dc33f8af0b2f6268f07e2e7d88803a5d5949ae8 -> 139ab4ead47a1e4525286710c815f0e87e7a0476b457cc0c6916099a4de09d3a
+sha OK   /data/ep01/ops4k/V1/stage/vae_v1.py
+TRANSFORM nothing: /data/ep01/ops4k/V1/stage/vae_a.py -> /data/ep01/ops4k/V1/stage/vae_base_check.py  sha256 ca1f7fdb1c843b33877977b11dc33f8af0b2f6268f07e2e7d88803a5d5949ae8 -> ca1f7fdb1c843b33877977b11dc33f8af0b2f6268f07e2e7d88803a5d5949ae8
+sha OK   /data/ep01/ops4k/V1/stage/vae_base_check.py
+py_compile vae_v1 OK
+== CPU checks
+modules: A has no V1, B has V1                             PASS  
+U1 own, one frame: B keeps buf itself, A a copy            PASS  strides (3072, 1, 3072, 384, 32) / (3072, 1, 3072, 384, 32)
+U2 own, causal head: 2 entries = buf, strides as A's copies PASS  A stride(2) 3072, B stride(2) 3072
+U3 default (own=False) still copies a view of a shared buffer PASS  
+U4 NEG: own=True on a buffer written later -> entry changes PASS  (must change: the precondition of own=True)
+WARNING:root:CMP50 TVE calls {'taps': 1, 'buf': 0, 'shape': 0, 'err': 0}
+WARNING:root:CMP50 TVE calls {'taps': 1, 'buf': 0, 'shape': 0, 'err': 0}
+S0 TVE path 32->128: A vs A (determinism)                  PASS  bad steps []
+S1 TVE path 32->128: A vs B outputs bit-equal (8 steps)    PASS  bad steps []
+S2 TVE path 32->128: counters A == B, err 0                PASS  A {'taps': 7, 'buf': 1, 'shape': 0, 'err': 0} B {'taps': 7, 'buf': 1, 'shape': 0, 'err': 0}
+S3 TVE path 32->128: final ring values A == B              PASS  
+S4 TVE path 32->128: B ring = the steps' own bufs (no copy), A ring = copies PASS  B ring [432661952, 432674304] bufs [432661952, 432674304]
+S5 TVE path 32->128: B step 1 kernel reads the head buf twice + its own buf PASS  B [432799296, 432799296, 432661952] A [433489600, 433036544, 432799296]
+S6 TVE path 32->128: op count B-A (clone, contiguous, sum) as designed PASS  got [(-2, -1, -1), (-1, -1, 0), (-1, -1, 0), (-1, -1, 0), (0, 0, 0), (-1, -1, 0), (-1, -1, 0), (-1, -1, 0)]
+S0 TVE declines 32->3 (conv_out path): A vs A (determinism) PASS  bad steps []
+S1 TVE declines 32->3 (conv_out path): A vs B outputs bit-equal (8 steps) PASS  bad steps []
+S2 TVE declines 32->3 (conv_out path): counters A == B, err 0 PASS  A {'taps': 0, 'buf': 0, 'shape': 8, 'err': 0} B {'taps': 0, 'buf': 0, 'shape': 8, 'err': 0}
+S3 TVE declines 32->3 (conv_out path): final ring values A == B PASS  
+S6 TVE declines 32->3 (conv_out path): op count B-A (clone, contiguous, sum) as designed PASS  got [(-2, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (0, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0)]
+S0 TVE off 32->128: A vs A (determinism)                   PASS  bad steps []
+S1 TVE off 32->128: A vs B outputs bit-equal (8 steps)     PASS  bad steps []
+S2 TVE off 32->128: counters A == B, err 0                 PASS  A {'taps': 0, 'buf': 0, 'shape': 0, 'err': 0} B {'taps': 0, 'buf': 0, 'shape': 0, 'err': 0}
+S3 TVE off 32->128: final ring values A == B               PASS  
+S6 TVE off 32->128: op count B-A (clone, contiguous, sum) as designed PASS  got [(-2, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0), (0, 0, 0), (-1, 0, 0), (-1, 0, 0), (-1, 0, 0)]
+WARNING:root:CMP50 TVE calls {'taps': 1, 'buf': 0, 'shape': 0, 'err': 0}
+WARNING:root:CMP50 TVE fallback: TVE: frames must share the output-frame stride
+WARNING:root:CMP50 TVE fallback: TVE: frames must share the output-frame stride
+N1 NEG head as expand view (no copy): kernel check trips   PASS  err 2, outputs differ at [1, 2]
+WARNING:root:CMP50 TVE calls {'taps': 1, 'buf': 0, 'shape': 0, 'err': 0}
+N2 NEG kept buffer written after the push: outputs differ  PASS  differ at steps [2, 3, 4, 6, 7]
+N3 NEG comparator: one ulp in one element -> not equal     PASS  
+V1_CPU ALL_PASS (25 checks, 0 failed)
+v1_cpu rc=0
+1
+STAGE_DONE
+
+[lm.py] RC=0
