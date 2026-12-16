@@ -84,19 +84,20 @@ reproducing the original algorithms to the bit.
 it keeps the multiplications inside safe limits, like `Cmp50HalfSafe`; it subtracts the common mean from the attention keys before rounding
 (the answer does not change, and the error of the first step drops four times); it adds the LoRA as a separate branch instead of adding it to rounded
 weights. GGUF weights are unpacked by our own kernel.
+The cast to fp16, the scale, the bias, the LoRA and GELU are fused into kernels that go through memory once; the answer does not change by a single bit.
 
 | Qwen-Image 2512, Q5_K_M, 1664×928, 8 steps | Stock, fp32 | With the node |
 |---|---|---|
-| All 8 steps | 123.1 s | 36.3 s (×3.4) |
-| One step | 15.5 s | 4.3–4.4 s |
+| All 8 steps | 123.1 s | 31.7 s (×3.9) |
+| One step | 15.5 s | 3.7 s |
 | Error of step 1 / 2 / 8 against fp32 | – | 1.3 % / 0.8 % / 0.2 % |
 
-In a regular ComfyUI graph an image takes 39 s including decoding, against 126 s without the node; the very first one, with model loading, 68 s.
+In a regular ComfyUI graph an image takes 32–33 s including decoding, against 126 s without the node; the very first one, with model loading, about 50 s.
 
 Where to put the node: GGUF loader → LoRA → `Cmp50QwenSafe` → `ModelSamplingAuraFlow` → KSampler. The variables of `cmp50.env` are needed:
 without them the node works but is slower, without its own unpacking kernel and the LoRA branch.
 
-Run log: `tve/qwen/q1e_cmp50hx_20261216.log`. The picture is not pixel-identical to fp32: small background details differ, the composition,
+Run log: `tve/qwen/q1f_cmp50hx_20261216.log`. The picture is not pixel-identical to fp32: small background details differ, the composition,
 the face and the sign are the same.
 
 **7. The limit.** The card sits at its 225 W cap 78 % of the time, and the cap cannot be raised. Speed comes from doing less
@@ -181,7 +182,7 @@ upscale: the detail stays and the grid mostly disappears.
 | `Cmp50RT3Tail` | Colour correction, RIFE interpolation and frame dump in one pass |
 | `Cmp50ProResRaw` | Dumps raw 16-bit frames to `/dev/shm/cmp50sr` |
 | `Cmp50VaeTurbo`, `Cmp50LatentDump`, `Cmp50RT3Probe`, `Cmp50RT3DumpStock` | Measurements and checks |
-| `Cmp50QwenSafe` | Safe fp16 for Qwen-Image 2512: 36 s per image instead of 123 s (8 Lightning steps) |
+| `Cmp50QwenSafe` | Safe fp16 for Qwen-Image 2512: 32 s per image instead of 123 s (8 Lightning steps) |
 
 ## Environment variables
 
@@ -195,6 +196,7 @@ upscale: the detail stays and the grid mostly disappears.
 | `SEEDVR2_CACHE_QUANT_BYTES` | a large number | Do not pack the cache |
 | `CMP50_QWEN_GGUF_KERNEL` | `1` | Qwen-Image: our own GGUF unpacking kernel, bit-identical to the stock code |
 | `CMP50_QWEN_LORA_BRANCH` | `1` | Qwen-Image: LoRA as a side branch, no precision loss; +1.1 GB of card memory |
+| `CMP50_QWEN_FUSED` | `1` | Qwen-Image: fused elementwise kernels, bit-identical to the node without them, 0.6 s less per step |
 | `CMP50_RAW_ROOTS` | `/dev/shm/cmp50sr` | Where raw frames may be written |
 
 Without these variables the patched `vae.py` behaves like the stock one.
@@ -241,7 +243,7 @@ nvcc -ccbin g++-13 -O3 -arch=sm_75 -cubin -o runtime/tve_conv_v6.cubin tve/rt6/t
 
 ## Next
 
-1. Qwen-Image: fused kernels for the elementwise operations, about 3.4 s per step expected instead of 4.3 (an estimate, not a measurement).
+1. Qwen-Image: break down where the remaining 3.7 s of a step go.
 2. Wan 2.2: attention takes two thirds of a step; speed it up and guard against black tiles.
 3. One command for the whole chain: images, video, detail, interpolation, master.
 

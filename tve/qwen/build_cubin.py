@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Сборка gguf_dequant.cu библиотекой NVRTC, которая идёт вместе с torch: nvcc и установка CUDA не нужны.
+"""Сборка qwen_elem.cu (и gguf_dequant.cu: --src) библиотекой NVRTC, которая идёт вместе с torch: nvcc и установка CUDA не нужны.
 
-  python build_cubin.py                 -> gguf_dequant_sm75.cubin (для CMP 50HX)
-  python build_cubin.py --arch sm_86 --out КАТАЛОГ/gguf_dequant_sm86.cubin     (проверка на RTX 3070)
-  python build_cubin.py --ptx --out КАТАЛОГ/gguf_dequant_sm75.ptx              (PTX той же цели)
+  python build_cubin.py                 -> qwen_elem_sm75.cubin (для CMP 50HX)
+  python build_cubin.py --arch sm_86 --out КАТАЛОГ/qwen_elem_sm86.cubin     (проверка на RTX 3070)
+  python build_cubin.py --ptx --out КАТАЛОГ/qwen_elem_sm75.ptx              (PTX той же цели)
+-fmad=false: слитное умножение-сложение только там, где оно написано в исходнике явно.
 """
 import argparse
 import ctypes as C
@@ -38,8 +39,8 @@ def build(src, arch, ptx=False):
             log = C.create_string_buffer(n.value or 1)
             lib.nvrtcGetProgramLog(prog, log)
             raise SystemExit("%s: %s\n%s" % (what, lib.nvrtcGetErrorString(rc).decode(), log.value.decode(errors="replace")))
-    ok(lib.nvrtcCreateProgram(C.byref(prog), src, b"gguf_dequant.cu", 0, None, None), "create")
-    opts = [b"--gpu-architecture=" + arch.encode()]
+    ok(lib.nvrtcCreateProgram(C.byref(prog), src, b"kernel.cu", 0, None, None), "create")
+    opts = [b"--gpu-architecture=" + arch.encode(), b"-fmad=false"]
     ok(lib.nvrtcCompileProgram(prog, len(opts), (C.c_char_p * len(opts))(*opts)), "compile")
     size, get = (lib.nvrtcGetPTXSize, lib.nvrtcGetPTX) if ptx else (lib.nvrtcGetCUBINSize, lib.nvrtcGetCUBIN)
     n = C.c_size_t()
@@ -53,8 +54,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--arch", default="sm_75")
     ap.add_argument("--ptx", action="store_true")
-    ap.add_argument("--src", default=os.path.join(HERE, "gguf_dequant.cu"))
-    ap.add_argument("--out", default=os.path.join(HERE, "gguf_dequant_sm75.cubin"))
+    ap.add_argument("--src", default=os.path.join(HERE, "qwen_elem.cu"))
+    ap.add_argument("--out", default=os.path.join(HERE, "qwen_elem_sm75.cubin"))
     a = ap.parse_args()
     with open(a.src, "rb") as f:
         data, who = build(f.read(), a.arch, a.ptx)

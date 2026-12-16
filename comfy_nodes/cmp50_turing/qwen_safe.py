@@ -17,6 +17,9 @@
   * веса (v4), модуль qwen_weights.py рядом с этим файлом, обе части включаются переменными окружения и по умолчанию выключены
     (тогда счёт побитно как в v3): CMP50_QWEN_GGUF_KERNEL=1 — распаковка Q5_K/Q6_K/Q8_0 своим ядром, бит в бит со штатной;
     CMP50_QWEN_LORA_BRANCH=1 — LoRA боковой веткой вместо прибавки к весу с округлением до fp16;
+  * слитные ядра (Q1f), модуль qwen_elem.py рядом: CMP50_QWEN_FUSED=1 — цепочки поэлементных операций (масштаб, перевод типа,
+    прибавка ветки LoRA и смещения, GELU, максимумы для стража) одним проходом по памяти вместо нескольких; ответ тот же. Без
+    переменной счёт идёт прежними строками;
   * внимание (v3), параметр attention_mode либо переменная CMP50_QWEN_ATTN_MODE (сильнее параметра):
       center (по умолчанию) — fp16, но из ключей до округления в fp32 вычтено их среднее по ключам, своё у каждой головы и
         каждого примера батча. q(k - c) = qk - qc, а qc — одно число на всю строку, поэтому softmax не меняется ни с маской,
@@ -170,6 +173,25 @@ def _weight_ext():
     return qwen_weights.from_env()
 
 
+def _fused():
+    """qwen_elem.py (слитные поэлементные ядра) — только если включён CMP50_QWEN_FUSED; иначе None."""
+    if (os.environ.get("CMP50_QWEN_FUSED") or "0") == "0":
+        return None
+    if __package__:
+        from . import qwen_elem
+    else:
+        import importlib.util
+        import sys
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "qwen_elem.py")
+        name = "cmp50_qwen_elem:" + path.replace(".", "_")      # с точкой в имени модуль считал бы себя частью пакета
+        if name not in sys.modules:
+            spec = importlib.util.spec_from_file_location(name, path)
+            sys.modules[name] = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(sys.modules[name])
+        qwen_elem = sys.modules[name]
+    return qwen_elem.from_env()
+
+
 class _State:
     def __init__(self, prefix, guard=True, persist=True, attn_sigma=0.0, center=False):
         self.prefix = prefix
@@ -187,6 +209,7 @@ class _State:
         self.test_e_shift = 0     # только для тестов: намеренно занизить показатель
         self.diag = _diag_switches()
         self.ext = _weight_ext()  # ветка LoRA и ядро распаковки; None = прежний путь
+        self.fused = _fused()     # слитные поэлементные ядра; None = цепочки torch
         self.attn_sigma = attn_sigma
         self.center = center
         self.centered = 0                          # из них в fp16 с вычтенным средним ключей
@@ -335,16 +358,18 @@ def _is_native_int8(mod):
 class _Src:
     """fp32-вход нескольких слоёв: максимум модуля и fp16-копии считаются один раз."""
 
-    def __init__(self, x):
+    def __init__(self, x, fused=None):
         self.x = x
-        self.amax = _absmax(x)
+        self.fused = fused
+        self.amax = _absmax(x) if fused is None else fused.absmax(x)
         self.cache = {}
 
     def scaled(self, e):
         r = self.cache.get(e)
         if r is None:
             s = _scale_for(self.amax, e)
-            r = self.cache[e] = ((self.x * (1.0 / s)).to(torch.float16), s)
+            x16 = (self.x * (1.0 / s)).to(torch.float16) if self.fused is None else self.fused.cast(self.x, s)
+            r = self.cache[e] = (x16, s)
         return r
 
 
@@ -359,6 +384,9 @@ class _Runner:
     def _note(self, key, ain, aout, s):
         self.keys.append(key)
         self.vals.append(torch.stack((ain.float(), aout.float(), s.float())))
+
+    def absmax(self, t):
+        return _absmax(t) if self.st.fused is None else self.st.fused.absmax(t)
 
     def fits(self, key, *t16):
         """Операнды без своего масштаба: inf после округления до fp16 виден стражу как негодный вход -> под-блок в fp32.
@@ -397,15 +425,20 @@ class _Runner:
         with (_weight_bias(mod, x.device) if ext is None else ext.weight_bias(mod, key, x.device, _weight_bias)) as (w, b):
             y = _gemm16(x, w)
             st.fp16_calls += int(x.dtype == w.dtype == y.dtype == torch.float16)
+            if st.fused is not None:                 # сумму, масштаб, смещение и максимум для стража даст одно ядро: true() или _mlp_fp16
+                return st.fused.pending(ext, x, y, _gemm16, key, ain), s, b
             if ext is not None:
                 y = ext.add_lora(x, y, _gemm16)      # с веткой y уже в fp32, масштаб и смещение — как обычно, в true()
         self._note(key, ain, _absmax(y), s)
         return y, s, b
 
-    @staticmethod
-    def true(y, s, b):
+    def true(self, y, s, b):
         if s is None:
             return y
+        if self.st.fused is not None:
+            out, top = self.st.fused.out(y, s, b)
+            self._note(y.key, y.ain, top, s)
+            return out
         y = y.to(torch.float32).mul_(s)
         return y if b is None else y.add_(b)
 
@@ -428,7 +461,7 @@ def _attn_fp16(run, name, qm, attn, img, txt, txt_mask, rope, transformer_option
     b, n_img, n_txt, heads = img.shape[0], img.shape[1], txt.shape[1], attn.heads
     transformer_patches = transformer_options.get("patches", {})
     extra_options = transformer_options.copy()
-    si, st_ = _Src(img), _Src(txt)
+    si, st_ = _Src(img, run.st.fused), _Src(txt, run.st.fused)
 
     def proj(mod, key, src, n):
         y = run.true(*run.lin(mod, name + "." + key, src=src))
@@ -456,15 +489,21 @@ def _attn_fp16(run, name, qm, attn, img, txt, txt_mask, rope, transformer_option
     run.st.attn_calls["fp32" if attn32 else "fp16"] += 1
     dt = torch.float32 if attn32 else torch.float16
     center = run.st.center and not attn32
-    q = qm.apply_rope1(q, rope).to(dt)
-    k = qm.apply_rope1(k, rope)
-    k = (_center_keys(k) if center else k).to(dt)
-    if center:
+    fused = None if attn32 else run.st.fused
+    if fused is not None and center:
+        q, k, top = fused.qk(qm.apply_rope1(q, rope), qm.apply_rope1(k, rope))
         run.st.centered += 1
-        run.fits(name + ".qk", q, k)
-    sv = _scale_for(_absmax(v), 0)
+        run._note(name + ".qk", top, top, torch.ones((), device=top.device))
+    else:
+        q = qm.apply_rope1(q, rope).to(dt)
+        k = qm.apply_rope1(k, rope)
+        k = (_center_keys(k) if center else k).to(dt)
+        if center:
+            run.st.centered += 1
+            run.fits(name + ".qk", q, k)
+    sv = _scale_for(run.absmax(v), 0)
     if not attn32:
-        v = (v * (1.0 / sv)).to(torch.float16)
+        v = (v * (1.0 / sv)).to(torch.float16) if fused is None else fused.cast(v, sv)
     if mask is not None:
         mask = mask.clamp(min=torch.finfo(dt).min).to(dt)
     box = qm.AttentionTensorContainer
@@ -478,9 +517,9 @@ def _attn_fp16(run, name, qm, attn, img, txt, txt_mask, rope, transformer_option
     def proj_out(mod, key, o):
         if attn32:                # выход внимания истинный (fp32); масштаб для слоя — тот же sv, чтобы менялось одно внимание
             if run.st.is32(name + key):
-                return run.true(*run.lin(mod, name + key, src=_Src(o)))
+                return run.true(*run.lin(mod, name + key, src=_Src(o, run.st.fused)))
             o = (o * (1.0 / sv)).to(torch.float16)
-        return run.true(*run.lin(mod, name + key, x16=o, pre=sv, ain=_absmax(o)))
+        return run.true(*run.lin(mod, name + key, x16=o, pre=sv, ain=run.absmax(o)))
     y_img = attn.to_out[1](proj_out(attn.to_out[0], ".to_out", o_img))
     y_txt = proj_out(attn.to_add_out, ".to_add_out", o_txt)
     return y_img, y_txt
@@ -489,17 +528,27 @@ def _attn_fp16(run, name, qm, attn, img, txt, txt_mask, rope, transformer_option
 def _mlp_fp16(run, name, ff, x):
     """FeedForward: fc1 (fp16) -> GELU на истинных значениях (fp32, кусками) -> fc2 (fp16)."""
     act, fc2 = ff.net[0], ff.net[2]
-    y, s, b = run.lin(act.proj, name + ".fc1", src=_Src(x))
+    y, s, b = run.lin(act.proj, name + ".fc1", src=_Src(x, run.st.fused))
     k2 = name + ".fc2"
-    n = y.shape[1]
+    fused = None if s is None else run.st.fused
+    if fused is not None:
+        amax, hi = fused.maxes(y)
+        run._note(y.key, y.ain, amax, s)
+        if run.st.is32(k2) or _is_native_int8(fc2) or act.approximate != "tanh":
+            fused.refuse("gelu_scale", "fc2 is not FP16 or GELU is not tanh")
+            y, fused = fused.plain(y), None
+    n = x.shape[1]
 
     def gelu(i):
         t = y[:, i:i + GELU_CHUNK]
-        t = t if s is None else run.true(t, s, b)
+        if s is not None:
+            t = t.to(torch.float32).mul_(s)
+            t = t if b is None else t.add_(b)
         return F.gelu(t, approximate=act.approximate)
 
     # gelu(t) <= max(t, 0), |gelu| < 0.2 при t < 0: по максимуму t масштаб второго слоя известен до счёта GELU
-    hi = _minmax(y)[1]
+    if fused is None:
+        hi = _minmax(y)[1]
     if s is not None:
         hi = hi * s
         hi = hi if b is None else hi + b.max()
@@ -510,9 +559,12 @@ def _mlp_fp16(run, name, ff, x):
         y2, s2, b2 = run.lin(fc2, k2, x16=a, pre=one, ain=top)
     else:
         pre = _scale_for(top, 0)
-        a = y if y.dtype == torch.float16 else torch.empty(y.shape, dtype=torch.float16, device=y.device)
-        for i in range(0, n, GELU_CHUNK):
-            a[:, i:i + GELU_CHUNK] = gelu(i).mul_(1.0 / pre).to(torch.float16)
+        if fused is not None:
+            a = fused.gelu(y, s, b, pre, GELU_CHUNK)
+        else:
+            a = y if y.dtype == torch.float16 else torch.empty(y.shape, dtype=torch.float16, device=y.device)
+            for i in range(0, n, GELU_CHUNK):
+                a[:, i:i + GELU_CHUNK] = gelu(i).mul_(1.0 / pre).to(torch.float16)
         del y
         y2, s2, b2 = run.lin(fc2, k2, x16=a, pre=pre, ain=top / pre)
     return run.true(y2, s2, b2)
@@ -685,6 +737,8 @@ class Cmp50QwenSafe:
                     out = apply_model(args["input"], args["timestep"], **args["c"])
             if st.ext is not None:
                 LOG.info("Cmp50QwenSafe weights: %s", st.ext.report())
+            if st.fused is not None:
+                LOG.info("Cmp50QwenSafe fused: %s", st.fused.report())
             if torch.cuda.is_available():
                 torch.cuda.synchronize()
             st.flush()

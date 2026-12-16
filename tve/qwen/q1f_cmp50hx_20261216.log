@@ -1,0 +1,1161 @@
+PRE ok:   DIT /opt/ai/models_qwen/qwen-image-2512-Q5_K_M.gguf (15395441184 байт)
+PRE ok:   VAE /opt/ai/models_qwen/qwen_image_vae.safetensors (253806246 байт)
+PRE ok:   LORA /opt/ai/models_qwen/Qwen-Image-2512-Lightning-8steps-V1.0-bf16.safetensors (849608296 байт)
+PRE ok:   EMBEDS /home/lmserver/ny/q0/q0_embeds.pt
+PRE ok:   /home/lmserver/ny/Q1f/qwen_safe.py
+PRE ok:   /home/lmserver/ny/Q1f/qwen_weights.py
+PRE ok:   /home/lmserver/ny/Q1f/gguf_dequant_sm75.cubin
+PRE ok:   /home/lmserver/ny/Q1f/qwen_elem.py
+PRE ok:   /home/lmserver/ny/Q1f/qwen_elem_sm75.cubin
+PRE ok:   /home/lmserver/ny/Q1f/qwen_safe_v4.py
+PRE ok:   /home/lmserver/ny/Q1f/q1f_run.py
+PRE ok:   /home/lmserver/ny/Q1f/q1e_run.py
+PRE ok:   /home/lmserver/ny/Q1f/q1d_run.py
+PRE ok:   /home/lmserver/ny/Q1f/q1c_run.py
+PRE ok:   /home/lmserver/ny/Q1f/q0b_run.py
+PRE ok:   /opt/ai/ComfyUI/comfy/ldm/qwen_image/model.py
+PRE ok:   /opt/ai/ComfyUI/custom_nodes/ComfyUI-GGUF/ops.py
+PRE ok:   /opt/ai/ComfyUI/custom_nodes/ComfyUI-GGUF/dequant.py
+PRE ok:   узел Q1f
+PRE ok:   узел v4 9757a75d185a6249d3d4e7f87db9e7de
+PRE ok:   cubin b14c0d95288b61a9215c871e223cf368
+PRE ok:   /data/ai-venv-cu130/bin/python
+PRE ok:   майнер выключен
+PRE ok:   карта 0: свободно 19683 МиБ
+PRE ok:   место в OUT: 81063 МиБ
+END 2026-12-16T19:07:25Z rc=0 xid_before=0 xid_after=0
+[   2.4s] GATE PASS запрет.fp16_accumulation_выключен False
+[   2.4s] GATE PASS запрет.args.fast_пусто []
+[   2.4s] GATE PASS запрет.счёт_в_FP8_выключен False
+[   2.4s] INFO среда: {'device': 'cuda:0', 'dynamic_vram': False, 'примечание': 'отдельный процесс без main.py: память и подкачка не такие, как у работника ComfyUI'}
+[   4.8s] INFO текстовый_энкодер: не запускался: эмбеддинги из файла /home/lmserver/ny/q0/q0_embeds.pt
+[   5.6s] INFO model: {'class': 'QwenImageTransformer2DModel', 'steps': 8, 'blocks': 60, 'linear_layers': 846, 'compute_dtype': 'torch.float32', 'weight_dtype': 'torch.bfloat16', 'attention': 'attention_pytorch', 'torch': '2.11.0+cu130', 'gib': 14.44}
+[   5.7s] INFO sigmas: [1.0, 0.9559, 0.9029, 0.8378, 0.7561, 0.6503, 0.5082, 0.3069, 0.0]
+[   5.8s] GATE PASS ядро.загрузилось /home/lmserver/ny/Q1f/gguf_dequant_sm75.cubin на cuda:0; весов Q5_K/Q6_K/Q8_0: 843
+[   5.8s] GATE PASS поэлементные_ядра.загрузились /home/lmserver/ny/Q1f/qwen_elem_sm75.cubin; addcmul этого torch: слитная
+[   5.8s] GATE PASS эталон.тип_счёта_fp32 torch.float32
+[  24.6s] GATE PASS эталон.конечен_и_fp32_шаги_1-1 получено {'linear16': 0, 'linear32': 846, 'attn16': 0, 'attn32': 60}, ждали не меньше {'linear16': 0, 'linear32': 846, 'attn16': 0, 'attn32': 60} (ноль — ровно ноль)
+[  24.6s] INFO эталон считается целиком: файла нет
+[ 132.2s] GATE PASS эталон.конечен_и_fp32_шаги_2-8 получено {'linear16': 0, 'linear32': 5922, 'attn16': 0, 'attn32': 420}, ждали не меньше {'linear16': 0, 'linear32': 5922, 'attn16': 0, 'attn32': 420} (ноль — ровно ноль)
+[ 132.2s] INFO эталон записан: /home/lmserver/ny/Q1f/ref_calls.pt, 23.6 МиБ, md5 {'dit': '7bfeb75189c0c430505e6aea2f116e74', 'lora': '399a7b0e4515605f383f4d75dd85e504', 'embeds': 'd9b00a63ea13e297cc5d7ac6bd2d2ba6'}
+2026-12-16 19:05:15,098 cmp50_turing: Cmp50QwenSafe: x overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:15,109 cmp50_turing: Cmp50QwenSafe: x overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:15,114 cmp50_turing: Cmp50QwenSafe: x overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:15,258 cmp50_turing: Cmp50QwenSafe: x overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:15,264 cmp50_turing: Cmp50QwenSafe: x overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:15,268 cmp50_turing: Cmp50QwenSafe: x overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:15,529 cmp50_turing: Cmp50QwenSafe: x overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:15,534 cmp50_turing: Cmp50QwenSafe: x overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:15,539 cmp50_turing: Cmp50QwenSafe: x overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:15,616 cmp50_turing: Cmp50QwenSafe: x overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:15,622 cmp50_turing: Cmp50QwenSafe: x overflowed in FP16 -> scale 2^8
+2026-12-16 19:05:15,634 cmp50_turing: Cmp50QwenSafe: x overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:15,635 cmp50_turing: Cmp50QwenSafe: x overflowed in FP16 -> scale 2^8
+2026-12-16 19:05:15,642 cmp50_turing: Cmp50QwenSafe: x overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:15,643 cmp50_turing: Cmp50QwenSafe: x overflowed in FP16 -> scale 2^8
+[ 133.3s] GATE PASS A.базовый_вес_без_LoRA_бит_в_бит слоёв 36, с ненулевой LoRA 32
+[ 133.3s] GATE PASS A.ветка_равна_LoRA ошибка вклада: медиана 2.16e-04, худший слой b59.img_mlp.fc1 3.43e-04; LoRA нулевая у ['b59.attn.add_q', 'b59.attn.to_add_out', 'b59.txt_mlp.fc1', 'b59.txt_mlp.fc2']
+[ 133.3s] GATE PASS A.КОНТРОЛЬ_без_ветки_ошибка_большая без ветки 1.000000..1.000000; наименьшее отношение 2912.4 у b59.img_mlp.fc1, порог 5 на каждом слое
+[ 133.3s] GATE PASS A.выход_слоя_не_хуже_v3 медиана: v4 2.52e-04, v3 2.82e-04, v4 без ветки 4.12e-04; наибольшее v4/v3 1.00
+[ 133.3s] INFO доля LoRA в выходе слоя: на настоящих входах: медиана 4.30e-04 (1.88e-06..9.32e-03); на входе прежнего контроля Q1w: 1.75e-04 (7.38e-06..5.93e-04)
+2026-12-16 19:05:15,823 cmp50_turing: Cmp50QwenSafe: b0.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:15,858 cmp50_turing: Cmp50QwenSafe: b0.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:16,172 cmp50_turing: Cmp50QwenSafe: b3.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:17,159 cmp50_turing: Cmp50QwenSafe: b13.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:18,010 cmp50_turing: Cmp50QwenSafe: b21.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:18,151 cmp50_turing: Cmp50QwenSafe: b22.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:18,697 cmp50_turing: Cmp50QwenSafe: b27.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:18,942 cmp50_turing: Cmp50QwenSafe: b29.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:19,082 cmp50_turing: Cmp50QwenSafe: b30.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:19,222 cmp50_turing: Cmp50QwenSafe: b31.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:19,668 cmp50_turing: Cmp50QwenSafe: b35.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:19,809 cmp50_turing: Cmp50QwenSafe: b36.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:20,152 cmp50_turing: Cmp50QwenSafe: b39.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:20,152 cmp50_turing: Cmp50QwenSafe: b39.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:20,699 cmp50_turing: Cmp50QwenSafe: b44.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:20,699 cmp50_turing: Cmp50QwenSafe: b44.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:20,841 cmp50_turing: Cmp50QwenSafe: b45.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:20,879 cmp50_turing: Cmp50QwenSafe: b45.attn.to_add_out overflowed in FP16 -> scale 2^8
+2026-12-16 19:05:21,020 cmp50_turing: Cmp50QwenSafe: b46.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:21,160 cmp50_turing: Cmp50QwenSafe: b47.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:21,300 cmp50_turing: Cmp50QwenSafe: b48.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:21,643 cmp50_turing: Cmp50QwenSafe: b51.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:21,824 cmp50_turing: Cmp50QwenSafe: b52.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:22,396 cmp50_turing: Cmp50QwenSafe: b58.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:22,536 cmp50_turing: Cmp50QwenSafe: b59.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:22,607 cmp50_turing: Cmp50QwenSafe: b59.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:22,634 cmp50_turing: Cmp50QwenSafe: b59.img_mlp.fc2 overflowed in FP16 -> scale 2^8
+2026-12-16 19:05:24,715 cmp50_turing: Cmp50QwenSafe: b28.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:24,968 cmp50_turing: Cmp50QwenSafe: b31.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:25,179 cmp50_turing: Cmp50QwenSafe: b33.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:25,223 cmp50_turing: Cmp50QwenSafe: b34.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:25,261 cmp50_turing: Cmp50QwenSafe: b34.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:25,585 cmp50_turing: Cmp50QwenSafe: b38.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:25,695 cmp50_turing: Cmp50QwenSafe: b39.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:25,877 cmp50_turing: Cmp50QwenSafe: b41.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:25,987 cmp50_turing: Cmp50QwenSafe: b42.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:26,198 cmp50_turing: Cmp50QwenSafe: b44.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:26,313 cmp50_turing: Cmp50QwenSafe: b46.attn.to_add_out overflowed in FP16 -> scale 2^8
+2026-12-16 19:05:26,381 cmp50_turing: Cmp50QwenSafe: b46.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:26,710 cmp50_turing: Cmp50QwenSafe: b51.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:26,779 cmp50_turing: Cmp50QwenSafe: b51.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:27,178 cmp50_turing: Cmp50QwenSafe: b57.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:29,146 cmp50_turing: Cmp50QwenSafe: b24.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:29,826 cmp50_turing: Cmp50QwenSafe: b33.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:30,008 cmp50_turing: Cmp50QwenSafe: b35.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:30,118 cmp50_turing: Cmp50QwenSafe: b36.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:30,227 cmp50_turing: Cmp50QwenSafe: b37.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:30,337 cmp50_turing: Cmp50QwenSafe: b38.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:30,519 cmp50_turing: Cmp50QwenSafe: b40.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:30,558 cmp50_turing: Cmp50QwenSafe: b40.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:30,695 cmp50_turing: Cmp50QwenSafe: b41.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:31,051 cmp50_turing: Cmp50QwenSafe: b46.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:31,233 cmp50_turing: Cmp50QwenSafe: b48.attn.to_add_out overflowed in FP16 -> scale 2^8
+2026-12-16 19:05:31,443 cmp50_turing: Cmp50QwenSafe: b50.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:31,558 cmp50_turing: Cmp50QwenSafe: b52.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:31,882 cmp50_turing: Cmp50QwenSafe: b56.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:33,852 cmp50_turing: Cmp50QwenSafe: b23.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:34,318 cmp50_turing: Cmp50QwenSafe: b29.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:34,357 cmp50_turing: Cmp50QwenSafe: b29.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:34,609 cmp50_turing: Cmp50QwenSafe: b32.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:35,174 cmp50_turing: Cmp50QwenSafe: b39.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:35,203 cmp50_turing: Cmp50QwenSafe: b39.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:35,274 cmp50_turing: Cmp50QwenSafe: b40.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:35,345 cmp50_turing: Cmp50QwenSafe: b41.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:35,483 cmp50_turing: Cmp50QwenSafe: b42.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:35,554 cmp50_turing: Cmp50QwenSafe: b43.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:35,554 cmp50_turing: Cmp50QwenSafe: b43.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:35,622 cmp50_turing: Cmp50QwenSafe: b43.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:35,738 cmp50_turing: Cmp50QwenSafe: b45.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:35,776 cmp50_turing: Cmp50QwenSafe: b45.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:35,958 cmp50_turing: Cmp50QwenSafe: b47.attn.to_add_out overflowed in FP16 -> scale 2^8
+2026-12-16 19:05:36,210 cmp50_turing: Cmp50QwenSafe: b50.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:36,533 cmp50_turing: Cmp50QwenSafe: b54.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:36,785 cmp50_turing: Cmp50QwenSafe: b57.attn.add_k overflowed in FP16 -> scale 2^4
+[ 154.6s] GATE PASS v4.считал_как_заявлено_шаги_1-4 шагов с вниманием в fp32: 0 из 4; узел насчитал {'fp32': 0, 'fp16': 294}; получено {'linear16': 10038, 'linear32': 504, 'attn16': 294, 'attn32': 0}, ждали не меньше {'linear16': 2880, 'linear32': 504, 'attn16': 240, 'attn32': 0} (ноль — ровно ноль); calls=720 recomputes=71 fp32_fallbacks=0 fp16_calls=3346 fp32_layer_calls=0 native_calls=0 scaled_layers=69 fp32_layers=0
+[ 154.6s] GATE PASS v4.среднее_вычиталось_шаги_1-4 294 из 294 вниманий
+2026-12-16 19:05:37,137 cmp50_turing: Cmp50QwenSafe: b1.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:37,203 cmp50_turing: Cmp50QwenSafe: b1.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:37,273 cmp50_turing: Cmp50QwenSafe: b2.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:37,339 cmp50_turing: Cmp50QwenSafe: b2.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:37,369 cmp50_turing: Cmp50QwenSafe: b2.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:37,442 cmp50_turing: Cmp50QwenSafe: b3.txt_mlp.fc2 overflowed in FP16 -> scale 2^8
+2026-12-16 19:05:37,797 cmp50_turing: Cmp50QwenSafe: b8.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:37,868 cmp50_turing: Cmp50QwenSafe: b9.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:38,049 cmp50_turing: Cmp50QwenSafe: b11.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:38,158 cmp50_turing: Cmp50QwenSafe: b12.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:38,339 cmp50_turing: Cmp50QwenSafe: b14.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:38,520 cmp50_turing: Cmp50QwenSafe: b16.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:39,127 cmp50_turing: Cmp50QwenSafe: b24.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:39,237 cmp50_turing: Cmp50QwenSafe: b25.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:39,346 cmp50_turing: Cmp50QwenSafe: b26.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:39,385 cmp50_turing: Cmp50QwenSafe: b26.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:39,495 cmp50_turing: Cmp50QwenSafe: b27.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:39,604 cmp50_turing: Cmp50QwenSafe: b28.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:39,786 cmp50_turing: Cmp50QwenSafe: b30.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:39,825 cmp50_turing: Cmp50QwenSafe: b30.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:39,825 cmp50_turing: Cmp50QwenSafe: b30.attn.to_add_out overflowed in FP16 -> scale 2^8
+2026-12-16 19:05:40,006 cmp50_turing: Cmp50QwenSafe: b32.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:40,143 cmp50_turing: Cmp50QwenSafe: b33.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:40,173 cmp50_turing: Cmp50QwenSafe: b33.txt_mlp.fc1 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:40,216 cmp50_turing: Cmp50QwenSafe: b34.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:40,283 cmp50_turing: Cmp50QwenSafe: b34.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:40,354 cmp50_turing: Cmp50QwenSafe: b35.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:40,420 cmp50_turing: Cmp50QwenSafe: b35.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:40,491 cmp50_turing: Cmp50QwenSafe: b36.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:40,557 cmp50_turing: Cmp50QwenSafe: b36.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:40,628 cmp50_turing: Cmp50QwenSafe: b37.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:40,694 cmp50_turing: Cmp50QwenSafe: b37.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:40,765 cmp50_turing: Cmp50QwenSafe: b38.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:40,832 cmp50_turing: Cmp50QwenSafe: b38.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:41,005 cmp50_turing: Cmp50QwenSafe: b40.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:41,079 cmp50_turing: Cmp50QwenSafe: b41.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:41,123 cmp50_turing: Cmp50QwenSafe: b42.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:41,192 cmp50_turing: Cmp50QwenSafe: b42.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:41,236 cmp50_turing: Cmp50QwenSafe: b43.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:41,302 cmp50_turing: Cmp50QwenSafe: b43.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:41,373 cmp50_turing: Cmp50QwenSafe: b44.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:41,439 cmp50_turing: Cmp50QwenSafe: b44.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:41,538 cmp50_turing: Cmp50QwenSafe: b45.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:41,567 cmp50_turing: Cmp50QwenSafe: b45.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:41,638 cmp50_turing: Cmp50QwenSafe: b46.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:41,709 cmp50_turing: Cmp50QwenSafe: b47.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:41,819 cmp50_turing: Cmp50QwenSafe: b48.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:41,885 cmp50_turing: Cmp50QwenSafe: b48.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:41,956 cmp50_turing: Cmp50QwenSafe: b49.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:41,994 cmp50_turing: Cmp50QwenSafe: b49.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:41,994 cmp50_turing: Cmp50QwenSafe: b49.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:42,060 cmp50_turing: Cmp50QwenSafe: b49.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:42,090 cmp50_turing: Cmp50QwenSafe: b49.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:42,134 cmp50_turing: Cmp50QwenSafe: b50.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:42,172 cmp50_turing: Cmp50QwenSafe: b50.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:42,238 cmp50_turing: Cmp50QwenSafe: b50.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:42,309 cmp50_turing: Cmp50QwenSafe: b51.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:42,376 cmp50_turing: Cmp50QwenSafe: b51.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:42,518 cmp50_turing: Cmp50QwenSafe: b53.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:42,556 cmp50_turing: Cmp50QwenSafe: b53.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:42,666 cmp50_turing: Cmp50QwenSafe: b54.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:42,732 cmp50_turing: Cmp50QwenSafe: b54.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:42,803 cmp50_turing: Cmp50QwenSafe: b55.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:42,842 cmp50_turing: Cmp50QwenSafe: b55.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:42,908 cmp50_turing: Cmp50QwenSafe: b55.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:42,978 cmp50_turing: Cmp50QwenSafe: b56.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:43,116 cmp50_turing: Cmp50QwenSafe: b57.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:43,187 cmp50_turing: Cmp50QwenSafe: b58.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:43,325 cmp50_turing: Cmp50QwenSafe: b59.img_mlp.fc2 overflowed in FP16 -> scale 2^12
+[ 161.0s] GATE PASS v4.считал_как_заявлено_шаги_8-8 шагов с вниманием в fp32: 0 из 1; узел насчитал {'fp32': 0, 'fp16': 98}; получено {'linear16': 3246, 'linear32': 126, 'attn16': 98, 'attn32': 0}, ждали не меньше {'linear16': 720, 'linear32': 126, 'attn16': 60, 'attn32': 0} (ноль — ровно ноль); calls=900 recomputes=138 fp32_fallbacks=0 fp16_calls=4428 fp32_layer_calls=0 native_calls=0 scaled_layers=135 fp32_layers=0
+[ 161.0s] GATE PASS v4.среднее_вычиталось_шаги_8-8 98 из 98 вниманий
+[ 161.0s] GATE PASS входы_и_эталон_те_же_что_в_Q1e ошибка v4 на шаге 1 0.013099590738133238, в Q1e 0.013099590738133238, допуск 1 %
+2026-12-16 19:05:43,509 cmp50_turing: Cmp50QwenSafe: b0.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:43,557 cmp50_turing: Cmp50QwenSafe: b0.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:43,834 cmp50_turing: Cmp50QwenSafe: b3.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:44,710 cmp50_turing: Cmp50QwenSafe: b13.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:45,475 cmp50_turing: Cmp50QwenSafe: b21.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:45,602 cmp50_turing: Cmp50QwenSafe: b22.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:46,093 cmp50_turing: Cmp50QwenSafe: b27.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:46,309 cmp50_turing: Cmp50QwenSafe: b29.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:46,453 cmp50_turing: Cmp50QwenSafe: b30.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:46,616 cmp50_turing: Cmp50QwenSafe: b31.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:47,014 cmp50_turing: Cmp50QwenSafe: b35.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:47,141 cmp50_turing: Cmp50QwenSafe: b36.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:47,449 cmp50_turing: Cmp50QwenSafe: b39.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:47,449 cmp50_turing: Cmp50QwenSafe: b39.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:47,939 cmp50_turing: Cmp50QwenSafe: b44.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:47,939 cmp50_turing: Cmp50QwenSafe: b44.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:48,065 cmp50_turing: Cmp50QwenSafe: b45.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:48,100 cmp50_turing: Cmp50QwenSafe: b45.attn.to_add_out overflowed in FP16 -> scale 2^8
+2026-12-16 19:05:48,226 cmp50_turing: Cmp50QwenSafe: b46.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:48,352 cmp50_turing: Cmp50QwenSafe: b47.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:48,478 cmp50_turing: Cmp50QwenSafe: b48.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:48,786 cmp50_turing: Cmp50QwenSafe: b51.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:48,946 cmp50_turing: Cmp50QwenSafe: b52.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:49,460 cmp50_turing: Cmp50QwenSafe: b58.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:49,602 cmp50_turing: Cmp50QwenSafe: b59.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:49,698 cmp50_turing: Cmp50QwenSafe: b59.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:49,736 cmp50_turing: Cmp50QwenSafe: b59.img_mlp.fc2 overflowed in FP16 -> scale 2^8
+2026-12-16 19:05:51,559 cmp50_turing: Cmp50QwenSafe: b28.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:51,780 cmp50_turing: Cmp50QwenSafe: b31.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:51,962 cmp50_turing: Cmp50QwenSafe: b33.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:52,003 cmp50_turing: Cmp50QwenSafe: b34.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:52,038 cmp50_turing: Cmp50QwenSafe: b34.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:52,321 cmp50_turing: Cmp50QwenSafe: b38.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:52,418 cmp50_turing: Cmp50QwenSafe: b39.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:52,578 cmp50_turing: Cmp50QwenSafe: b41.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:52,675 cmp50_turing: Cmp50QwenSafe: b42.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:52,858 cmp50_turing: Cmp50QwenSafe: b44.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:52,961 cmp50_turing: Cmp50QwenSafe: b46.attn.to_add_out overflowed in FP16 -> scale 2^8
+2026-12-16 19:05:53,020 cmp50_turing: Cmp50QwenSafe: b46.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:53,308 cmp50_turing: Cmp50QwenSafe: b51.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:53,367 cmp50_turing: Cmp50QwenSafe: b51.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:53,716 cmp50_turing: Cmp50QwenSafe: b57.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:55,425 cmp50_turing: Cmp50QwenSafe: b24.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:56,017 cmp50_turing: Cmp50QwenSafe: b33.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:56,176 cmp50_turing: Cmp50QwenSafe: b35.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:56,273 cmp50_turing: Cmp50QwenSafe: b36.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:56,370 cmp50_turing: Cmp50QwenSafe: b37.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:56,468 cmp50_turing: Cmp50QwenSafe: b38.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:56,627 cmp50_turing: Cmp50QwenSafe: b40.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:56,662 cmp50_turing: Cmp50QwenSafe: b40.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:56,781 cmp50_turing: Cmp50QwenSafe: b41.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:57,091 cmp50_turing: Cmp50QwenSafe: b46.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:57,251 cmp50_turing: Cmp50QwenSafe: b48.attn.to_add_out overflowed in FP16 -> scale 2^8
+2026-12-16 19:05:57,433 cmp50_turing: Cmp50QwenSafe: b50.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:57,536 cmp50_turing: Cmp50QwenSafe: b52.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:57,818 cmp50_turing: Cmp50QwenSafe: b56.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:59,530 cmp50_turing: Cmp50QwenSafe: b23.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:59,936 cmp50_turing: Cmp50QwenSafe: b29.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:05:59,971 cmp50_turing: Cmp50QwenSafe: b29.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:00,192 cmp50_turing: Cmp50QwenSafe: b32.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:00,682 cmp50_turing: Cmp50QwenSafe: b39.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:00,705 cmp50_turing: Cmp50QwenSafe: b39.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:00,767 cmp50_turing: Cmp50QwenSafe: b40.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:00,829 cmp50_turing: Cmp50QwenSafe: b41.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:00,948 cmp50_turing: Cmp50QwenSafe: b42.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:01,010 cmp50_turing: Cmp50QwenSafe: b43.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:01,010 cmp50_turing: Cmp50QwenSafe: b43.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:01,068 cmp50_turing: Cmp50QwenSafe: b43.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:01,171 cmp50_turing: Cmp50QwenSafe: b45.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:01,206 cmp50_turing: Cmp50QwenSafe: b45.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:01,365 cmp50_turing: Cmp50QwenSafe: b47.attn.to_add_out overflowed in FP16 -> scale 2^8
+2026-12-16 19:06:01,586 cmp50_turing: Cmp50QwenSafe: b50.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:01,869 cmp50_turing: Cmp50QwenSafe: b54.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:02,090 cmp50_turing: Cmp50QwenSafe: b57.attn.add_k overflowed in FP16 -> scale 2^4
+[ 179.9s] GATE PASS node.считал_как_заявлено_шаги_1-4 шагов с вниманием в fp32: 0 из 4; узел насчитал {'fp32': 0, 'fp16': 294}; получено {'linear16': 10038, 'linear32': 504, 'attn16': 294, 'attn32': 0}, ждали не меньше {'linear16': 2880, 'linear32': 504, 'attn16': 240, 'attn32': 0} (ноль — ровно ноль); calls=720 recomputes=71 fp32_fallbacks=0 fp16_calls=3346 fp32_layer_calls=0 native_calls=0 scaled_layers=69 fp32_layers=0
+[ 179.9s] GATE PASS node.среднее_вычиталось_шаги_1-4 294 из 294 вниманий
+[ 179.9s] GATE PASS ядро_на_настоящих_тензорах.absmax запусков 35 (не меньше 21), значений 0.000e+00, отличий 0, других максимумов 0
+[ 179.9s] GATE PASS ядро_на_настоящих_тензорах.cast запусков 25 (не меньше 12), значений 2.993e+08, отличий 0, других максимумов 0
+[ 179.9s] GATE PASS ядро_на_настоящих_тензорах.qk запусков 5 (не меньше 3), значений 1.873e+08, отличий 0, других максимумов 0
+[ 179.9s] GATE PASS ядро_на_настоящих_тензорах.maxes запусков 10 (не меньше 6), значений 0.000e+00, отличий 0, других максимумов 0
+[ 179.9s] GATE PASS ядро_на_настоящих_тензорах.out запусков 50 (не меньше 30), значений 4.866e+08, отличий 0, других максимумов 0
+[ 179.9s] GATE PASS ядро_на_настоящих_тензорах.gelu запусков 10 (не меньше 6), значений 4.479e+08, отличий 0, наибольшее 0 ступеней fp16, других максимумов 0
+[ 179.9s] GATE PASS узел.конечен calls=720 recomputes=71 fp32_fallbacks=0 fp16_calls=3346 fp32_layer_calls=0 native_calls=0 scaled_layers=69 fp32_layers=0
+2026-12-16 19:06:02,400 cmp50_turing: Cmp50QwenSafe: b1.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:02,456 cmp50_turing: Cmp50QwenSafe: b1.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:02,517 cmp50_turing: Cmp50QwenSafe: b2.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:02,574 cmp50_turing: Cmp50QwenSafe: b2.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:02,597 cmp50_turing: Cmp50QwenSafe: b2.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:02,660 cmp50_turing: Cmp50QwenSafe: b3.txt_mlp.fc2 overflowed in FP16 -> scale 2^8
+2026-12-16 19:06:02,968 cmp50_turing: Cmp50QwenSafe: b8.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:03,030 cmp50_turing: Cmp50QwenSafe: b9.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:03,188 cmp50_turing: Cmp50QwenSafe: b11.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:03,286 cmp50_turing: Cmp50QwenSafe: b12.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:03,445 cmp50_turing: Cmp50QwenSafe: b14.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:03,603 cmp50_turing: Cmp50QwenSafe: b16.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:04,131 cmp50_turing: Cmp50QwenSafe: b24.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:04,228 cmp50_turing: Cmp50QwenSafe: b25.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:04,325 cmp50_turing: Cmp50QwenSafe: b26.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:04,361 cmp50_turing: Cmp50QwenSafe: b26.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:04,458 cmp50_turing: Cmp50QwenSafe: b27.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:04,555 cmp50_turing: Cmp50QwenSafe: b28.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:04,714 cmp50_turing: Cmp50QwenSafe: b30.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:04,749 cmp50_turing: Cmp50QwenSafe: b30.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:04,749 cmp50_turing: Cmp50QwenSafe: b30.attn.to_add_out overflowed in FP16 -> scale 2^8
+2026-12-16 19:06:04,908 cmp50_turing: Cmp50QwenSafe: b32.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:05,026 cmp50_turing: Cmp50QwenSafe: b33.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:05,049 cmp50_turing: Cmp50QwenSafe: b33.txt_mlp.fc1 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:05,091 cmp50_turing: Cmp50QwenSafe: b34.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:05,147 cmp50_turing: Cmp50QwenSafe: b34.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:05,209 cmp50_turing: Cmp50QwenSafe: b35.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:05,265 cmp50_turing: Cmp50QwenSafe: b35.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:05,327 cmp50_turing: Cmp50QwenSafe: b36.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:05,383 cmp50_turing: Cmp50QwenSafe: b36.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:05,445 cmp50_turing: Cmp50QwenSafe: b37.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:05,501 cmp50_turing: Cmp50QwenSafe: b37.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:05,563 cmp50_turing: Cmp50QwenSafe: b38.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:05,620 cmp50_turing: Cmp50QwenSafe: b38.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:05,768 cmp50_turing: Cmp50QwenSafe: b40.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:05,832 cmp50_turing: Cmp50QwenSafe: b41.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:05,873 cmp50_turing: Cmp50QwenSafe: b42.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:05,932 cmp50_turing: Cmp50QwenSafe: b42.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:05,973 cmp50_turing: Cmp50QwenSafe: b43.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:06,029 cmp50_turing: Cmp50QwenSafe: b43.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:06,092 cmp50_turing: Cmp50QwenSafe: b44.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:06,148 cmp50_turing: Cmp50QwenSafe: b44.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:06,231 cmp50_turing: Cmp50QwenSafe: b45.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:06,254 cmp50_turing: Cmp50QwenSafe: b45.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:06,315 cmp50_turing: Cmp50QwenSafe: b46.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:06,377 cmp50_turing: Cmp50QwenSafe: b47.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:06,474 cmp50_turing: Cmp50QwenSafe: b48.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:06,530 cmp50_turing: Cmp50QwenSafe: b48.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:06,592 cmp50_turing: Cmp50QwenSafe: b49.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:06,627 cmp50_turing: Cmp50QwenSafe: b49.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:06,627 cmp50_turing: Cmp50QwenSafe: b49.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:06,684 cmp50_turing: Cmp50QwenSafe: b49.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:06,707 cmp50_turing: Cmp50QwenSafe: b49.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:06,748 cmp50_turing: Cmp50QwenSafe: b50.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:06,783 cmp50_turing: Cmp50QwenSafe: b50.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:06,839 cmp50_turing: Cmp50QwenSafe: b50.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:06,902 cmp50_turing: Cmp50QwenSafe: b51.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:06,958 cmp50_turing: Cmp50QwenSafe: b51.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:07,082 cmp50_turing: Cmp50QwenSafe: b53.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:07,117 cmp50_turing: Cmp50QwenSafe: b53.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:07,215 cmp50_turing: Cmp50QwenSafe: b54.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:07,271 cmp50_turing: Cmp50QwenSafe: b54.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:07,333 cmp50_turing: Cmp50QwenSafe: b55.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:07,368 cmp50_turing: Cmp50QwenSafe: b55.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:07,424 cmp50_turing: Cmp50QwenSafe: b55.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:07,487 cmp50_turing: Cmp50QwenSafe: b56.attn.add_k overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:07,605 cmp50_turing: Cmp50QwenSafe: b57.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:07,667 cmp50_turing: Cmp50QwenSafe: b58.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:07,786 cmp50_turing: Cmp50QwenSafe: b59.img_mlp.fc2 overflowed in FP16 -> scale 2^12
+[ 185.4s] GATE PASS node.считал_как_заявлено_шаги_8-8 шагов с вниманием в fp32: 0 из 1; узел насчитал {'fp32': 0, 'fp16': 98}; получено {'linear16': 3246, 'linear32': 126, 'attn16': 98, 'attn32': 0}, ждали не меньше {'linear16': 720, 'linear32': 126, 'attn16': 60, 'attn32': 0} (ноль — ровно ноль); calls=900 recomputes=138 fp32_fallbacks=0 fp16_calls=4428 fp32_layer_calls=0 native_calls=0 scaled_layers=135 fp32_layers=0
+[ 185.4s] GATE PASS node.среднее_вычиталось_шаги_8-8 98 из 98 вниманий
+[ 185.4s] GATE PASS node.веса_новым_путём проходов 5, квантованных весов 843; lora_branch=4428 lora_stock_layers=0 lora_card=822MiB lora_ram=0MiB kernel={'Q8_0': 677, 'Q6_K': 1613, 'Q5_K': 2753} stock_unpack={'BF16': 10}
+[ 185.4s] GATE PASS node.ядра_по_формуле_без_отказов проходов 5, из них без пересчётов 0; на последнем {'absmax': 639, 'scale_cast': 583, 'center_cast': 98, 'maxes': 149, 'out_true': 933, 'gelu_scale': 149}, формула {'absmax': 420, 'scale_cast': 392, 'center_cast': 60, 'maxes': 120, 'out_true': 600, 'gelu_scale': 120}, пересчётов 67; fused_fallbacks=0 absmax=2606 scale_cast=2287 center_cast=392 maxes=646 out_true=3782 gelu_scale=646
+[ 185.4s] GATE PASS узел_как_v4_шаг_1 БИТ В БИТ; узел 1.309959e-02, v4 1.309959e-02
+[ 185.4s] GATE PASS v4_и_узел<=V7_шаг_1 узел 1.310e-02, v4 1.310e-02, V7 6.745e-02
+[ 185.4s] GATE PASS узел_как_v4_шаг_2 БИТ В БИТ; узел 8.135221e-03, v4 8.135221e-03
+[ 185.4s] GATE PASS v4_и_узел<=V7_шаг_2 узел 8.135e-03, v4 8.135e-03, V7 6.717e-02
+[ 185.4s] GATE PASS узел_как_v4_шаг_3 БИТ В БИТ; узел 6.747006e-03, v4 6.747006e-03
+[ 185.4s] GATE PASS v4_и_узел<=V7_шаг_3 узел 6.747e-03, v4 6.747e-03, V7 5.577e-02
+[ 185.4s] GATE PASS узел_как_v4_шаг_4 БИТ В БИТ; узел 3.934116e-03, v4 3.934116e-03
+[ 185.4s] GATE PASS v4_и_узел<=V7_шаг_4 узел 3.934e-03, v4 3.934e-03, V7 5.310e-02
+[ 185.4s] GATE PASS узел_как_v4_шаг_8 БИТ В БИТ; узел 2.298852e-03, v4 2.298852e-03
+[ 185.4s] GATE PASS v4_и_узел<=V7_шаг_8 узел 2.299e-03, v4 2.299e-03, V7 1.614e-02
+[ 185.4s] INFO v4 НА ШАГАХ 3 И 4 (раньше не измерялось): шаг 3: v4 6.74701e-03, v3 4.87478e-02, V7 5.57731e-02; шаг 4: v4 3.93412e-03, v3 1.95701e-02, V7 5.31047e-02
+[ 185.4s] GATE PASS таблица_показателей_как_у_v4 слоёв 135 и 135, пересчётов 138 и 138
+[ 185.4s] GATE PASS время.шаг_2_быстрее_v4_на_0.5_с v4 4.712 с, узел 4.109 с, выигрыш 0.604 с (x1.15); эталон 15.6 с
+2026-12-16 19:06:07,936 cmp50_turing: Cmp50QwenSafe: b0.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:07,971 cmp50_turing: Cmp50QwenSafe: b0.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:08,276 cmp50_turing: Cmp50QwenSafe: b3.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:09,251 cmp50_turing: Cmp50QwenSafe: b13.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:10,100 cmp50_turing: Cmp50QwenSafe: b21.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:10,240 cmp50_turing: Cmp50QwenSafe: b22.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:10,784 cmp50_turing: Cmp50QwenSafe: b27.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:11,025 cmp50_turing: Cmp50QwenSafe: b29.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:11,164 cmp50_turing: Cmp50QwenSafe: b30.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:11,304 cmp50_turing: Cmp50QwenSafe: b31.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:11,748 cmp50_turing: Cmp50QwenSafe: b35.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:11,888 cmp50_turing: Cmp50QwenSafe: b36.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:12,231 cmp50_turing: Cmp50QwenSafe: b39.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:12,231 cmp50_turing: Cmp50QwenSafe: b39.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:12,776 cmp50_turing: Cmp50QwenSafe: b44.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:12,776 cmp50_turing: Cmp50QwenSafe: b44.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:12,917 cmp50_turing: Cmp50QwenSafe: b45.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:12,955 cmp50_turing: Cmp50QwenSafe: b45.attn.to_add_out overflowed in FP16 -> scale 2^8
+2026-12-16 19:06:13,095 cmp50_turing: Cmp50QwenSafe: b46.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:13,235 cmp50_turing: Cmp50QwenSafe: b47.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:13,375 cmp50_turing: Cmp50QwenSafe: b48.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:13,718 cmp50_turing: Cmp50QwenSafe: b51.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:13,897 cmp50_turing: Cmp50QwenSafe: b52.txt_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:14,465 cmp50_turing: Cmp50QwenSafe: b58.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:14,604 cmp50_turing: Cmp50QwenSafe: b59.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:14,675 cmp50_turing: Cmp50QwenSafe: b59.img_mlp.fc2 overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:14,701 cmp50_turing: Cmp50QwenSafe: b59.img_mlp.fc2 overflowed in FP16 -> scale 2^8
+[ 192.3s] GATE PASS off.считал_как_заявлено_шаги_1-1 шагов с вниманием в fp32: 0 из 1; узел насчитал {'fp32': 0, 'fp16': 79}; получено {'linear16': 2652, 'linear32': 126, 'attn16': 79, 'attn32': 0}, ждали не меньше {'linear16': 720, 'linear32': 126, 'attn16': 60, 'attn32': 0} (ноль — ровно ноль); calls=180 recomputes=25 fp32_fallbacks=0 fp16_calls=884 fp32_layer_calls=0 native_calls=0 scaled_layers=25 fp32_layers=0
+[ 192.3s] GATE PASS off.среднее_вычиталось_шаги_1-1 79 из 79 вниманий
+[ 192.3s] GATE PASS КОНТРОЛЬ.FUSED=0_ответ_v4 ошибка 0.013099590738133238, у v4 0.013099590738133238, бит в бит: True
+[ 197.3s] GATE PASS drop.считал_как_заявлено_шаги_1-1 шагов с вниманием в fp32: 0 из 1; узел насчитал {'fp32': 0, 'fp16': 60}; получено {'linear16': 720, 'linear32': 126, 'attn16': 60, 'attn32': 0}, ждали не меньше {'linear16': 720, 'linear32': 126, 'attn16': 60, 'attn32': 0} (ноль — ровно ноль); calls=180 recomputes=0 fp32_fallbacks=0 fp16_calls=720 fp32_layer_calls=0 native_calls=0 scaled_layers=135 fp32_layers=0
+[ 197.3s] GATE PASS drop.среднее_вычиталось_шаги_1-1 60 из 60 вниманий
+[ 197.3s] GATE PASS КОНТРОЛЬ.проход_без_LoRA_портит ошибка 2.797e-01, у узла 1.310e-02
+2026-12-16 19:06:19,760 cmp50_turing: Cmp50QwenSafe: b0.attn.to_q overflowed in FP16 -> scale 2^4
+[ 203.0s] GATE PASS КОНТРОЛЬ.подложенный_inf_исправлен_стражем пересчётов 1, ошибка 1.085e-02, у узла 1.310e-02
+[ 208.4s] GATE PASS КОНТРОЛЬ.подложенный_inf_без_стража_портит ответ конечен: False, пересчётов 0
+2026-12-16 19:06:49,527 cmp50_turing: Cmp50QwenSafe: b33.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:50,375 cmp50_turing: Cmp50QwenSafe: b46.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:50,473 cmp50_turing: Cmp50QwenSafe: b47.attn.to_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:56,603 cmp50_turing: Cmp50QwenSafe: b25.attn.to_add_out overflowed in FP16 -> scale 2^4
+2026-12-16 19:06:57,071 cmp50_turing: Cmp50QwenSafe: b32.attn.to_out overflowed in FP16 -> scale 2^4
+[ 240.1s] GATE PASS свободный_прогон.конечен_без_fp32 calls=1440 recomputes=5 fp32_fallbacks=0 fp16_calls=5800 fp32_layer_calls=0 native_calls=0 scaled_layers=140 fp32_layers=0; внимание {'float16': 485}, со средним 485
+[ 240.2s] INFO время прохода узла, с: [5.469, 3.73, 3.726, 3.725, 3.834, 3.732, 3.799, 3.729]; всего 31.7 против 123.1 у эталона (x3.88)
+[ 240.2s] INFO свободный прогон: расхождение x0 по шагам: [0.03483, 0.078904, 0.11518, 0.16538, 0.16391, 0.17845, 0.18102, 0.18041]
+[ 240.2s] GATE PASS free.веса_новым_путём проходов 8, квантованных весов 843; lora_branch=5800 lora_stock_layers=0 lora_card=822MiB lora_ram=0MiB kernel={'Q8_0': 851, 'Q6_K': 2154, 'Q5_K': 3779} stock_unpack={'BF16': 16}
+[ 240.2s] GATE PASS free.ядра_по_формуле_без_отказов проходов 8, из них без пересчётов 6; на последнем {'absmax': 420, 'scale_cast': 392, 'center_cast': 60, 'maxes': 120, 'out_true': 600, 'gelu_scale': 120}, формула {'absmax': 420, 'scale_cast': 392, 'center_cast': 60, 'maxes': 120, 'out_true': 600, 'gelu_scale': 120}, пересчётов 0; fused_fallbacks=0 absmax=3385 scale_cast=3161 center_cast=485 maxes=960 out_true=4840 gelu_scale=960
+[ 240.2s] GATE PASS память.пик_не_выше_v4 свободный прогон 16.02 ГиБ, предел 16.54; v4 здесь 16.54; ведомый со сверкой ядер 16.43
+2026-12-16 19:07:02,584 cmp50_turing: Cmp50QwenSafe: b0.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,586 cmp50_turing: Cmp50QwenSafe: b0.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,588 cmp50_turing: Cmp50QwenSafe: b0.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,589 cmp50_turing: Cmp50QwenSafe: b0.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,592 cmp50_turing: Cmp50QwenSafe: b0.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,593 cmp50_turing: Cmp50QwenSafe: b0.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,598 cmp50_turing: Cmp50QwenSafe: b0.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,599 cmp50_turing: Cmp50QwenSafe: b0.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,621 cmp50_turing: Cmp50QwenSafe: b0.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,624 cmp50_turing: Cmp50QwenSafe: b0.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,641 cmp50_turing: Cmp50QwenSafe: b0.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,643 cmp50_turing: Cmp50QwenSafe: b0.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,649 cmp50_turing: Cmp50QwenSafe: b1.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,650 cmp50_turing: Cmp50QwenSafe: b1.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,653 cmp50_turing: Cmp50QwenSafe: b1.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,654 cmp50_turing: Cmp50QwenSafe: b1.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,657 cmp50_turing: Cmp50QwenSafe: b1.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,658 cmp50_turing: Cmp50QwenSafe: b1.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,663 cmp50_turing: Cmp50QwenSafe: b1.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,664 cmp50_turing: Cmp50QwenSafe: b1.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,688 cmp50_turing: Cmp50QwenSafe: b1.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,691 cmp50_turing: Cmp50QwenSafe: b1.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,709 cmp50_turing: Cmp50QwenSafe: b1.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,710 cmp50_turing: Cmp50QwenSafe: b1.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,716 cmp50_turing: Cmp50QwenSafe: b2.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,718 cmp50_turing: Cmp50QwenSafe: b2.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,720 cmp50_turing: Cmp50QwenSafe: b2.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,721 cmp50_turing: Cmp50QwenSafe: b2.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,725 cmp50_turing: Cmp50QwenSafe: b2.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,726 cmp50_turing: Cmp50QwenSafe: b2.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,730 cmp50_turing: Cmp50QwenSafe: b2.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,731 cmp50_turing: Cmp50QwenSafe: b2.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,755 cmp50_turing: Cmp50QwenSafe: b2.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,758 cmp50_turing: Cmp50QwenSafe: b2.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,775 cmp50_turing: Cmp50QwenSafe: b2.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,777 cmp50_turing: Cmp50QwenSafe: b2.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,783 cmp50_turing: Cmp50QwenSafe: b3.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,784 cmp50_turing: Cmp50QwenSafe: b3.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,786 cmp50_turing: Cmp50QwenSafe: b3.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,788 cmp50_turing: Cmp50QwenSafe: b3.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,791 cmp50_turing: Cmp50QwenSafe: b3.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,792 cmp50_turing: Cmp50QwenSafe: b3.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,797 cmp50_turing: Cmp50QwenSafe: b3.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,798 cmp50_turing: Cmp50QwenSafe: b3.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,822 cmp50_turing: Cmp50QwenSafe: b3.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,824 cmp50_turing: Cmp50QwenSafe: b3.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,841 cmp50_turing: Cmp50QwenSafe: b3.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,843 cmp50_turing: Cmp50QwenSafe: b3.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,849 cmp50_turing: Cmp50QwenSafe: b4.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,850 cmp50_turing: Cmp50QwenSafe: b4.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,852 cmp50_turing: Cmp50QwenSafe: b4.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,854 cmp50_turing: Cmp50QwenSafe: b4.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,857 cmp50_turing: Cmp50QwenSafe: b4.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,858 cmp50_turing: Cmp50QwenSafe: b4.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,863 cmp50_turing: Cmp50QwenSafe: b4.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,864 cmp50_turing: Cmp50QwenSafe: b4.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,888 cmp50_turing: Cmp50QwenSafe: b4.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,890 cmp50_turing: Cmp50QwenSafe: b4.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,907 cmp50_turing: Cmp50QwenSafe: b4.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,909 cmp50_turing: Cmp50QwenSafe: b4.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,915 cmp50_turing: Cmp50QwenSafe: b5.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,916 cmp50_turing: Cmp50QwenSafe: b5.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,919 cmp50_turing: Cmp50QwenSafe: b5.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,920 cmp50_turing: Cmp50QwenSafe: b5.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,923 cmp50_turing: Cmp50QwenSafe: b5.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,925 cmp50_turing: Cmp50QwenSafe: b5.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,929 cmp50_turing: Cmp50QwenSafe: b5.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,930 cmp50_turing: Cmp50QwenSafe: b5.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,954 cmp50_turing: Cmp50QwenSafe: b5.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,956 cmp50_turing: Cmp50QwenSafe: b5.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,973 cmp50_turing: Cmp50QwenSafe: b5.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,975 cmp50_turing: Cmp50QwenSafe: b5.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,981 cmp50_turing: Cmp50QwenSafe: b6.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,982 cmp50_turing: Cmp50QwenSafe: b6.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,984 cmp50_turing: Cmp50QwenSafe: b6.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,985 cmp50_turing: Cmp50QwenSafe: b6.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,989 cmp50_turing: Cmp50QwenSafe: b6.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,990 cmp50_turing: Cmp50QwenSafe: b6.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,994 cmp50_turing: Cmp50QwenSafe: b6.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:02,995 cmp50_turing: Cmp50QwenSafe: b6.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,019 cmp50_turing: Cmp50QwenSafe: b6.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,022 cmp50_turing: Cmp50QwenSafe: b6.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,039 cmp50_turing: Cmp50QwenSafe: b6.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,040 cmp50_turing: Cmp50QwenSafe: b6.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,046 cmp50_turing: Cmp50QwenSafe: b7.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,048 cmp50_turing: Cmp50QwenSafe: b7.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,050 cmp50_turing: Cmp50QwenSafe: b7.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,051 cmp50_turing: Cmp50QwenSafe: b7.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,055 cmp50_turing: Cmp50QwenSafe: b7.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,056 cmp50_turing: Cmp50QwenSafe: b7.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,060 cmp50_turing: Cmp50QwenSafe: b7.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,061 cmp50_turing: Cmp50QwenSafe: b7.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,085 cmp50_turing: Cmp50QwenSafe: b7.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,088 cmp50_turing: Cmp50QwenSafe: b7.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,105 cmp50_turing: Cmp50QwenSafe: b7.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,107 cmp50_turing: Cmp50QwenSafe: b7.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,112 cmp50_turing: Cmp50QwenSafe: b8.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,114 cmp50_turing: Cmp50QwenSafe: b8.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,116 cmp50_turing: Cmp50QwenSafe: b8.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,117 cmp50_turing: Cmp50QwenSafe: b8.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,121 cmp50_turing: Cmp50QwenSafe: b8.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,122 cmp50_turing: Cmp50QwenSafe: b8.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,126 cmp50_turing: Cmp50QwenSafe: b8.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,127 cmp50_turing: Cmp50QwenSafe: b8.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,151 cmp50_turing: Cmp50QwenSafe: b8.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,154 cmp50_turing: Cmp50QwenSafe: b8.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,172 cmp50_turing: Cmp50QwenSafe: b8.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,173 cmp50_turing: Cmp50QwenSafe: b8.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,179 cmp50_turing: Cmp50QwenSafe: b9.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,180 cmp50_turing: Cmp50QwenSafe: b9.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,183 cmp50_turing: Cmp50QwenSafe: b9.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,184 cmp50_turing: Cmp50QwenSafe: b9.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,187 cmp50_turing: Cmp50QwenSafe: b9.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,188 cmp50_turing: Cmp50QwenSafe: b9.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,193 cmp50_turing: Cmp50QwenSafe: b9.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,194 cmp50_turing: Cmp50QwenSafe: b9.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,218 cmp50_turing: Cmp50QwenSafe: b9.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,220 cmp50_turing: Cmp50QwenSafe: b9.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,237 cmp50_turing: Cmp50QwenSafe: b9.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,239 cmp50_turing: Cmp50QwenSafe: b9.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,245 cmp50_turing: Cmp50QwenSafe: b10.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,246 cmp50_turing: Cmp50QwenSafe: b10.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,249 cmp50_turing: Cmp50QwenSafe: b10.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,250 cmp50_turing: Cmp50QwenSafe: b10.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,253 cmp50_turing: Cmp50QwenSafe: b10.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,254 cmp50_turing: Cmp50QwenSafe: b10.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,259 cmp50_turing: Cmp50QwenSafe: b10.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,260 cmp50_turing: Cmp50QwenSafe: b10.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,284 cmp50_turing: Cmp50QwenSafe: b10.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,286 cmp50_turing: Cmp50QwenSafe: b10.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,303 cmp50_turing: Cmp50QwenSafe: b10.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,305 cmp50_turing: Cmp50QwenSafe: b10.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,311 cmp50_turing: Cmp50QwenSafe: b11.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,312 cmp50_turing: Cmp50QwenSafe: b11.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,315 cmp50_turing: Cmp50QwenSafe: b11.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,316 cmp50_turing: Cmp50QwenSafe: b11.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,319 cmp50_turing: Cmp50QwenSafe: b11.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,320 cmp50_turing: Cmp50QwenSafe: b11.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,325 cmp50_turing: Cmp50QwenSafe: b11.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,326 cmp50_turing: Cmp50QwenSafe: b11.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,350 cmp50_turing: Cmp50QwenSafe: b11.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,352 cmp50_turing: Cmp50QwenSafe: b11.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,370 cmp50_turing: Cmp50QwenSafe: b11.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,371 cmp50_turing: Cmp50QwenSafe: b11.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,377 cmp50_turing: Cmp50QwenSafe: b12.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,378 cmp50_turing: Cmp50QwenSafe: b12.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,381 cmp50_turing: Cmp50QwenSafe: b12.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,382 cmp50_turing: Cmp50QwenSafe: b12.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,385 cmp50_turing: Cmp50QwenSafe: b12.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,387 cmp50_turing: Cmp50QwenSafe: b12.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,391 cmp50_turing: Cmp50QwenSafe: b12.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,392 cmp50_turing: Cmp50QwenSafe: b12.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,416 cmp50_turing: Cmp50QwenSafe: b12.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,418 cmp50_turing: Cmp50QwenSafe: b12.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,435 cmp50_turing: Cmp50QwenSafe: b12.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,437 cmp50_turing: Cmp50QwenSafe: b12.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,443 cmp50_turing: Cmp50QwenSafe: b13.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,444 cmp50_turing: Cmp50QwenSafe: b13.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,447 cmp50_turing: Cmp50QwenSafe: b13.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,448 cmp50_turing: Cmp50QwenSafe: b13.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,451 cmp50_turing: Cmp50QwenSafe: b13.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,452 cmp50_turing: Cmp50QwenSafe: b13.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,457 cmp50_turing: Cmp50QwenSafe: b13.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,458 cmp50_turing: Cmp50QwenSafe: b13.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,482 cmp50_turing: Cmp50QwenSafe: b13.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,484 cmp50_turing: Cmp50QwenSafe: b13.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,501 cmp50_turing: Cmp50QwenSafe: b13.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,503 cmp50_turing: Cmp50QwenSafe: b13.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,509 cmp50_turing: Cmp50QwenSafe: b14.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,510 cmp50_turing: Cmp50QwenSafe: b14.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,512 cmp50_turing: Cmp50QwenSafe: b14.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,513 cmp50_turing: Cmp50QwenSafe: b14.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,517 cmp50_turing: Cmp50QwenSafe: b14.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,518 cmp50_turing: Cmp50QwenSafe: b14.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,523 cmp50_turing: Cmp50QwenSafe: b14.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,524 cmp50_turing: Cmp50QwenSafe: b14.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,548 cmp50_turing: Cmp50QwenSafe: b14.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,550 cmp50_turing: Cmp50QwenSafe: b14.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,567 cmp50_turing: Cmp50QwenSafe: b14.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,569 cmp50_turing: Cmp50QwenSafe: b14.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,575 cmp50_turing: Cmp50QwenSafe: b15.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,576 cmp50_turing: Cmp50QwenSafe: b15.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,579 cmp50_turing: Cmp50QwenSafe: b15.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,580 cmp50_turing: Cmp50QwenSafe: b15.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,583 cmp50_turing: Cmp50QwenSafe: b15.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,584 cmp50_turing: Cmp50QwenSafe: b15.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,589 cmp50_turing: Cmp50QwenSafe: b15.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,590 cmp50_turing: Cmp50QwenSafe: b15.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,614 cmp50_turing: Cmp50QwenSafe: b15.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,616 cmp50_turing: Cmp50QwenSafe: b15.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,633 cmp50_turing: Cmp50QwenSafe: b15.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,635 cmp50_turing: Cmp50QwenSafe: b15.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,641 cmp50_turing: Cmp50QwenSafe: b16.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,642 cmp50_turing: Cmp50QwenSafe: b16.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,645 cmp50_turing: Cmp50QwenSafe: b16.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,646 cmp50_turing: Cmp50QwenSafe: b16.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,649 cmp50_turing: Cmp50QwenSafe: b16.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,650 cmp50_turing: Cmp50QwenSafe: b16.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,655 cmp50_turing: Cmp50QwenSafe: b16.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,656 cmp50_turing: Cmp50QwenSafe: b16.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,680 cmp50_turing: Cmp50QwenSafe: b16.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,682 cmp50_turing: Cmp50QwenSafe: b16.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,699 cmp50_turing: Cmp50QwenSafe: b16.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,701 cmp50_turing: Cmp50QwenSafe: b16.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,707 cmp50_turing: Cmp50QwenSafe: b17.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,708 cmp50_turing: Cmp50QwenSafe: b17.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,711 cmp50_turing: Cmp50QwenSafe: b17.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,712 cmp50_turing: Cmp50QwenSafe: b17.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,715 cmp50_turing: Cmp50QwenSafe: b17.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,717 cmp50_turing: Cmp50QwenSafe: b17.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,721 cmp50_turing: Cmp50QwenSafe: b17.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,722 cmp50_turing: Cmp50QwenSafe: b17.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,746 cmp50_turing: Cmp50QwenSafe: b17.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,748 cmp50_turing: Cmp50QwenSafe: b17.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,765 cmp50_turing: Cmp50QwenSafe: b17.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,767 cmp50_turing: Cmp50QwenSafe: b17.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,773 cmp50_turing: Cmp50QwenSafe: b18.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,774 cmp50_turing: Cmp50QwenSafe: b18.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,777 cmp50_turing: Cmp50QwenSafe: b18.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,778 cmp50_turing: Cmp50QwenSafe: b18.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,781 cmp50_turing: Cmp50QwenSafe: b18.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,782 cmp50_turing: Cmp50QwenSafe: b18.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,787 cmp50_turing: Cmp50QwenSafe: b18.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,788 cmp50_turing: Cmp50QwenSafe: b18.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,812 cmp50_turing: Cmp50QwenSafe: b18.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,814 cmp50_turing: Cmp50QwenSafe: b18.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,831 cmp50_turing: Cmp50QwenSafe: b18.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,833 cmp50_turing: Cmp50QwenSafe: b18.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,839 cmp50_turing: Cmp50QwenSafe: b19.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,840 cmp50_turing: Cmp50QwenSafe: b19.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,843 cmp50_turing: Cmp50QwenSafe: b19.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,844 cmp50_turing: Cmp50QwenSafe: b19.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,848 cmp50_turing: Cmp50QwenSafe: b19.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,848 cmp50_turing: Cmp50QwenSafe: b19.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,853 cmp50_turing: Cmp50QwenSafe: b19.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,854 cmp50_turing: Cmp50QwenSafe: b19.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,878 cmp50_turing: Cmp50QwenSafe: b19.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,880 cmp50_turing: Cmp50QwenSafe: b19.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,897 cmp50_turing: Cmp50QwenSafe: b19.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,899 cmp50_turing: Cmp50QwenSafe: b19.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,905 cmp50_turing: Cmp50QwenSafe: b20.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,906 cmp50_turing: Cmp50QwenSafe: b20.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,909 cmp50_turing: Cmp50QwenSafe: b20.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,910 cmp50_turing: Cmp50QwenSafe: b20.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,913 cmp50_turing: Cmp50QwenSafe: b20.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,914 cmp50_turing: Cmp50QwenSafe: b20.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,919 cmp50_turing: Cmp50QwenSafe: b20.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,920 cmp50_turing: Cmp50QwenSafe: b20.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,944 cmp50_turing: Cmp50QwenSafe: b20.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,946 cmp50_turing: Cmp50QwenSafe: b20.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,964 cmp50_turing: Cmp50QwenSafe: b20.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,965 cmp50_turing: Cmp50QwenSafe: b20.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,971 cmp50_turing: Cmp50QwenSafe: b21.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,973 cmp50_turing: Cmp50QwenSafe: b21.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,975 cmp50_turing: Cmp50QwenSafe: b21.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,976 cmp50_turing: Cmp50QwenSafe: b21.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,980 cmp50_turing: Cmp50QwenSafe: b21.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,981 cmp50_turing: Cmp50QwenSafe: b21.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,985 cmp50_turing: Cmp50QwenSafe: b21.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:03,986 cmp50_turing: Cmp50QwenSafe: b21.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,010 cmp50_turing: Cmp50QwenSafe: b21.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,012 cmp50_turing: Cmp50QwenSafe: b21.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,030 cmp50_turing: Cmp50QwenSafe: b21.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,031 cmp50_turing: Cmp50QwenSafe: b21.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,037 cmp50_turing: Cmp50QwenSafe: b22.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,038 cmp50_turing: Cmp50QwenSafe: b22.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,041 cmp50_turing: Cmp50QwenSafe: b22.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,042 cmp50_turing: Cmp50QwenSafe: b22.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,045 cmp50_turing: Cmp50QwenSafe: b22.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,046 cmp50_turing: Cmp50QwenSafe: b22.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,051 cmp50_turing: Cmp50QwenSafe: b22.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,052 cmp50_turing: Cmp50QwenSafe: b22.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,076 cmp50_turing: Cmp50QwenSafe: b22.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,079 cmp50_turing: Cmp50QwenSafe: b22.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,096 cmp50_turing: Cmp50QwenSafe: b22.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,098 cmp50_turing: Cmp50QwenSafe: b22.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,103 cmp50_turing: Cmp50QwenSafe: b23.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,105 cmp50_turing: Cmp50QwenSafe: b23.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,107 cmp50_turing: Cmp50QwenSafe: b23.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,108 cmp50_turing: Cmp50QwenSafe: b23.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,112 cmp50_turing: Cmp50QwenSafe: b23.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,113 cmp50_turing: Cmp50QwenSafe: b23.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,117 cmp50_turing: Cmp50QwenSafe: b23.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,118 cmp50_turing: Cmp50QwenSafe: b23.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,142 cmp50_turing: Cmp50QwenSafe: b23.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,145 cmp50_turing: Cmp50QwenSafe: b23.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,162 cmp50_turing: Cmp50QwenSafe: b23.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,164 cmp50_turing: Cmp50QwenSafe: b23.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,169 cmp50_turing: Cmp50QwenSafe: b24.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,171 cmp50_turing: Cmp50QwenSafe: b24.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,173 cmp50_turing: Cmp50QwenSafe: b24.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,175 cmp50_turing: Cmp50QwenSafe: b24.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,178 cmp50_turing: Cmp50QwenSafe: b24.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,179 cmp50_turing: Cmp50QwenSafe: b24.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,183 cmp50_turing: Cmp50QwenSafe: b24.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,184 cmp50_turing: Cmp50QwenSafe: b24.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,208 cmp50_turing: Cmp50QwenSafe: b24.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,211 cmp50_turing: Cmp50QwenSafe: b24.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,228 cmp50_turing: Cmp50QwenSafe: b24.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,230 cmp50_turing: Cmp50QwenSafe: b24.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,235 cmp50_turing: Cmp50QwenSafe: b25.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,237 cmp50_turing: Cmp50QwenSafe: b25.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,239 cmp50_turing: Cmp50QwenSafe: b25.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,241 cmp50_turing: Cmp50QwenSafe: b25.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,244 cmp50_turing: Cmp50QwenSafe: b25.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,245 cmp50_turing: Cmp50QwenSafe: b25.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,249 cmp50_turing: Cmp50QwenSafe: b25.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,250 cmp50_turing: Cmp50QwenSafe: b25.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,274 cmp50_turing: Cmp50QwenSafe: b25.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,277 cmp50_turing: Cmp50QwenSafe: b25.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,294 cmp50_turing: Cmp50QwenSafe: b25.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,295 cmp50_turing: Cmp50QwenSafe: b25.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,301 cmp50_turing: Cmp50QwenSafe: b26.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,303 cmp50_turing: Cmp50QwenSafe: b26.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,306 cmp50_turing: Cmp50QwenSafe: b26.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,307 cmp50_turing: Cmp50QwenSafe: b26.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,310 cmp50_turing: Cmp50QwenSafe: b26.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,311 cmp50_turing: Cmp50QwenSafe: b26.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,315 cmp50_turing: Cmp50QwenSafe: b26.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,316 cmp50_turing: Cmp50QwenSafe: b26.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,341 cmp50_turing: Cmp50QwenSafe: b26.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,343 cmp50_turing: Cmp50QwenSafe: b26.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,360 cmp50_turing: Cmp50QwenSafe: b26.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,362 cmp50_turing: Cmp50QwenSafe: b26.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,368 cmp50_turing: Cmp50QwenSafe: b27.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,369 cmp50_turing: Cmp50QwenSafe: b27.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,372 cmp50_turing: Cmp50QwenSafe: b27.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,373 cmp50_turing: Cmp50QwenSafe: b27.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,376 cmp50_turing: Cmp50QwenSafe: b27.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,377 cmp50_turing: Cmp50QwenSafe: b27.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,382 cmp50_turing: Cmp50QwenSafe: b27.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,383 cmp50_turing: Cmp50QwenSafe: b27.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,407 cmp50_turing: Cmp50QwenSafe: b27.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,409 cmp50_turing: Cmp50QwenSafe: b27.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,426 cmp50_turing: Cmp50QwenSafe: b27.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,428 cmp50_turing: Cmp50QwenSafe: b27.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,434 cmp50_turing: Cmp50QwenSafe: b28.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,435 cmp50_turing: Cmp50QwenSafe: b28.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,438 cmp50_turing: Cmp50QwenSafe: b28.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,439 cmp50_turing: Cmp50QwenSafe: b28.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,442 cmp50_turing: Cmp50QwenSafe: b28.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,443 cmp50_turing: Cmp50QwenSafe: b28.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,448 cmp50_turing: Cmp50QwenSafe: b28.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,449 cmp50_turing: Cmp50QwenSafe: b28.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,473 cmp50_turing: Cmp50QwenSafe: b28.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,475 cmp50_turing: Cmp50QwenSafe: b28.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,492 cmp50_turing: Cmp50QwenSafe: b28.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,494 cmp50_turing: Cmp50QwenSafe: b28.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,500 cmp50_turing: Cmp50QwenSafe: b29.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,501 cmp50_turing: Cmp50QwenSafe: b29.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,504 cmp50_turing: Cmp50QwenSafe: b29.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,505 cmp50_turing: Cmp50QwenSafe: b29.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,508 cmp50_turing: Cmp50QwenSafe: b29.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,509 cmp50_turing: Cmp50QwenSafe: b29.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,514 cmp50_turing: Cmp50QwenSafe: b29.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,515 cmp50_turing: Cmp50QwenSafe: b29.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,539 cmp50_turing: Cmp50QwenSafe: b29.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,541 cmp50_turing: Cmp50QwenSafe: b29.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,558 cmp50_turing: Cmp50QwenSafe: b29.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,560 cmp50_turing: Cmp50QwenSafe: b29.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,566 cmp50_turing: Cmp50QwenSafe: b30.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,567 cmp50_turing: Cmp50QwenSafe: b30.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,570 cmp50_turing: Cmp50QwenSafe: b30.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,571 cmp50_turing: Cmp50QwenSafe: b30.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,574 cmp50_turing: Cmp50QwenSafe: b30.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,575 cmp50_turing: Cmp50QwenSafe: b30.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,580 cmp50_turing: Cmp50QwenSafe: b30.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,581 cmp50_turing: Cmp50QwenSafe: b30.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,605 cmp50_turing: Cmp50QwenSafe: b30.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,608 cmp50_turing: Cmp50QwenSafe: b30.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,625 cmp50_turing: Cmp50QwenSafe: b30.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,627 cmp50_turing: Cmp50QwenSafe: b30.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,633 cmp50_turing: Cmp50QwenSafe: b31.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,634 cmp50_turing: Cmp50QwenSafe: b31.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,636 cmp50_turing: Cmp50QwenSafe: b31.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,638 cmp50_turing: Cmp50QwenSafe: b31.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,641 cmp50_turing: Cmp50QwenSafe: b31.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,642 cmp50_turing: Cmp50QwenSafe: b31.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,647 cmp50_turing: Cmp50QwenSafe: b31.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,648 cmp50_turing: Cmp50QwenSafe: b31.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,672 cmp50_turing: Cmp50QwenSafe: b31.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,674 cmp50_turing: Cmp50QwenSafe: b31.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,691 cmp50_turing: Cmp50QwenSafe: b31.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,693 cmp50_turing: Cmp50QwenSafe: b31.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,699 cmp50_turing: Cmp50QwenSafe: b32.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,700 cmp50_turing: Cmp50QwenSafe: b32.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,703 cmp50_turing: Cmp50QwenSafe: b32.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,704 cmp50_turing: Cmp50QwenSafe: b32.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,707 cmp50_turing: Cmp50QwenSafe: b32.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,708 cmp50_turing: Cmp50QwenSafe: b32.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,713 cmp50_turing: Cmp50QwenSafe: b32.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,714 cmp50_turing: Cmp50QwenSafe: b32.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,738 cmp50_turing: Cmp50QwenSafe: b32.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,741 cmp50_turing: Cmp50QwenSafe: b32.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,758 cmp50_turing: Cmp50QwenSafe: b32.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,760 cmp50_turing: Cmp50QwenSafe: b32.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,766 cmp50_turing: Cmp50QwenSafe: b33.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,767 cmp50_turing: Cmp50QwenSafe: b33.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,770 cmp50_turing: Cmp50QwenSafe: b33.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,771 cmp50_turing: Cmp50QwenSafe: b33.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,774 cmp50_turing: Cmp50QwenSafe: b33.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,775 cmp50_turing: Cmp50QwenSafe: b33.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,780 cmp50_turing: Cmp50QwenSafe: b33.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,781 cmp50_turing: Cmp50QwenSafe: b33.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,804 cmp50_turing: Cmp50QwenSafe: b33.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,807 cmp50_turing: Cmp50QwenSafe: b33.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,825 cmp50_turing: Cmp50QwenSafe: b33.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,827 cmp50_turing: Cmp50QwenSafe: b33.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,832 cmp50_turing: Cmp50QwenSafe: b34.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,834 cmp50_turing: Cmp50QwenSafe: b34.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,836 cmp50_turing: Cmp50QwenSafe: b34.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,837 cmp50_turing: Cmp50QwenSafe: b34.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,841 cmp50_turing: Cmp50QwenSafe: b34.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,842 cmp50_turing: Cmp50QwenSafe: b34.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,846 cmp50_turing: Cmp50QwenSafe: b34.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,848 cmp50_turing: Cmp50QwenSafe: b34.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,871 cmp50_turing: Cmp50QwenSafe: b34.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,874 cmp50_turing: Cmp50QwenSafe: b34.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,892 cmp50_turing: Cmp50QwenSafe: b34.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,893 cmp50_turing: Cmp50QwenSafe: b34.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,899 cmp50_turing: Cmp50QwenSafe: b35.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,901 cmp50_turing: Cmp50QwenSafe: b35.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,903 cmp50_turing: Cmp50QwenSafe: b35.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,904 cmp50_turing: Cmp50QwenSafe: b35.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,907 cmp50_turing: Cmp50QwenSafe: b35.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,908 cmp50_turing: Cmp50QwenSafe: b35.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,913 cmp50_turing: Cmp50QwenSafe: b35.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,914 cmp50_turing: Cmp50QwenSafe: b35.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,938 cmp50_turing: Cmp50QwenSafe: b35.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,941 cmp50_turing: Cmp50QwenSafe: b35.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,959 cmp50_turing: Cmp50QwenSafe: b35.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,960 cmp50_turing: Cmp50QwenSafe: b35.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,966 cmp50_turing: Cmp50QwenSafe: b36.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,968 cmp50_turing: Cmp50QwenSafe: b36.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,970 cmp50_turing: Cmp50QwenSafe: b36.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,971 cmp50_turing: Cmp50QwenSafe: b36.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,975 cmp50_turing: Cmp50QwenSafe: b36.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,976 cmp50_turing: Cmp50QwenSafe: b36.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,980 cmp50_turing: Cmp50QwenSafe: b36.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:04,981 cmp50_turing: Cmp50QwenSafe: b36.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,005 cmp50_turing: Cmp50QwenSafe: b36.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,008 cmp50_turing: Cmp50QwenSafe: b36.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,025 cmp50_turing: Cmp50QwenSafe: b36.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,027 cmp50_turing: Cmp50QwenSafe: b36.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,033 cmp50_turing: Cmp50QwenSafe: b37.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,034 cmp50_turing: Cmp50QwenSafe: b37.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,037 cmp50_turing: Cmp50QwenSafe: b37.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,038 cmp50_turing: Cmp50QwenSafe: b37.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,041 cmp50_turing: Cmp50QwenSafe: b37.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,042 cmp50_turing: Cmp50QwenSafe: b37.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,047 cmp50_turing: Cmp50QwenSafe: b37.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,048 cmp50_turing: Cmp50QwenSafe: b37.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,072 cmp50_turing: Cmp50QwenSafe: b37.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,075 cmp50_turing: Cmp50QwenSafe: b37.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,092 cmp50_turing: Cmp50QwenSafe: b37.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,094 cmp50_turing: Cmp50QwenSafe: b37.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,100 cmp50_turing: Cmp50QwenSafe: b38.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,101 cmp50_turing: Cmp50QwenSafe: b38.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,104 cmp50_turing: Cmp50QwenSafe: b38.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,105 cmp50_turing: Cmp50QwenSafe: b38.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,108 cmp50_turing: Cmp50QwenSafe: b38.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,109 cmp50_turing: Cmp50QwenSafe: b38.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,114 cmp50_turing: Cmp50QwenSafe: b38.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,115 cmp50_turing: Cmp50QwenSafe: b38.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,139 cmp50_turing: Cmp50QwenSafe: b38.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,141 cmp50_turing: Cmp50QwenSafe: b38.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,159 cmp50_turing: Cmp50QwenSafe: b38.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,161 cmp50_turing: Cmp50QwenSafe: b38.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,167 cmp50_turing: Cmp50QwenSafe: b39.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,168 cmp50_turing: Cmp50QwenSafe: b39.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,171 cmp50_turing: Cmp50QwenSafe: b39.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,172 cmp50_turing: Cmp50QwenSafe: b39.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,175 cmp50_turing: Cmp50QwenSafe: b39.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,176 cmp50_turing: Cmp50QwenSafe: b39.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,181 cmp50_turing: Cmp50QwenSafe: b39.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,182 cmp50_turing: Cmp50QwenSafe: b39.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,206 cmp50_turing: Cmp50QwenSafe: b39.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,208 cmp50_turing: Cmp50QwenSafe: b39.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,226 cmp50_turing: Cmp50QwenSafe: b39.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,228 cmp50_turing: Cmp50QwenSafe: b39.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,233 cmp50_turing: Cmp50QwenSafe: b40.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,235 cmp50_turing: Cmp50QwenSafe: b40.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,237 cmp50_turing: Cmp50QwenSafe: b40.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,239 cmp50_turing: Cmp50QwenSafe: b40.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,242 cmp50_turing: Cmp50QwenSafe: b40.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,243 cmp50_turing: Cmp50QwenSafe: b40.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,248 cmp50_turing: Cmp50QwenSafe: b40.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,249 cmp50_turing: Cmp50QwenSafe: b40.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,273 cmp50_turing: Cmp50QwenSafe: b40.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,275 cmp50_turing: Cmp50QwenSafe: b40.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,293 cmp50_turing: Cmp50QwenSafe: b40.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,295 cmp50_turing: Cmp50QwenSafe: b40.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,300 cmp50_turing: Cmp50QwenSafe: b41.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,302 cmp50_turing: Cmp50QwenSafe: b41.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,304 cmp50_turing: Cmp50QwenSafe: b41.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,305 cmp50_turing: Cmp50QwenSafe: b41.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,309 cmp50_turing: Cmp50QwenSafe: b41.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,310 cmp50_turing: Cmp50QwenSafe: b41.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,314 cmp50_turing: Cmp50QwenSafe: b41.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,316 cmp50_turing: Cmp50QwenSafe: b41.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,340 cmp50_turing: Cmp50QwenSafe: b41.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,342 cmp50_turing: Cmp50QwenSafe: b41.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,360 cmp50_turing: Cmp50QwenSafe: b41.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,362 cmp50_turing: Cmp50QwenSafe: b41.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,367 cmp50_turing: Cmp50QwenSafe: b42.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,369 cmp50_turing: Cmp50QwenSafe: b42.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,372 cmp50_turing: Cmp50QwenSafe: b42.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,373 cmp50_turing: Cmp50QwenSafe: b42.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,376 cmp50_turing: Cmp50QwenSafe: b42.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,377 cmp50_turing: Cmp50QwenSafe: b42.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,381 cmp50_turing: Cmp50QwenSafe: b42.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,383 cmp50_turing: Cmp50QwenSafe: b42.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,407 cmp50_turing: Cmp50QwenSafe: b42.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,409 cmp50_turing: Cmp50QwenSafe: b42.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,427 cmp50_turing: Cmp50QwenSafe: b42.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,429 cmp50_turing: Cmp50QwenSafe: b42.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,434 cmp50_turing: Cmp50QwenSafe: b43.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,436 cmp50_turing: Cmp50QwenSafe: b43.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,438 cmp50_turing: Cmp50QwenSafe: b43.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,440 cmp50_turing: Cmp50QwenSafe: b43.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,443 cmp50_turing: Cmp50QwenSafe: b43.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,444 cmp50_turing: Cmp50QwenSafe: b43.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,448 cmp50_turing: Cmp50QwenSafe: b43.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,449 cmp50_turing: Cmp50QwenSafe: b43.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,473 cmp50_turing: Cmp50QwenSafe: b43.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,476 cmp50_turing: Cmp50QwenSafe: b43.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,494 cmp50_turing: Cmp50QwenSafe: b43.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,495 cmp50_turing: Cmp50QwenSafe: b43.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,501 cmp50_turing: Cmp50QwenSafe: b44.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,502 cmp50_turing: Cmp50QwenSafe: b44.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,505 cmp50_turing: Cmp50QwenSafe: b44.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,506 cmp50_turing: Cmp50QwenSafe: b44.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,510 cmp50_turing: Cmp50QwenSafe: b44.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,510 cmp50_turing: Cmp50QwenSafe: b44.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,515 cmp50_turing: Cmp50QwenSafe: b44.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,516 cmp50_turing: Cmp50QwenSafe: b44.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,541 cmp50_turing: Cmp50QwenSafe: b44.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,543 cmp50_turing: Cmp50QwenSafe: b44.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,561 cmp50_turing: Cmp50QwenSafe: b44.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,563 cmp50_turing: Cmp50QwenSafe: b44.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,568 cmp50_turing: Cmp50QwenSafe: b45.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,570 cmp50_turing: Cmp50QwenSafe: b45.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,572 cmp50_turing: Cmp50QwenSafe: b45.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,574 cmp50_turing: Cmp50QwenSafe: b45.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,577 cmp50_turing: Cmp50QwenSafe: b45.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,578 cmp50_turing: Cmp50QwenSafe: b45.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,582 cmp50_turing: Cmp50QwenSafe: b45.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,583 cmp50_turing: Cmp50QwenSafe: b45.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,607 cmp50_turing: Cmp50QwenSafe: b45.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,610 cmp50_turing: Cmp50QwenSafe: b45.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,628 cmp50_turing: Cmp50QwenSafe: b45.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,629 cmp50_turing: Cmp50QwenSafe: b45.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,635 cmp50_turing: Cmp50QwenSafe: b46.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,637 cmp50_turing: Cmp50QwenSafe: b46.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,639 cmp50_turing: Cmp50QwenSafe: b46.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,640 cmp50_turing: Cmp50QwenSafe: b46.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,644 cmp50_turing: Cmp50QwenSafe: b46.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,645 cmp50_turing: Cmp50QwenSafe: b46.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,649 cmp50_turing: Cmp50QwenSafe: b46.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,650 cmp50_turing: Cmp50QwenSafe: b46.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,674 cmp50_turing: Cmp50QwenSafe: b46.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,677 cmp50_turing: Cmp50QwenSafe: b46.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,695 cmp50_turing: Cmp50QwenSafe: b46.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,696 cmp50_turing: Cmp50QwenSafe: b46.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,702 cmp50_turing: Cmp50QwenSafe: b47.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,703 cmp50_turing: Cmp50QwenSafe: b47.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,706 cmp50_turing: Cmp50QwenSafe: b47.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,707 cmp50_turing: Cmp50QwenSafe: b47.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,710 cmp50_turing: Cmp50QwenSafe: b47.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,711 cmp50_turing: Cmp50QwenSafe: b47.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,716 cmp50_turing: Cmp50QwenSafe: b47.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,717 cmp50_turing: Cmp50QwenSafe: b47.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,741 cmp50_turing: Cmp50QwenSafe: b47.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,744 cmp50_turing: Cmp50QwenSafe: b47.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,761 cmp50_turing: Cmp50QwenSafe: b47.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,763 cmp50_turing: Cmp50QwenSafe: b47.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,769 cmp50_turing: Cmp50QwenSafe: b48.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,770 cmp50_turing: Cmp50QwenSafe: b48.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,772 cmp50_turing: Cmp50QwenSafe: b48.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,774 cmp50_turing: Cmp50QwenSafe: b48.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,777 cmp50_turing: Cmp50QwenSafe: b48.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,778 cmp50_turing: Cmp50QwenSafe: b48.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,783 cmp50_turing: Cmp50QwenSafe: b48.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,784 cmp50_turing: Cmp50QwenSafe: b48.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,808 cmp50_turing: Cmp50QwenSafe: b48.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,811 cmp50_turing: Cmp50QwenSafe: b48.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,829 cmp50_turing: Cmp50QwenSafe: b48.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,830 cmp50_turing: Cmp50QwenSafe: b48.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,836 cmp50_turing: Cmp50QwenSafe: b49.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,838 cmp50_turing: Cmp50QwenSafe: b49.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,840 cmp50_turing: Cmp50QwenSafe: b49.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,841 cmp50_turing: Cmp50QwenSafe: b49.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,845 cmp50_turing: Cmp50QwenSafe: b49.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,846 cmp50_turing: Cmp50QwenSafe: b49.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,850 cmp50_turing: Cmp50QwenSafe: b49.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,851 cmp50_turing: Cmp50QwenSafe: b49.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,875 cmp50_turing: Cmp50QwenSafe: b49.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,878 cmp50_turing: Cmp50QwenSafe: b49.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,895 cmp50_turing: Cmp50QwenSafe: b49.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,897 cmp50_turing: Cmp50QwenSafe: b49.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,903 cmp50_turing: Cmp50QwenSafe: b50.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,904 cmp50_turing: Cmp50QwenSafe: b50.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,907 cmp50_turing: Cmp50QwenSafe: b50.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,908 cmp50_turing: Cmp50QwenSafe: b50.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,911 cmp50_turing: Cmp50QwenSafe: b50.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,912 cmp50_turing: Cmp50QwenSafe: b50.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,917 cmp50_turing: Cmp50QwenSafe: b50.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,918 cmp50_turing: Cmp50QwenSafe: b50.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,942 cmp50_turing: Cmp50QwenSafe: b50.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,944 cmp50_turing: Cmp50QwenSafe: b50.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,963 cmp50_turing: Cmp50QwenSafe: b50.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,964 cmp50_turing: Cmp50QwenSafe: b50.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,970 cmp50_turing: Cmp50QwenSafe: b51.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,971 cmp50_turing: Cmp50QwenSafe: b51.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,974 cmp50_turing: Cmp50QwenSafe: b51.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,975 cmp50_turing: Cmp50QwenSafe: b51.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,979 cmp50_turing: Cmp50QwenSafe: b51.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,979 cmp50_turing: Cmp50QwenSafe: b51.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,984 cmp50_turing: Cmp50QwenSafe: b51.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:05,985 cmp50_turing: Cmp50QwenSafe: b51.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,009 cmp50_turing: Cmp50QwenSafe: b51.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,012 cmp50_turing: Cmp50QwenSafe: b51.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,030 cmp50_turing: Cmp50QwenSafe: b51.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,031 cmp50_turing: Cmp50QwenSafe: b51.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,037 cmp50_turing: Cmp50QwenSafe: b52.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,039 cmp50_turing: Cmp50QwenSafe: b52.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,041 cmp50_turing: Cmp50QwenSafe: b52.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,042 cmp50_turing: Cmp50QwenSafe: b52.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,046 cmp50_turing: Cmp50QwenSafe: b52.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,047 cmp50_turing: Cmp50QwenSafe: b52.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,051 cmp50_turing: Cmp50QwenSafe: b52.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,052 cmp50_turing: Cmp50QwenSafe: b52.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,076 cmp50_turing: Cmp50QwenSafe: b52.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,078 cmp50_turing: Cmp50QwenSafe: b52.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,096 cmp50_turing: Cmp50QwenSafe: b52.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,098 cmp50_turing: Cmp50QwenSafe: b52.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,103 cmp50_turing: Cmp50QwenSafe: b53.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,105 cmp50_turing: Cmp50QwenSafe: b53.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,107 cmp50_turing: Cmp50QwenSafe: b53.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,108 cmp50_turing: Cmp50QwenSafe: b53.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,114 cmp50_turing: Cmp50QwenSafe: b53.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,115 cmp50_turing: Cmp50QwenSafe: b53.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,119 cmp50_turing: Cmp50QwenSafe: b53.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,120 cmp50_turing: Cmp50QwenSafe: b53.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,144 cmp50_turing: Cmp50QwenSafe: b53.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,146 cmp50_turing: Cmp50QwenSafe: b53.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,163 cmp50_turing: Cmp50QwenSafe: b53.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,165 cmp50_turing: Cmp50QwenSafe: b53.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,171 cmp50_turing: Cmp50QwenSafe: b54.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,172 cmp50_turing: Cmp50QwenSafe: b54.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,175 cmp50_turing: Cmp50QwenSafe: b54.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,176 cmp50_turing: Cmp50QwenSafe: b54.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,179 cmp50_turing: Cmp50QwenSafe: b54.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,180 cmp50_turing: Cmp50QwenSafe: b54.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,185 cmp50_turing: Cmp50QwenSafe: b54.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,186 cmp50_turing: Cmp50QwenSafe: b54.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,210 cmp50_turing: Cmp50QwenSafe: b54.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,212 cmp50_turing: Cmp50QwenSafe: b54.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,230 cmp50_turing: Cmp50QwenSafe: b54.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,232 cmp50_turing: Cmp50QwenSafe: b54.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,237 cmp50_turing: Cmp50QwenSafe: b55.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,239 cmp50_turing: Cmp50QwenSafe: b55.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,241 cmp50_turing: Cmp50QwenSafe: b55.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,242 cmp50_turing: Cmp50QwenSafe: b55.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,246 cmp50_turing: Cmp50QwenSafe: b55.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,247 cmp50_turing: Cmp50QwenSafe: b55.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,251 cmp50_turing: Cmp50QwenSafe: b55.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,252 cmp50_turing: Cmp50QwenSafe: b55.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,276 cmp50_turing: Cmp50QwenSafe: b55.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,279 cmp50_turing: Cmp50QwenSafe: b55.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,297 cmp50_turing: Cmp50QwenSafe: b55.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,298 cmp50_turing: Cmp50QwenSafe: b55.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,304 cmp50_turing: Cmp50QwenSafe: b56.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,306 cmp50_turing: Cmp50QwenSafe: b56.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,308 cmp50_turing: Cmp50QwenSafe: b56.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,309 cmp50_turing: Cmp50QwenSafe: b56.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,313 cmp50_turing: Cmp50QwenSafe: b56.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,314 cmp50_turing: Cmp50QwenSafe: b56.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,318 cmp50_turing: Cmp50QwenSafe: b56.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,319 cmp50_turing: Cmp50QwenSafe: b56.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,343 cmp50_turing: Cmp50QwenSafe: b56.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,346 cmp50_turing: Cmp50QwenSafe: b56.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,363 cmp50_turing: Cmp50QwenSafe: b56.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,365 cmp50_turing: Cmp50QwenSafe: b56.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,370 cmp50_turing: Cmp50QwenSafe: b57.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,372 cmp50_turing: Cmp50QwenSafe: b57.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,374 cmp50_turing: Cmp50QwenSafe: b57.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,375 cmp50_turing: Cmp50QwenSafe: b57.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,379 cmp50_turing: Cmp50QwenSafe: b57.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,380 cmp50_turing: Cmp50QwenSafe: b57.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,385 cmp50_turing: Cmp50QwenSafe: b57.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,386 cmp50_turing: Cmp50QwenSafe: b57.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,410 cmp50_turing: Cmp50QwenSafe: b57.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,412 cmp50_turing: Cmp50QwenSafe: b57.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,430 cmp50_turing: Cmp50QwenSafe: b57.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,432 cmp50_turing: Cmp50QwenSafe: b57.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,437 cmp50_turing: Cmp50QwenSafe: b58.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,439 cmp50_turing: Cmp50QwenSafe: b58.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,441 cmp50_turing: Cmp50QwenSafe: b58.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,442 cmp50_turing: Cmp50QwenSafe: b58.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,446 cmp50_turing: Cmp50QwenSafe: b58.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,447 cmp50_turing: Cmp50QwenSafe: b58.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,452 cmp50_turing: Cmp50QwenSafe: b58.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,453 cmp50_turing: Cmp50QwenSafe: b58.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,477 cmp50_turing: Cmp50QwenSafe: b58.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,479 cmp50_turing: Cmp50QwenSafe: b58.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,497 cmp50_turing: Cmp50QwenSafe: b58.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,498 cmp50_turing: Cmp50QwenSafe: b58.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,504 cmp50_turing: Cmp50QwenSafe: b59.attn.add_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,505 cmp50_turing: Cmp50QwenSafe: b59.attn.to_q: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,508 cmp50_turing: Cmp50QwenSafe: b59.attn.add_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,509 cmp50_turing: Cmp50QwenSafe: b59.attn.to_k: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,512 cmp50_turing: Cmp50QwenSafe: b59.attn.add_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,513 cmp50_turing: Cmp50QwenSafe: b59.attn.to_v: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,518 cmp50_turing: Cmp50QwenSafe: b59.attn.to_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,519 cmp50_turing: Cmp50QwenSafe: b59.attn.to_add_out: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,543 cmp50_turing: Cmp50QwenSafe: b59.img_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,545 cmp50_turing: Cmp50QwenSafe: b59.img_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,563 cmp50_turing: Cmp50QwenSafe: b59.txt_mlp.fc1: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+2026-12-16 19:07:06,565 cmp50_turing: Cmp50QwenSafe: b59.txt_mlp.fc2: LoRA is added to the weight the stock way (not a ComfyUI-GGUF layer)
+[ 248.2s] INFO ЧАСТИ ПРОХОДА НЕ СЧИТАЮТСЯ (замер удлинил проход больше чем на 5 %): {'проход_с': 4.029, 'с': {'веса': 1.12, 'умножения': 1.13, 'поэлементное': 0.314, 'ветка LoRA': 0.001, 'RoPE': 0.156, 'внимание': 0.933, 'прочее': 0.374}, 'вызовов': {'веса': 3380, 'умножения': 846, 'поэлементное': 1652, 'ветка LoRA': 720, 'RoPE': 120, 'внимание': 60}}; проход без замера (медиана) 3.731 с
+[ 256.7s] INFO VAE: {'device': 'cuda:0', 'dtype': 'torch.float16'}
+[ 259.8s] INFO PSNR свободного прогона (справочно): 27.12 дБ; эталон со сдвигом на 8 пикселей 18.91 дБ
+[ 260.2s] INFO PSNR ведомого шага 8 (справочно): 61.51 дБ
+[ 260.4s] GATE PASS картинки.сохранены final_ref.png, final_node.png
+[ 260.4s] ВСЕГО 260 с; ворот 55, не пройдено: нет
+TABLE код   вариант                                     шаг 1      шаг 2      шаг 3      шаг 4      шаг 8  с, шаг 2
+TABLE node  Q1f: слитные ядра                       1.310e-02  8.135e-03  6.747e-03  3.934e-03  2.299e-03      4.11
+TABLE v4    v4 (Q1e)                                1.310e-02  8.135e-03  6.747e-03  3.934e-03  2.299e-03      4.71
+TABLE off   КОНТРОЛЬ: Q1f, FUSED=0                  1.310e-02          -          -          -          -         -
+TABLE drop  КОНТРОЛЬ: Q1f без LoRA                  2.797e-01          -          -          -          -         -
+TABLE V7    fp32, 8 битов (мерка bf16), из Q1d      6.745e-02  6.717e-02  5.577e-02  5.310e-02  1.614e-02         -
+TABLE свободный прогон: 31.7 с, эталон 123.1 с (x3.88), PSNR 27.12
+Q1F_SPEED проход: медиана 3.731 с, среднее 3.962 с; цель 3.4 с не достигнута
+Q1F_SKIPPED нет
+журнал: /home/lmserver/ny/Q1f/run_20261216T190302Z/q1f.log   результат: /home/lmserver/ny/Q1f/run_20261216T190302Z/result.json
+Q1F_VERDICT PASS
