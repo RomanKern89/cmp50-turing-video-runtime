@@ -1,5 +1,5 @@
 import os, sys
-sys.path.insert(0, r"G:/PearlCoin/cmp50-studio/tve/rt6")
+sys.path.insert(0, r"<repo>/tve/rt6")
 os.environ["TVE6_CUBIN"] = os.path.abspath(sys.argv[1])
 import torch
 import tve6, up_fold as U

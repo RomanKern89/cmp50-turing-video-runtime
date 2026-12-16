@@ -212,8 +212,8 @@ def drive(variant, gdir, rawb, extra=()):
         sys.argv = old
 
 
-def verdict(gdir, rawb):
-    r = subprocess.run([sys.executable, "-B", os.path.join(CODE, "rt3_verdict.py"), gdir, rawb], capture_output=True,
+def verdict(gdir, rawb, mode="full"):
+    r = subprocess.run([sys.executable, "-B", os.path.join(CODE, "rt3_verdict.py"), gdir, rawb, mode], capture_output=True,
                        text=True, timeout=120)
     v = json.load(open(os.path.join(gdir, "verdict.json")))
     fails = sorted(c[0] for c in v["checks"] if c[1] == "FAIL")
@@ -258,7 +258,7 @@ ok(rc == 0 and not fails and out.strip().splitlines()[-1].startswith("RT3_GATE P
    "verdict: identical outputs -> PASS (rc %d, fails %s)" % (rc, fails))
 
 
-def variant_case(name, expect, mutate):
+def variant_case(name, expect, mutate, mode="full"):
     d = os.path.join(WORK, "neg_" + name)
     shutil.rmtree(d, ignore_errors=True)
     shutil.copytree(G, d)
@@ -271,7 +271,7 @@ def variant_case(name, expect, mutate):
     if os.path.exists(RAWB + "_rt3.rt3hash.json"):
         shutil.copyfile(RAWB + "_rt3.rt3hash.json", rb + "_rt3.rt3hash.json")
     mutate(d, rb)
-    rc_, f_, out_ = verdict(d, rb)
+    rc_, f_, out_ = verdict(d, rb, mode)
     last = out_.strip().splitlines()[-1] if out_.strip() else ""
     if expect:
         ok(rc_ == 1 and f_ == expect and last.startswith("RT3_GATE FAIL"),
@@ -283,6 +283,7 @@ def variant_case(name, expect, mutate):
         for ext in (".rgb48", ".json", ".rt3hash.json"):
             if os.path.exists(rb + "_" + v + ext):
                 os.remove(rb + "_" + v + ext)
+    return last
 
 
 def jedit(path, fn):
@@ -307,10 +308,21 @@ variant_case("up_stride", ["G_UP"], lambda d, rb: jedit(os.path.join(d, "probe_r
                                                          lambda o: o.__setitem__("stride", [1, 2, 3, 4])))
 variant_case("path_stock", ["G_PATH"], lambda d, rb: jedit(os.path.join(d, "probe_rt3_dec.json"),
                                                            lambda o: o["stats"]["Cmp50RT3VAEDecodeTiled"].__setitem__("path", "stock")))
-variant_case("run_error", ["G_RUNS"], lambda d, rb: jedit(os.path.join(d, "run_rt3.json"),
-                                                          lambda o: o.__setitem__("status", "error")))
+last_ = variant_case("run_error", ["G_RUNS"], lambda d, rb: jedit(os.path.join(d, "run_rt3.json"),
+                                                                  lambda o: o.__setitem__("status", "error")))
+ok("times n/a" in last_ and "s/frame" not in last_, "failed run -> no speed numbers in the last line: %s" % last_[:160])
 variant_case("bw_corrupt", ["G_BW"], lambda d, rb: jedit(os.path.join(d, "bw.json"),
                                                          lambda o: o.__setitem__("h2d_pinned_ok", False)))
+# pinned/pageable x1.05 (the CMP host measured x1.01): a measurement by default, a check with RT3_GATE_BW_CTRL=1
+variant_case("bw_no_gain", [], lambda d, rb: jedit(os.path.join(d, "bw.json"),
+                                                   lambda o: o.__setitem__("pinned_over_pageable_d2h", 1.05)))
+os.environ["RT3_GATE_BW_CTRL"] = "1"
+variant_case("bw_no_gain_ctrl", ["G_BW_CTRL"], lambda d, rb: jedit(os.path.join(d, "bw.json"),
+                                                                   lambda o: o.__setitem__("pinned_over_pageable_d2h", 1.05)))
+variant_case("bw_gain_ctrl", [], lambda d, rb: None)
+os.environ.pop("RT3_GATE_BW_CTRL")
+variant_case("bw_slow", ["G_BW"], lambda d, rb: jedit(os.path.join(d, "bw.json"),
+                                                      lambda o: o.__setitem__("d2h_pinned_gbs", 1.4)))
 variant_case("mem_over", ["G_MEM"], lambda d, rb: jedit(os.path.join(d, "run_rt3.json"),
                                                         lambda o: o["whole"].__setitem__("mem_max_mib", 20471.0)))
 def peaks(grow):
@@ -324,6 +336,27 @@ variant_case("mem_grow_300MB", ["G_MEM"], peaks(3e8))
 variant_case("mem_grow_200MB", [], peaks(2e8))
 variant_case("post_hash", ["G_POST"], lambda d, rb: jedit(rb + "_rt3.rt3hash.json",
                                                           lambda o: o["post"].__setitem__(0, "f" * 64)))
+
+
+def rt3only_strip(d, rb):
+    """rt3only gate dir: no stock run, no stock probes, no stock raw."""
+    for f in ("run_stock.json", "probe_stock_up.json", "probe_stock_dec.json", "probe_stock_post.json"):
+        if os.path.exists(os.path.join(d, f)):
+            os.remove(os.path.join(d, f))
+    for ext in (".rgb48", ".json"):
+        os.remove(rb + "_stock" + ext)
+
+
+def rt3only_short(d, rb):
+    rt3only_strip(d, rb)
+    jedit(rb + "_rt3.json", lambda o: o.update(frames=o["frames"] - 1, bytes=o["bytes"] - o["frame_bytes"]))
+
+
+variant_case("rt3only_ok", [], rt3only_strip, mode="rt3only")
+variant_case("rt3only_short", ["G_RAWOK"], rt3only_short, mode="rt3only")
+variant_case("rt3only_runerr", ["G_RUNS"], lambda d, rb: (rt3only_strip(d, rb), jedit(
+    os.path.join(d, "run_rt3.json"), lambda o: o.__setitem__("errors", [{"exception_message": "x"}]))), mode="rt3only")
+variant_case("full_no_stock", ["G_DEC", "G_POST", "G_RAW", "G_RUNS", "G_RUNS_stock", "G_UP"], rt3only_strip)
 
 # ------------------------------------------------------------------ 4. driver negative control
 G2 = os.path.join(WORK, "gate_err")

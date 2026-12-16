@@ -23,6 +23,15 @@ QUICK = "--quick" in sys.argv
 DEV = torch.device("cuda" if "--cuda" in sys.argv else "cpu")   # --cuda: both paths run the stub VAE on the card
 torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "4")))
 FAILS = []
+# --infer: everything under torch.inference_mode, as ComfyUI executes nodes (the 20:25Z gate failure: an in-place copy
+# into an inference tensor from the stager's worker thread). CMP50_RT3_CPU_STAGER=thread: the threaded stager on CPU.
+INFER = "--infer" in sys.argv
+if INFER:
+    _IM = torch.inference_mode()
+    _IM.__enter__()
+EXP_STAGER = "_Rt3Stager" if DEV.type == "cuda" or os.environ.get("CMP50_RT3_CPU_STAGER") == "thread" else "_Rt3SyncStager"
+print("mode: device %s, inference_mode %s, expected stager %s" % (DEV, torch.is_inference_mode_enabled(), EXP_STAGER),
+      flush=True)
 
 
 def check(name, ok, info=""):
@@ -133,11 +142,15 @@ def run_pair(name, x, tile, ov, encode, env=None, rt3_out=None, expect_none=Fals
     x = x.to(DEV)
     old = {k: os.environ.get(k) for k in env}
     os.environ.update(env)
+    err = None
     try:
         t0 = time.time()
         ref = stock_tiled_vae(x, StubVAE(), tile_size=tile, tile_overlap=ov, encode=encode)
         t1 = time.time()
-        got = B._rt3_tiled_vae(x, StubVAE(), tile, ov, encode, rt3_out)
+        try:
+            got = B._rt3_tiled_vae(x, StubVAE(), tile, ov, encode, rt3_out)
+        except Exception as e:  # noqa: BLE001  (reported as a FAIL with the message, the run goes on)
+            got, err = None, e
         t2 = time.time()
     finally:
         for k, v in old.items():
@@ -150,11 +163,15 @@ def run_pair(name, x, tile, ov, encode, env=None, rt3_out=None, expect_none=Fals
         return ref, got
     if rt3_out == "processed":
         ref = ref.to(dtype=torch.float32, copy=True).add_(1.0).div_(2.0).clamp_(0.0, 1.0)   # sd.py output path
-    ok = got is not None and same_bits(got, ref)
+    if err is not None:
+        check(name, False, "RT3 raised %s: %s" % (type(err).__name__, str(err).splitlines()[0] if str(err) else ""))
+        return ref, None
     st = dict(B.RT3_LAST)
-    check(name, ok, "%s -> %s | stock %.2fs rt3 %.2fs | tiles %s cells %s d2h %.1fMB parked %.1fMB %s" % (
+    ok = got is not None and same_bits(got, ref) and st.get("stager") == EXP_STAGER
+    check(name, ok, "%s -> %s | stock %.2fs rt3 %.2fs | tiles %s cells %s d2h %.1fMB parked %.1fMB stager %s %s" % (
         tuple(x.shape), tuple(ref.shape), t1 - t0, t2 - t1, st.get("tiles"), st.get("cells"),
-        st.get("d2h_bytes", 0) / 1e6, st.get("parked_bytes", 0) / 1e6, "" if ok else info(got, ref)))
+        st.get("d2h_bytes", 0) / 1e6, st.get("parked_bytes", 0) / 1e6, st.get("stager"),
+        "" if ok else ("expected stager %s; " % EXP_STAGER) + (info(got, ref) if got is not None else "")))
     return ref, got
 
 

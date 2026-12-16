@@ -1,9 +1,9 @@
 # Общие правила для исполнителей волны 1 (программа PERF-PROGRAM-2026-12-08) — ПРОЧИТАТЬ ЦЕЛИКОМ ДО РАБОТЫ
 
-План и постановка пакетов: `G:/PearlCoin/cmp50-studio/tve/PERF-PROGRAM-2026-12-08.md` (руководитель Fable 5.2).
-Ревью с номерами строк: `G:/PearlCoin/cmp50-studio/tve/REVIEW-LEAD-2026-12-08.md`. Твой пакет описан в п. 5.
-Сокращения: `tve/` = `G:/PearlCoin/cmp50-studio/tve/`, `prod/` = `G:/Multfilm/episodes/ep01/prod/`,
-сервер lmserver 192.168.1.215, `M` = `/home/lmserver/mf1207`.
+План и постановка пакетов: `<repo>/tve/PERF-PROGRAM-2026-12-08.md` (руководитель Fable 5.2).
+Ревью с номерами строк: `<repo>/tve/REVIEW-LEAD-2026-12-08.md`. Твой пакет описан в п. 5.
+Сокращения: `tve/` = `<repo>/tve/`, `prod/` = `<film>/episodes/ep01/prod/`,
+сервер lmserver <server>, `M` = `/home/lmserver/mf1207`.
 
 ## Что сейчас идёт на сервере (НЕ МЕШАТЬ)
 Юнит `ep01-prod4k` (скрипт `M/prod4k.sh`, md5 9bb70357) — 4K-прогон эпизода, ~8 ч, старт 17:27:55Z 2026-12-08.
@@ -20,12 +20,12 @@
 2. Править `M/prod4k.sh`, дерево `/opt/ai/ComfyUI`, юниты `comfyui@*`, `ep01-prod4k`, файлы прода в `/data/ep01`
    (кроме своего `/data/ep01/ops4k/<ID>/` и `/data/ep01/gpuwin/`), перезапускать сервисы, трогать `studio-cards`,
    `vfset`, профиль майнера (`miner.env`), drop-ins systemd.
-3. RTX 3090 (192.168.8.65) — не трогать вообще. RTX 3070 на ПК — только лёгкие проверки (на ней майнер пользователя).
-4. Печатать секреты: `G:/PearlCoin/cmp50hx-unlock/ssh.txt`, HF-токен, любые пароли. lm.py читает их сам.
+3. RTX 3090 (<other-host>) — не трогать вообще. RTX 3070 на ПК — только лёгкие проверки (на ней майнер пользователя).
+4. Печатать секреты: `<cmp50hx-unlock>/ssh.txt`, HF-токен, любые пароли. lm.py читает их сам.
 5. Не удалять чужие файлы; Docker-данные не трогать.
 
 ## Как работать с сервером
-`MSYS_NO_PATHCONV=1 PYTHONUTF8=1 python G:/PearlCoin/cmp50-studio/tools/lm.py <mode> ...` (из Git Bash):
+`MSYS_NO_PATHCONV=1 PYTHONUTF8=1 python <repo>/tools/lm.py <mode> ...` (из Git Bash):
 `cmd "<простая строка без вложенных кавычек>"`, `run LOCAL_SCRIPT.sh` (bash-скрипт как lmserver), `sudo LOCAL_SCRIPT.sh`,
 `scmd "<простая строка>"` (sudo), `put LOCAL REMOTE`, `get REMOTE LOCAL`. Команды с кавычками, `|`, `$( )`, циклами —
 ТОЛЬКО скриптом-файлом через `run`/`sudo`. На сервере `tail` требует `-n N` (uutils). Python на ПК — с `PYTHONUTF8=1`.

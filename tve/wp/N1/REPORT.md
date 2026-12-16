@@ -1,6 +1,6 @@
 <!-- saved by main agent from transcript of wave1-reports, message 2026-12-08T18:58:43.487Z (subagents may not write REPORT files: hook) -->
 
-## N1: prompt linter (`G:/Multfilm/episodes/ep01/prod/prompt_lint.py`, md5 aaf23e71)
+## N1: prompt linter (`<film>/episodes/ep01/prod/prompt_lint.py`, md5 aaf23e71)
 
 **Verdict: PASS.**
 

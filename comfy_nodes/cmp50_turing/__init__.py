@@ -382,3 +382,14 @@ try:  # S2 (2026-12-08): raw master dump for the ProRes finalizer; never fatal f
     _s2_register(NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS)
 except Exception:  # noqa: BLE001
     LOG.exception("cmp50_turing: S2 node Cmp50ProResRaw not registered")
+try:  # RT3 (2026-12-09): frames on the card (bit-exact twins of ImageScaleBy, VAEEncodeTiled, VAEDecodeTiled + tail)
+    from .rt3_nodes import register as _rt3_register
+    _rt3_register(NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS)
+except Exception:  # noqa: BLE001
+    LOG.exception("cmp50_turing: RT3 nodes not registered")
+
+try:  # Q1 (2026-12-16): Qwen-Image FP16-safe, EXPERIMENTAL; never fatal for the nodes above
+    from .qwen_safe import register as _q1_register
+    _q1_register(NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS)
+except Exception:  # noqa: BLE001
+    LOG.exception("cmp50_turing: Q1 node Cmp50QwenSafe not registered")

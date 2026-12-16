@@ -1,6 +1,6 @@
 import sys, os
-sys.path.insert(0, r"G:/PearlCoin/cmp50-studio/tve/rt6")
-sys.argv = ["fold_test.py", r"G:/PearlCoin/cmp50-studio/tve/wp/RT6/data/up_weights.safetensors"]
+sys.path.insert(0, r"<repo>/tve/rt6")
+sys.argv = ["fold_test.py", r"<repo>/tve/wp/RT6/data/up_weights.safetensors"]
 import torch, fold_test as T
 gen = torch.Generator().manual_seed(7)
 rw = T.real_weights(sys.argv[1])

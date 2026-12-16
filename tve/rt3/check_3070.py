@@ -23,6 +23,10 @@ import rt3_nodes as N  # noqa: E402
 
 DEV = torch.device("cuda")
 FAILS = []
+if "--infer" in sys.argv:   # as ComfyUI executes nodes (RawWriter's thread, PinnedStager under inference mode)
+    _IM = torch.inference_mode()
+    _IM.__enter__()
+print("inference_mode", torch.is_inference_mode_enabled())
 
 
 def check(name, ok, info=""):

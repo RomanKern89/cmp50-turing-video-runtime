@@ -137,6 +137,6 @@ HMMA с накоплением в fp32 работает на полной ско
 - `rt8_gate.sh` cd6289f6bea75db5472ba77fd9d0909d.
 - `rt8_peak.cu` 23834be60aabd59d91dd756693a1756c.
 - `rt8_peak.cubin` 3d2164096f55907b0ea5a9494ab209cc.
-- Всё лежит в `G:/PearlCoin/cmp50-studio/tve/rt8/` и `/data/ep01/ops4k/RT8/`. Данные окна — в `G:/PearlCoin/cmp50-studio/tve/rt8/win1/`.
+- Всё лежит в `<repo>/tve/rt8/` и `/data/ep01/ops4k/RT8/`. Данные окна — в `<repo>/tve/rt8/win1/`.
 - Реестр ошибок: ERR-143836 (буфер RoPE на CPU в бенче вне ModelPatcher) и ERR-143837 (ворота пути по доле времени), уроки дописаны в EXTENDED_MEMORY.
-- Чекпоинты: `G:/PearlCoin/cmp50-studio/tve/wp/RT8/CHECKPOINT.md` и `memory/checkpoint_2026_12_08_rt8_imma.md`; строка в `MEMORY.md` обновлена.
+- Чекпоинты: `<repo>/tve/wp/RT8/CHECKPOINT.md` и `memory/checkpoint_2026_12_08_rt8_imma.md`; строка в `MEMORY.md` обновлена.

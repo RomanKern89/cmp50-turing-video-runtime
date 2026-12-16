@@ -113,7 +113,7 @@ sudo /home/lmserver/mf1207/ops4k/gpuwin.sh --bg N 15 RT6 -- /home/lmserver/rt6/r
 - 8 Б спилла в tve6h не убраны.
 
 ## 7. Файлы
-Все в `G:\PearlCoin\cmp50-studio\tve\rt6\`; копии в `/home/lmserver/rt6/`, md5 совпадают.
+Все в `<repo>\tve\rt6\`; копии в `/home/lmserver/rt6/`, md5 совпадают.
 
 | Файл | md5 | Что |
 |---|---|---|
@@ -128,4 +128,4 @@ sudo /home/lmserver/mf1207/ops4k/gpuwin.sh --bg N 15 RT6 -- /home/lmserver/rt6/r
 | `local_test_v6.py` | 010f2127 | проверки на RTX 3070 |
 | `rt6_gate.py` / `rt6_gate.sh` | 36815de9 / 8a62a0c9 | GPU-ворота |
 
-Логи и JSON лежат в `G:\PearlCoin\cmp50-studio\tve\wp\RT6\` (`fold_test_local`, `fold_e2e`, `fold_real`, `local_test_v6`, `smoke\`); серверные данные — в `/data/ep01/ops4k/RT6/`. Рабочий чекпоинт — `G:\PearlCoin\cmp50-studio\tve\wp\RT6\CHECKPOINT.md`, чекпоинт в памяти проекта обновлён.
+Логи и JSON лежат в `<repo>\tve\wp\RT6\` (`fold_test_local`, `fold_e2e`, `fold_real`, `local_test_v6`, `smoke\`); серверные данные — в `/data/ep01/ops4k/RT6/`. Рабочий чекпоинт — `<repo>\tve\wp\RT6\CHECKPOINT.md`, чекпоинт в памяти проекта обновлён.

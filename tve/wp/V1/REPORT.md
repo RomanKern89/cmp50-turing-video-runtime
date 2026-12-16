@@ -45,7 +45,7 @@
 
 I wrote the 20-minute checkpoint to `tve/wp/K1/CHECKPOINT.md` and the project memory.
 
-Files are in `G:/PearlCoin/cmp50-studio/tve/wp/K1/` (server copies in `/data/ep01/ops4k/K1/`):
+Files are in `<repo>/tve/wp/K1/` (server copies in `/data/ep01/ops4k/K1/`):
 - `gate_win1/` (window logs)
 - `k1_hostcost.py`
 - `k1_hostcost_abl.py`

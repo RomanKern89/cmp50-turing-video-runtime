@@ -8,7 +8,7 @@
   nodes_frame_interpolation 210332ca, video_types 10b51adf, nodes_video 13f539c3.
 - Версии на сервере: PIL 13.0.0, numpy 2.5.4, torch 2.11.0+cu130. CPU E5-2696 v3 18c/36t, ОЗУ 121 ГБ (71 доступно).
 - Прод: SR4K_CHUNK=21/1, воркеры env CMP50_TVE=1 SEEDVR2_RESIDENT=1 expandable_segments.
-- ПК: CUDA-torch есть в `C:/Users/ONYX/miniconda3/envs/dronecv/python.exe` (torch 2.5.1+cu121) — для лёгких проверок 3070.
+- ПК: CUDA-torch есть в `<miniconda>/envs/dronecv/python.exe` (torch 2.5.1+cu121) — для лёгких проверок 3070.
 - Следующий шаг: таблица фактов (a), затем rt3_patch.py (склейка на карте), rt3_lanczos.py, хвост LAB+RIFE+квант.
 
 ## 18:58Z 2026-12-08 (после сброса лимита 18:50Z)

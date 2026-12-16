@@ -19,9 +19,9 @@
 ---
 
 Файлы:
-- Код: `G:\PearlCoin\cmp50-studio\comfy_nodes\cmp50_turing\prores_async.py`, `G:\PearlCoin\cmp50-studio\comfy_nodes\cmp50_turing\__init__.py`, `G:\PearlCoin\cmp50-studio\tve\wp\S1\sr4k.py`, `G:\PearlCoin\cmp50-studio\tve\wp\S1\verify_masters.py`, `G:\PearlCoin\cmp50-studio\tve\wp\S1\check_s12.py`
-- Ворота и тесты: `G:\PearlCoin\cmp50-studio\tve\wp\S2\s2_gate.sh`, `G:\PearlCoin\cmp50-studio\tve\wp\S2\s2_verdict.py`, `G:\PearlCoin\cmp50-studio\tve\wp\S2\s2_cpu_test2.py`, `G:\PearlCoin\cmp50-studio\tve\wp\S2\s2_gate_mock.py`
-- Выкат: каталог `G:\PearlCoin\cmp50-studio\tve\wp\S2\d1\` (`s2_deploy.sh`, `s2_rollback.sh`, `s2_d1lib.sh`, `s2_d1_mock.py`) и `G:\PearlCoin\cmp50-studio\tve\wp\S2\stage\`
-- Чекпоинт: `G:\PearlCoin\cmp50-studio\tve\wp\S2\CHECKPOINT.md`
+- Код: `<repo>\comfy_nodes\cmp50_turing\prores_async.py`, `<repo>\comfy_nodes\cmp50_turing\__init__.py`, `<repo>\tve\wp\S1\sr4k.py`, `<repo>\tve\wp\S1\verify_masters.py`, `<repo>\tve\wp\S1\check_s12.py`
+- Ворота и тесты: `<repo>\tve\wp\S2\s2_gate.sh`, `<repo>\tve\wp\S2\s2_verdict.py`, `<repo>\tve\wp\S2\s2_cpu_test2.py`, `<repo>\tve\wp\S2\s2_gate_mock.py`
+- Выкат: каталог `<repo>\tve\wp\S2\d1\` (`s2_deploy.sh`, `s2_rollback.sh`, `s2_d1lib.sh`, `s2_d1_mock.py`) и `<repo>\tve\wp\S2\stage\`
+- Чекпоинт: `<repo>\tve\wp\S2\CHECKPOINT.md`
 - Журналы на сервере: `/data/ep01/ops4k/S2/{cpu2.log, mock.log, d1mock.log}`
 

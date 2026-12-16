@@ -4,9 +4,9 @@ K 256->256 kt=3   45x  77 res=1 r1 | equal ALL | neg - | v5 22.7 TF v6 23.3 TF (
 K 128->128 kt=3   64x  96 res=0 r0 | equal ALL | neg {'tap_swap_equal': False, 'shift_equal': False} | v5 21.0 TF v6 21.2 TF (x1.009) @ 1966/1990 MHz 124/124 W cap 100% | v6 10.6 TF/GHz 23% peak | PASS
 == part kernel PASS in 17 s
 Traceback (most recent call last):
-  File "G:\PearlCoin\cmp50-studio\tve\rt6\rt6_gate.py", line 548, in <module>
+  File "<repo>\tve\rt6\rt6_gate.py", line 548, in <module>
     ok, data = fn()
-  File "G:\PearlCoin\cmp50-studio\tve\rt6\rt6_gate.py", line 318, in part_fold
+  File "<repo>\tve\rt6\rt6_gate.py", line 318, in part_fold
     from safetensors.torch import load_file
 ModuleNotFoundError: No module named 'safetensors'
 == part fold FAIL in 0 s

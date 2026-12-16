@@ -51,7 +51,9 @@ def _rt3_env_on():
 def _rt3_wanted(x, rt3):
     if rt3 is None:
         rt3 = _rt3_env_on()
-    return bool(rt3) and getattr(x, "is_cuda", False) and x.dim() == 5
+    # CPU tensors only for the CPU node tests (CMP50_RT3_ALLOW_CPU=1); prod: card tensors only
+    on_dev = getattr(x, "is_cuda", False) or _rt3_os.environ.get("CMP50_RT3_ALLOW_CPU") == "1"
+    return bool(rt3) and on_dev and x.dim() == 5
 
 
 def _rt3_storage_device():
@@ -70,11 +72,19 @@ def _rt3_int_env(name, default):
 
 
 class _Rt3Stager:
-    """Device -> CPU copies through pinned slots on a side stream; the CPU half runs in one worker thread."""
+    """Device -> CPU copies through pinned slots on a side stream; the CPU half runs in one worker thread.
+
+    The worker thread runs dst.copy_(stage) under the caller's inference mode (captured in put): ComfyUI executes nodes
+    under torch.inference_mode, which is thread-local, and dst is a view of an output made in that mode (an inference
+    tensor) - an in-place copy into it from a thread outside the mode raises (gate 2026-12-08 20:25Z). Slot buffers
+    are made with inference mode off (normal tensors), so a slot can be reused by callers in either mode.
+    On a CPU device (tests only, CMP50_RT3_CPU_STAGER=thread) the first copy is synchronous; the worker thread and its
+    copy are the same as on the card."""
 
     def __init__(self, device, slot_bytes, nslots):
         self.device = device
-        self.stream = _rt3_torch.cuda.Stream(device=device)
+        self.cuda = device.type == "cuda"
+        self.stream = _rt3_torch.cuda.Stream(device=device) if self.cuda else None
         self.slot_bytes = int(slot_bytes)
         with _RT3_PINNED_LOCK:
             pool = _RT3_PINNED.setdefault(str(device), [])
@@ -107,19 +117,27 @@ class _Rt3Stager:
             self.futs[i] = None
         buf = self.bufs[i]
         if buf is None or buf.numel() < nbytes:
-            buf = _rt3_torch.empty((max(nbytes, self.slot_bytes),), dtype=_rt3_torch.uint8, pin_memory=True)
+            with _rt3_torch.inference_mode(False):
+                buf = _rt3_torch.empty((max(nbytes, self.slot_bytes),), dtype=_rt3_torch.uint8, pin_memory=self.cuda)
             self.bufs[i] = buf
         stage = buf[:nbytes].view(src.dtype).view(src.shape)
-        self.stream.wait_stream(_rt3_torch.cuda.current_stream(self.device))
-        with _rt3_torch.cuda.stream(self.stream):
-            stage.copy_(src, non_blocking=True)
-            ev = _rt3_torch.cuda.Event()
-            ev.record(self.stream)
-        src.record_stream(self.stream)
+        if self.cuda:
+            self.stream.wait_stream(_rt3_torch.cuda.current_stream(self.device))
+            with _rt3_torch.cuda.stream(self.stream):
+                stage.copy_(src, non_blocking=True)
+                ev = _rt3_torch.cuda.Event()
+                ev.record(self.stream)
+            src.record_stream(self.stream)
+        else:
+            stage.copy_(src)
+            ev = None
+        im = _rt3_torch.is_inference_mode_enabled()
 
-        def finish(ev=ev, dst=dst, stage=stage):
-            ev.synchronize()
-            dst.copy_(stage)
+        def finish(ev=ev, dst=dst, stage=stage, im=im):
+            if ev is not None:
+                ev.synchronize()
+            with _rt3_torch.inference_mode(im):   # the caller's mode: dst may be an inference tensor
+                dst.copy_(stage)
         self.futs[i] = self.pool.submit(finish)
         self.bytes += nbytes
         self.copies += 1
@@ -290,7 +308,7 @@ def _rt3_tiled_vae(x, vae_model, tile_size, tile_overlap, encode, rt3_out=None):
     stats = dict(tiles=len(tiles), cells=len(cells), d2h_bytes=0, parked_bytes=0, blend_s=0.0, run_s=0.0,
                  encode=bool(encode), processed=processed, park=park, out_dtype=str(out_dtype))
     on_cuda = dev.type == "cuda"
-    if on_cuda:
+    if on_cuda or _rt3_os.environ.get("CMP50_RT3_CPU_STAGER") == "thread":
         stager = _Rt3Stager(dev, _rt3_int_env("CMP50_RT3_SLOT_MB", 64) << 20, _rt3_int_env("CMP50_RT3_SLOTS", 3))
     else:
         stager = _Rt3SyncStager()
@@ -395,6 +413,7 @@ def _rt3_tiled_vae(x, vae_model, tile_size, tile_overlap, encode, rt3_out=None):
         stager.close()
         fw_dev.clear()
         den = None
+    stats["stager"] = type(stager).__name__
     stats["d2h_bytes"] = stager.bytes
     stats["d2h_copies"] = stager.copies
     stats["total_s"] = _rt3_time.time() - t_start

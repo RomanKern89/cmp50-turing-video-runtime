@@ -19,7 +19,7 @@ NEW = os.path.join(HERE, "sr4k.py")
 if "--sr4k" in sys.argv:
     NEW = sys.argv[sys.argv.index("--sr4k") + 1]
 OLD = os.path.join(HERE, "base", "sr4k.dd72095f.py")
-CUT = "G:/Multfilm/episodes/ep01/prod/final_cut_4k.py"
+CUT = "<film>/episodes/ep01/prod/final_cut_4k.py"
 CHUNK = "21/1"   # prod4k_chunk.txt of the running pass (SR4K_CHUNK)
 MODEL = "7b"
 

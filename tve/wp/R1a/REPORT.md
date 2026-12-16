@@ -2,7 +2,7 @@
 
 ## R1a: sharpness pulse from RIFE ×3
 
-**Metric** (`G:/Multfilm/_analysis/rife/sharp_pulse.py`, md5 0c86493f):
+**Metric** (`<film>/_analysis/rife/sharp_pulse.py`, md5 0c86493f):
 - Each frame gets the variance of the 3×3 Laplacian of luma.
 - A3 is the period-3 amplitude of that series after local normalization.
 - The noise floor is the median amplitude at other frequencies.
