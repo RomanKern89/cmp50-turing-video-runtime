@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Cmp50QwenSafe v1 — Qwen-Image (20B, 2512 / Edit-2511) with FP16 tensor-core GEMMs on Turing (CMP 50HX).
+"""Cmp50QwenSafe v4 — Qwen-Image (20B, 2512 / Edit-2511) with FP16 tensor-core GEMMs on Turing (CMP 50HX).
 
 Почему: у sm_75 нет bf16, ComfyUI считает Qwen-Image целиком в fp32 (~10.7 TFLOPS вместо ~70 у fp16-GEMM),
 а чистый fp16 даёт inf/NaN — поток и выходы проекций выходят за 65504.
@@ -14,6 +14,22 @@
     y = fp32(W16 @ x16) * s + b32;
   * RMSNorm для q/k и RoPE — fp32 на истинных значениях, внимание — fp16 (или INT8, если выбран ModelAttentionBackend);
     v делится на свою степень двойки (внимание линейно по v), множитель возвращается на выходной проекции;
+  * веса (v4), модуль qwen_weights.py рядом с этим файлом, обе части включаются переменными окружения и по умолчанию выключены
+    (тогда счёт побитно как в v3): CMP50_QWEN_GGUF_KERNEL=1 — распаковка Q5_K/Q6_K/Q8_0 своим ядром, бит в бит со штатной;
+    CMP50_QWEN_LORA_BRANCH=1 — LoRA боковой веткой вместо прибавки к весу с округлением до fp16;
+  * внимание (v3), параметр attention_mode либо переменная CMP50_QWEN_ATTN_MODE (сильнее параметра):
+      center (по умолчанию) — fp16, но из ключей до округления в fp32 вычтено их среднее по ключам, своё у каждой головы и
+        каждого примера батча. q(k - c) = qk - qc, а qc — одно число на всю строку, поэтому softmax не меняется ни с маской,
+        ни с референсами. У блока 0 Qwen-Image общая часть ключей огромна: без вычитания её округление давало 56 % ошибки
+        внимания и почти всю ошибку узла на первых шагах (замер Q1c, 2026-12-16: шаг 1 — 0.109 без него, 0.026 с ним, 0.024 с
+        вниманием в fp32; время как у обычного fp16);
+      sigma — запасной: внимание в fp32, пока сигма шага >= attn_fp32_sigma (переменная CMP50_QWEN_ATTN_FP32_SIGMA), затем
+        обычное fp16;
+      off — обычное fp16, побитно как в v1.
+    Если q или k - c не помещается в fp16, под-блок считается штатным fp32-кодом. Чужая подмена внимания
+    (optimized_attention_override: выбор INT8-ядра, разрежённое внимание) получает те же fp16-тензоры с вычтенным средним. В
+    fp32 ей отдавать нельзя: Block Sparse Attention из ComfyUI переводит fp32 в bf16, а он на CMP роняет карту. Поэтому при
+    такой подмене режим sigma остаётся в fp16;
   * GELU — fp32 кусками по токенам;
   * страж: для каждого слоя запоминается максимум модуля входа и выхода, раз на под-блок делается одно чтение с карты.
     Слой, у которого вход конечен, а fp16-выход нет, получает e += 4, под-блок пересчитывается. При e = 16 слой
@@ -22,6 +38,12 @@
   * показатели хранятся в user/cmp50_qwen_scales.json: второй прогон сразу идёт с верным масштабом. Они только растут,
     поэтому и разовый сбой карты навсегда оставит слой в fp32 (в журнале будет WARNING). Сброс: задать узлу новый
     table_tag, либо остановить ComfyUI, удалить файл (или строки слоя) и запустить снова.
+
+Диагностика (Q1b), только через переменные окружения, по умолчанию выключена и ничего не меняет:
+  CMP50_QWEN_ATTN_FP32=1    внимание в fp32 (слои остаются в fp16);
+  CMP50_QWEN_LINEAR_FP32=1  все 12 слоёв каждого блока в fp32 (внимание остаётся в fp16);
+  CMP50_QWEN_TEXT_FP32=1    в fp32 только слои текстового потока: add_q/add_k/add_v_proj, to_add_out, txt_mlp fc1/fc2.
+Читаются при подключении узла к модели (patch), а не при каждом счёте.
 
 Не использует bf16, FP8 и fp16_accumulation. Прочие модели проходят без изменений.
 """
@@ -38,7 +60,7 @@ import torch
 import torch.nn.functional as F
 
 LOG = logging.getLogger("cmp50_turing")
-VERSION = 1
+VERSION = 4
 TABLE_VERSION = 2        # смысл показателя в таблице: 1 — абсолютный пол масштаба, 2 — запас сверх динамической части
 LAYERS_PER_BLOCK = 12    # внимание: 3 + 3 проекции и 2 выходные; MLP: 2 x 2
 E_STEP = 4
@@ -46,6 +68,12 @@ E_FP32 = 16              # показатель, при котором слой 
 IN_LIMIT = 32768.0       # вход fp16-умножения держим не выше 2^15 (запас 2x до 65504)
 GELU_CHUNK = 4096        # токенов за раз
 _POW2_N = 64
+DIAG_ENV = {"attn32": "CMP50_QWEN_ATTN_FP32", "lin32": "CMP50_QWEN_LINEAR_FP32", "txt32": "CMP50_QWEN_TEXT_FP32"}
+SIGMA_ENV = "CMP50_QWEN_ATTN_FP32_SIGMA"
+SIGMA_DEFAULT = 0.95     # режим sigma: внимание в fp32, пока сигма шага не ниже; 0 — никогда
+MODE_ENV = "CMP50_QWEN_ATTN_MODE"
+ATTN_MODES = ("center", "sigma", "off")
+_TXT_KEYS = (".attn.add_q", ".attn.add_k", ".attn.add_v", ".attn.to_add_out", ".txt_mlp.fc1", ".txt_mlp.fc2")
 _LOCK = threading.Lock()
 _ATTN_ARGS = ["self", "hidden_states", "encoder_hidden_states", "encoder_hidden_states_mask", "attention_mask",
               "image_rotary_emb", "transformer_options"]
@@ -89,8 +117,61 @@ def _save_scales(table):
         os.replace(tmp, p)
 
 
+def _diag_switches():
+    out = {}
+    for name, var in DIAG_ENV.items():
+        v = os.environ.get(var) or "0"
+        if v not in ("0", "1"):
+            raise ValueError("%s must be 0 or 1, got %r" % (var, v))
+        out[name] = v == "1"
+    return out
+
+
+def _sigma_threshold(value):
+    """Порог сигмы: переменная окружения сильнее значения узла. Непонятное значение — ошибка, а не молчаливое «выключено»."""
+    env = (os.environ.get(SIGMA_ENV) or "").strip().lower()
+    if env:
+        value = 0.0 if env == "off" else env
+    try:
+        v = float(value)
+    except (TypeError, ValueError):
+        v = -1.0
+    if not 0.0 <= v <= 1.0:
+        raise ValueError("%s must be a number from 0 (off) to 1%s, got %r" % (
+            SIGMA_ENV if env else "attn_fp32_sigma", " or off" if env else "", value))
+    return v
+
+
+def _attn_mode(value):
+    """Режим внимания: переменная окружения сильнее значения узла."""
+    env = (os.environ.get(MODE_ENV) or "").strip().lower()
+    mode = env or value
+    if mode not in ATTN_MODES:
+        raise ValueError("%s must be one of %s, got %r" % (MODE_ENV if env else "attention_mode", ", ".join(ATTN_MODES), mode))
+    return mode
+
+
+def _weight_ext():
+    """qwen_weights.py (ветка LoRA, ядро распаковки GGUF) — только если он включён переменной окружения; иначе None."""
+    if all((os.environ.get(v) or "0") == "0" for v in ("CMP50_QWEN_LORA_BRANCH", "CMP50_QWEN_GGUF_KERNEL")):
+        return None
+    if __package__:
+        from . import qwen_weights
+    else:
+        import importlib.util
+        import sys
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "qwen_weights.py")
+        name = "cmp50_qwen_weights:" + path      # один модуль на процесс: у него общее состояние с подменой в ComfyUI-GGUF
+        if name not in sys.modules:
+            spec = importlib.util.spec_from_file_location(name, path)
+            sys.modules[name] = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(sys.modules[name])
+        qwen_weights = sys.modules[name]
+    return qwen_weights.from_env()
+
+
 class _State:
-    def __init__(self, prefix, guard=True, persist=True):
+    def __init__(self, prefix, guard=True, persist=True, attn_sigma=0.0, center=False):
         self.prefix = prefix
         self.guard = guard
         self.persist = persist
@@ -104,11 +185,45 @@ class _State:
         self.peak_in = {}         # ключ слоя -> максимум |входа| (истинные значения)
         self.peak_out = {}        # ключ слоя -> максимум |W x| без смещения (истинные значения)
         self.test_e_shift = 0     # только для тестов: намеренно занизить показатель
+        self.diag = _diag_switches()
+        self.ext = _weight_ext()  # ветка LoRA и ядро распаковки; None = прежний путь
+        self.attn_sigma = attn_sigma
+        self.center = center
+        self.centered = 0                          # из них в fp16 с вычтенным средним ключей
+        self.attn_calls = {"fp32": 0, "fp16": 0}   # попыток посчитать внимание (пересчёты стража входят)
+        self._sigma = (None, None)                 # (тензор sigmas этого шага, его максимум): одно чтение с карты на шаг
+        self._warned = False
+        self.fp32_keys = set()    # слои, хотя бы раз посчитанные в fp32 (стражем или переключателем)
         self.dirty = False
         self.new_fp32 = []        # слои, ушедшие в fp32 после последней записи таблицы
 
     def e(self, key):
         return self.exp.get(key, 0)
+
+    def is32(self, key):
+        """Слой считается в fp32: так решил страж (показатель 16) либо диагностический переключатель."""
+        return self.e(key) >= E_FP32 or self.diag["lin32"] or (self.diag["txt32"] and key.endswith(_TXT_KEYS))
+
+    def attn32(self, transformer_options):
+        """Считать ли внимание в fp32: диагностический переключатель либо (режим sigma) сигма шага не ниже порога."""
+        if self.diag["attn32"]:
+            return True
+        if self.center or self.attn_sigma <= 0:
+            return False
+        if "optimized_attention_override" in transformer_options:      # см. описание: fp32 там может стать bf16
+            if not self._warned:
+                LOG.warning("Cmp50QwenSafe: attention is overridden by another node, sigma mode stays in FP16. Use mode center")
+                self._warned = True
+            return False
+        t = transformer_options.get("sigmas")
+        if t is None:
+            if not self._warned:
+                LOG.warning("Cmp50QwenSafe: the sampler gives no sigmas, attention stays in FP32 on every step (slower, safe)")
+                self._warned = True
+            return True
+        if self._sigma[0] is not t:                # ссылка на сам тензор: сравнение по is не спутает новый со старым
+            self._sigma = (t, float(t.max()))
+        return self._sigma[1] >= self.attn_sigma
 
     def bump(self, key):
         e = self.e(key)
@@ -176,6 +291,11 @@ def _scale_for(amax, extra):
     return torch.take(_pow2_table(amax.device), e.long())
 
 
+def _center_keys(k):
+    """k (B, H, ключи, D) минус среднее по ключам: один и тот же сдвиг для всех ключей головы, softmax не меняется."""
+    return k - k.mean(dim=2, keepdim=True)
+
+
 def _gemm16(x16, w16):
     """Единственное место, где считается fp16-умножение (тензорные ядра, накопление FP32 внутри cuBLAS)."""
     return F.linear(x16, w16)
@@ -186,22 +306,23 @@ def _plain(t):
 
 
 @contextlib.contextmanager
-def _weight_bias(mod, device):
-    """Вес слоя в fp16 и смещение в fp32 — тем же путём (распаковка GGUF, LoRA, подкачка), что у штатного слоя."""
+def _weight_bias(mod, device, dtype=torch.float16):
+    """Вес слоя в fp16 и смещение в fp32 — тем же путём (распаковка GGUF, LoRA, подкачка), что у штатного слоя.
+    Другой dtype (fp32) берёт только сценарий диагностики."""
     import comfy.ops
     if hasattr(mod, "is_ggml_quantized") and mod.is_ggml_quantized():
         # cast_bias_weight() из ComfyUI-GGUF сначала округляет смещение до типа веса, поэтому берём раздельно
-        w = mod.get_weight(mod.weight.to(device), torch.float16).to(device=device, dtype=torch.float16)
+        w = mod.get_weight(mod.weight.to(device), dtype).to(device=device, dtype=dtype)
         b = None
         if mod.bias is not None:
             b = mod.get_weight(mod.bias.to(device), torch.float32).to(device=device, dtype=torch.float32)
         yield _plain(w), (None if b is None else _plain(b))
         return
-    with comfy.ops.CastBiasWeightContext(mod, None, dtype=torch.float16, device=device, bias_dtype=torch.float32,
+    with comfy.ops.CastBiasWeightContext(mod, None, dtype=dtype, device=device, bias_dtype=torch.float32,
                                          offloadable=True) as (w, b):
-        w = w.to(dtype=torch.float16)
+        w = w.to(dtype=dtype)
         if isinstance(w, comfy.ops.QuantizedTensor):
-            w = w.dequantize().to(torch.float16)
+            w = w.dequantize().to(dtype)
         # клон: при подкачке смещение лежит в общем буфере, который после выхода из контекста переиспользуется
         yield _plain(w), (None if b is None else _plain(b).to(torch.float32, copy=True))
 
@@ -239,6 +360,12 @@ class _Runner:
         self.keys.append(key)
         self.vals.append(torch.stack((ain.float(), aout.float(), s.float())))
 
+    def fits(self, key, *t16):
+        """Операнды без своего масштаба: inf после округления до fp16 виден стражу как негодный вход -> под-блок в fp32.
+        Нужна именно проверка операнда: -inf в ключе может тихо обнулить вес ключа, и ответ останется конечным."""
+        top = torch.stack([_absmax(t) for t in t16]).max()
+        self._note(key, top, top, torch.ones((), device=top.device))
+
     def _fp32(self, mod, key, x32, ain):
         y = _plain(mod(x32)).to(torch.float32)
         self._note(key, ain, _absmax(y), torch.ones((), device=y.device))
@@ -250,11 +377,12 @@ class _Runner:
         st = self.st
         e = st.e(key)
         native = _is_native_int8(mod)
-        if native or e >= E_FP32:
+        if native or st.is32(key):
             if native:
                 st.native_calls += 1
             else:
                 st.fp32_layer_calls += 1
+                st.fp32_keys.add(key)
             if src is not None:
                 return self._fp32(mod, key, src.x, src.amax), None, None
             return self._fp32(mod, key, x16.float() * pre, ain * pre), None, None
@@ -265,9 +393,12 @@ class _Runner:
         else:
             x, s = (x16, pre) if e == 0 else (x16 * (2.0 ** -e), pre * (2.0 ** e))
             ain = ain * pre
-        with _weight_bias(mod, x.device) as (w, b):
+        ext = st.ext
+        with (_weight_bias(mod, x.device) if ext is None else ext.weight_bias(mod, key, x.device, _weight_bias)) as (w, b):
             y = _gemm16(x, w)
             st.fp16_calls += int(x.dtype == w.dtype == y.dtype == torch.float16)
+            if ext is not None:
+                y = ext.add_lora(x, y, _gemm16)      # с веткой y уже в fp32, масштаб и смещение — как обычно, в true()
         self._note(key, ain, _absmax(y), s)
         return y, s, b
 
@@ -321,22 +452,37 @@ def _attn_fp16(run, name, qm, attn, img, txt, txt_mask, rope, transformer_option
         q, k, v, rope, txt_mask = (out.get("q", q), out.get("k", k), out.get("v", v), out.get("pe", rope),
                                    out.get("attn_mask", txt_mask))
 
-    q = qm.apply_rope1(q, rope).to(torch.float16)
-    k = qm.apply_rope1(k, rope).to(torch.float16)
+    attn32 = run.st.attn32(transformer_options)
+    run.st.attn_calls["fp32" if attn32 else "fp16"] += 1
+    dt = torch.float32 if attn32 else torch.float16
+    center = run.st.center and not attn32
+    q = qm.apply_rope1(q, rope).to(dt)
+    k = qm.apply_rope1(k, rope)
+    k = (_center_keys(k) if center else k).to(dt)
+    if center:
+        run.st.centered += 1
+        run.fits(name + ".qk", q, k)
     sv = _scale_for(_absmax(v), 0)
-    v = (v * (1.0 / sv)).to(torch.float16)
+    if not attn32:
+        v = (v * (1.0 / sv)).to(torch.float16)
     if mask is not None:
-        mask = mask.clamp(min=torch.finfo(torch.float16).min).to(torch.float16)
+        mask = mask.clamp(min=torch.finfo(dt).min).to(dt)
     box = qm.AttentionTensorContainer
     q, k, v = box(q), box(k), box(v)
     out = qm.optimized_attention_masked(q, k, v, heads, mask, transformer_options=transformer_options,
                                         skip_reshape=True, preferred_attention=attn.comfy_attention)
     del q, k, v
-    out = out.to(torch.float16)
+    out = out.to(dt)
     o_txt, o_img = out[:, :n_txt, :], out[:, n_txt:, :]
-    y_img = run.true(*run.lin(attn.to_out[0], name + ".to_out", x16=o_img, pre=sv, ain=_absmax(o_img)))
-    y_img = attn.to_out[1](y_img)
-    y_txt = run.true(*run.lin(attn.to_add_out, name + ".to_add_out", x16=o_txt, pre=sv, ain=_absmax(o_txt)))
+
+    def proj_out(mod, key, o):
+        if attn32:                # выход внимания истинный (fp32); масштаб для слоя — тот же sv, чтобы менялось одно внимание
+            if run.st.is32(name + key):
+                return run.true(*run.lin(mod, name + key, src=_Src(o)))
+            o = (o * (1.0 / sv)).to(torch.float16)
+        return run.true(*run.lin(mod, name + key, x16=o, pre=sv, ain=_absmax(o)))
+    y_img = attn.to_out[1](proj_out(attn.to_out[0], ".to_out", o_img))
+    y_txt = proj_out(attn.to_add_out, ".to_add_out", o_txt)
     return y_img, y_txt
 
 
@@ -358,7 +504,7 @@ def _mlp_fp16(run, name, ff, x):
         hi = hi * s
         hi = hi if b is None else hi + b.max()
     top = hi.clamp(min=0.2)
-    if run.st.e(k2) >= E_FP32 or _is_native_int8(fc2):
+    if run.st.is32(k2) or _is_native_int8(fc2):
         a = torch.cat([gelu(i) for i in range(0, n, GELU_CHUNK)], dim=1)
         one = torch.ones((), device=a.device)
         y2, s2, b2 = run.lin(fc2, k2, x16=a, pre=one, ain=top)
@@ -464,6 +610,13 @@ class Cmp50QwenSafe:
             "table_tag": ("STRING", {"default": "default",
                                      "tooltip": "Separate exponent table per checkpoint (e.g. 2512, edit2511). "
                                                 "A new tag starts an empty table (reset)."}),
+            "attn_fp32_sigma": ("FLOAT", {"default": SIGMA_DEFAULT, "min": 0.0, "max": 1.0, "step": 0.01,
+                                          "tooltip": "Only for attention_mode = sigma: attention runs in FP32 while the step "
+                                                     "sigma is >= this value. CMP50_QWEN_ATTN_FP32_SIGMA overrides it."}),
+            "attention_mode": (list(ATTN_MODES), {"default": ATTN_MODES[0],
+                               "tooltip": "center = FP16 with the mean key subtracted first (exact for softmax, accurate, "
+                                          "fast). sigma = FP32 attention on the first steps (slower). off = plain FP16. "
+                                          "CMP50_QWEN_ATTN_MODE overrides it."}),
         }}
 
     RETURN_TYPES = ("MODEL",)
@@ -473,9 +626,27 @@ class Cmp50QwenSafe:
                    "and attention with exact power-of-two scaling and an overflow guard. Learned exponents only grow; to "
                    "reset them use a new table_tag, or stop ComfyUI and delete user/cmp50_qwen_scales.json.")
 
-    def patch(self, model, mode, check_finite=True, table_tag="default"):
+    @staticmethod
+    def _compute_dtype(m):
+        """Тип счёта ЭТОЙ ветки модели. m.model общий для всех веток: на нём может остаться тип, выставленный соседней
+        (ModelComputeDtype fp16), поэтому спрашиваем ModelPatcher — он знает и свои заплатки, и исходное значение.
+        Лишний set_model_compute_dtype стоит полной перезагрузки весов (6-10 с)."""
+        forced = m.get_model_object("manual_cast_dtype") if hasattr(m.model, "manual_cast_dtype") else None
+        if forced is not None:
+            return forced
+        for name in ("get_dtype", "get_dtype_inference"):
+            if hasattr(m.model, name):
+                return getattr(m.model, name)()
+        return torch.float32
+
+    def patch(self, model, mode, check_finite=True, table_tag="default", attn_fp32_sigma=SIGMA_DEFAULT,
+              attention_mode=ATTN_MODES[0]):
         if mode == "off":
             return (model,)
+        att = _attn_mode(attention_mode)
+        sigma = _sigma_threshold(attn_fp32_sigma) if att == "sigma" else 0.0
+        if att != "sigma" and os.environ.get(SIGMA_ENV):
+            LOG.warning("Cmp50QwenSafe: %s is ignored, attention mode is %s", SIGMA_ENV, att)
         dm = model.get_model_object("diffusion_model")
         name = type(dm).__name__
         if name != "QwenImageTransformer2DModel":
@@ -487,14 +658,16 @@ class Cmp50QwenSafe:
             LOG.warning("Cmp50QwenSafe: %s, passing through unchanged", why)
             return (model,)
         m = model.clone()
-        dtype = m.model.get_dtype_inference() if hasattr(m.model, "get_dtype_inference") else torch.float32
-        forced = m.object_patches.get("manual_cast_dtype", dtype)
-        if (forced or dtype) != torch.float32:
-            LOG.warning("Cmp50QwenSafe: compute dtype was %s, switching the residual stream to FP32", forced or dtype)
+        dtype = self._compute_dtype(m)
+        if dtype != torch.float32:
+            LOG.warning("Cmp50QwenSafe: compute dtype was %s, switching the residual stream to FP32", dtype)
             m.set_model_compute_dtype(torch.float32)
         noscale = mode == "fp16-noscale-test"
         st = _State("v%d/%s/%d/%s/" % (TABLE_VERSION, name, len(dm.transformer_blocks), table_tag), guard=check_finite and not noscale,
-                    persist=not noscale)
+                    persist=not noscale, attn_sigma=sigma, center=att == "center")
+        if any(st.diag.values()):
+            LOG.warning("Cmp50QwenSafe: DIAGNOSTIC switches on: %s (slower, not for production)",
+                        ", ".join(DIAG_ENV[k] for k, v in st.diag.items() if v))
         if noscale:
             LOG.warning("Cmp50QwenSafe: NEGATIVE CONTROL mode, plain FP16 sub-blocks (results are expected to break)")
         n = 0
@@ -504,22 +677,29 @@ class Cmp50QwenSafe:
         prev_wrapper = m.model_options.get("model_function_wrapper")
 
         def step_wrapper(apply_model, args):
-            r0, f0, t0 = st.recomputes, st.fallbacks, time.time()
-            if prev_wrapper is not None:
-                out = prev_wrapper(apply_model, args)
-            else:
-                out = apply_model(args["input"], args["timestep"], **args["c"])
+            r0, f0, t0, c0 = st.recomputes, st.fallbacks, time.time(), dict(st.attn_calls)
+            with contextlib.nullcontext() if st.ext is None else st.ext.scope():
+                if prev_wrapper is not None:
+                    out = prev_wrapper(apply_model, args)
+                else:
+                    out = apply_model(args["input"], args["timestep"], **args["c"])
+            if st.ext is not None:
+                LOG.info("Cmp50QwenSafe weights: %s", st.ext.report())
             if torch.cuda.is_available():
                 torch.cuda.synchronize()
             st.flush()
-            LOG.info("Cmp50QwenSafe step: %.2fs %s (this step: +%d recomputes, +%d fp32 fallbacks)",
-                     time.time() - t0, st.report(), st.recomputes - r0, st.fallbacks - f0)
+            LOG.info("Cmp50QwenSafe step: %.2fs %s (this step: +%d recomputes, +%d fp32 fallbacks, attention %s fp32/fp16 %d/%d)",
+                     time.time() - t0, st.report(), st.recomputes - r0, st.fallbacks - f0, att,
+                     st.attn_calls["fp32"] - c0["fp32"], st.attn_calls["fp16"] - c0["fp16"])
             return out
 
         m.set_model_unet_function_wrapper(step_wrapper)
         m.set_attachments("cmp50_qwen_state", st)
-        LOG.info("Cmp50QwenSafe v%d: patched %d sub-blocks of %s; %d layers start scaled, %d in FP32 (table %s)",
-                 VERSION, n, name, st.counters()["scaled_layers"], st.counters()["fp32_layers"], _scale_file())
+        if st.ext is not None:
+            st.ext.attach(m, dm)
+        LOG.info("Cmp50QwenSafe v%d: patched %d sub-blocks of %s; %d layers start scaled, %d in FP32 (table %s); "
+                 "attention: %s", VERSION, n, name, st.counters()["scaled_layers"],
+                 st.counters()["fp32_layers"], _scale_file(), "sigma >= %g in FP32" % sigma if sigma else att)
         return (m,)
 
 

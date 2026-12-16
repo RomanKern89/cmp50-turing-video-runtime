@@ -30,7 +30,7 @@ BACKUP = ".cmp50-backup"
 STOCK_VAE = "e42ff9a4eacc702ac7293813992b9e98"   # ComfyUI bb878b9 (v0.43.0-27)
 FINAL_VAE = "001cb014f65b1efafcf775bf44ff03c9"   # the file running on our cards
 RUNTIME = ["tve_rt.py", "tve5_rt.py", "tve6_rt.py", "tve_upfold.py", "tve_upfold_math.py", "tve_conv_v5.cubin", "tve_conv_v6.cubin"]
-NODES = ["__init__.py", "prores_async.py", "rt3_core.py", "rt3_nodes.py", "qwen_safe.py"]
+NODES = ["__init__.py", "prores_async.py", "rt3_core.py", "rt3_nodes.py", "qwen_safe.py", "qwen_weights.py", "gguf_dequant_sm75.cubin"]
 
 E1_VAE = (
     '    room for them, reclaiming RAM from inactive models if needed."""\n'
@@ -56,6 +56,9 @@ CMP50_TVE6_MIN_PIXELS=10000
 # folded upsamplers of the decoder: -21 % arithmetic
 CMP50_TVE_UPFOLD=1
 CMP50_TVE_UPFOLD_ROUND=sum
+# Qwen-Image (node Cmp50QwenSafe): own GGUF unpacking kernel, LoRA as a side branch; +1.1 GB of card memory
+CMP50_QWEN_GGUF_KERNEL=1
+CMP50_QWEN_LORA_BRANCH=1
 """
 
 

@@ -80,7 +80,26 @@ reproducing the original algorithms to the bit.
 
 **5. Encoding outside the graph (S2).** ComfyUI dumps raw frames to memory and is free at once. Another process encodes them.
 
-**6. The limit.** The card sits at its 225 W cap 78 % of the time, and the cap cannot be raised. Speed comes from doing less
+**6. Qwen-Image in fp16 (`Cmp50QwenSafe`).** Stock ComfyUI runs this model in fp32, because fp16 gives NaN. The node does three things:
+it keeps the multiplications inside safe limits, like `Cmp50HalfSafe`; it subtracts the common mean from the attention keys before rounding
+(the answer does not change, and the error of the first step drops four times); it adds the LoRA as a separate branch instead of adding it to rounded
+weights. GGUF weights are unpacked by our own kernel.
+
+| Qwen-Image 2512, Q5_K_M, 1664×928, 8 steps | Stock, fp32 | With the node |
+|---|---|---|
+| All 8 steps | 123.1 s | 36.3 s (×3.4) |
+| One step | 15.5 s | 4.3–4.4 s |
+| Error of step 1 / 2 / 8 against fp32 | – | 1.3 % / 0.8 % / 0.2 % |
+
+In a regular ComfyUI graph an image takes 39 s including decoding, against 126 s without the node; the very first one, with model loading, 68 s.
+
+Where to put the node: GGUF loader → LoRA → `Cmp50QwenSafe` → `ModelSamplingAuraFlow` → KSampler. The variables of `cmp50.env` are needed:
+without them the node works but is slower, without its own unpacking kernel and the LoRA branch.
+
+Run log: `tve/qwen/q1e_cmp50hx_20261216.log`. The picture is not pixel-identical to fp32: small background details differ, the composition,
+the face and the sign are the same.
+
+**7. The limit.** The card sits at its 225 W cap 78 % of the time, and the cap cannot be raised. Speed comes from doing less
 work, not from overclocking. We estimate another 20–30 % is left in SeedVR2.
 
 ## What it touches
@@ -162,7 +181,7 @@ upscale: the detail stays and the grid mostly disappears.
 | `Cmp50RT3Tail` | Colour correction, RIFE interpolation and frame dump in one pass |
 | `Cmp50ProResRaw` | Dumps raw 16-bit frames to `/dev/shm/cmp50sr` |
 | `Cmp50VaeTurbo`, `Cmp50LatentDump`, `Cmp50RT3Probe`, `Cmp50RT3DumpStock` | Measurements and checks |
-| `Cmp50QwenSafe` | **Experimental.** Safe fp16 for Qwen-Image. Tested on the CPU only, never run on a card |
+| `Cmp50QwenSafe` | Safe fp16 for Qwen-Image 2512: 36 s per image instead of 123 s (8 Lightning steps) |
 
 ## Environment variables
 
@@ -174,6 +193,8 @@ upscale: the detail stays and the grid mostly disappears.
 | `CMP50_TVE_UPFOLD` | `1` | Folded upsamplers |
 | `SEEDVR2_RESIDENT` | `1` | The VAE cache stays on the card |
 | `SEEDVR2_CACHE_QUANT_BYTES` | a large number | Do not pack the cache |
+| `CMP50_QWEN_GGUF_KERNEL` | `1` | Qwen-Image: our own GGUF unpacking kernel, bit-identical to the stock code |
+| `CMP50_QWEN_LORA_BRANCH` | `1` | Qwen-Image: LoRA as a side branch, no precision loss; +1.1 GB of card memory |
 | `CMP50_RAW_ROOTS` | `/dev/shm/cmp50sr` | Where raw frames may be written |
 
 Without these variables the patched `vae.py` behaves like the stock one.
@@ -192,7 +213,7 @@ Without these variables the patched `vae.py` behaves like the stock one.
 - Other Turing cards (RTX 2080 Ti, Quadro RTX, T4): the kernels are built for `sm_75` and should load, but we have not run them.
 - Cards of other generations: the prebuilt kernels will not load.
 - Other ComfyUI versions. The installer refuses them; `--force` overrides that at your own risk.
-- `Cmp50QwenSafe` on a card.
+- `Cmp50QwenSafe` on a card with Qwen-Image-Edit, CFG, a mask or a batch larger than one: all of that was tested on the CPU only.
 
 Tested: installing into a clean ComfyUI `bb878b9` gives a `vae.py` byte-identical to the one running on our cards; all 11 nodes
 load; rollback restores the original files.
@@ -208,6 +229,7 @@ load; rollback restores the original files.
 | `tve/tve_conv_v5.cu`, `tve/rt6/tve_conv_v6.cu` | Kernel sources |
 | `tve/tve_patch.py`, `tve/rt6/fold_patch.py`, `tve/rt3/rt3_patch.py` | The `vae.py` edits, step by step |
 | `tve/wp/*/REPORT.md` | Detailed reports with measurements and negative controls (in Russian) |
+| `tve/qwen/` | Source of the GGUF kernel, tests of the Qwen-Image node and the log of the card run |
 | `ops/`, the rest of `tve/` | Test scripts from our server. Their paths are ours; not needed for installation |
 
 Building the kernels yourself (CUDA 12.8, g++-13) gives the same machine code as the prebuilt files:
@@ -219,7 +241,7 @@ nvcc -ccbin g++-13 -O3 -arch=sm_75 -cubin -o runtime/tve_conv_v6.cubin tve/rt6/t
 
 ## Next
 
-1. Qwen-Image on the card: 2–4 minutes per image expected instead of about 12 (an estimate, not a measurement).
+1. Qwen-Image: fused kernels for the elementwise operations, about 3.4 s per step expected instead of 4.3 (an estimate, not a measurement).
 2. Wan 2.2: attention takes two thirds of a step; speed it up and guard against black tiles.
 3. One command for the whole chain: images, video, detail, interpolation, master.
 
